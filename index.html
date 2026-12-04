@@ -98,6 +98,20 @@ main{
   width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
   background:linear-gradient(160deg,#f3f8ff,#ffeef6);border:1px solid var(--line);overflow:hidden;
 }
+.heroframe{
+  position:relative;width:46px;height:46px;flex:0 0 auto;padding:0;border-radius:50%;
+  border:2px solid #ffd9a8;background:linear-gradient(160deg,#fff8ec,#ffe9f4);cursor:pointer;
+  overflow:visible;display:grid;place-items:center;box-shadow:0 6px 14px -12px rgba(23,50,90,.9);
+}
+.heroframe canvas{width:100%;height:100%;border-radius:50%;display:block}
+.heroframe .swap{
+  position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;
+  background:#fff;border:1px solid var(--line2);font-size:9px;font-weight:900;color:#5a6d8a;
+  display:grid;place-items:center;box-shadow:0 2px 6px -4px rgba(23,50,90,.9);
+}
+.heroframe:active{transform:scale(.94)}
+.heroframe.pop{animation:chipPop .45s cubic-bezier(.2,1.5,.4,1)}
+.nextinfo .lab b{color:#2f6fe0;font-weight:850}
 .nextframe canvas{width:100%;height:100%;display:block}
 .nextinfo{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .nextinfo .lab{font-size:10px;font-weight:800;color:var(--mute)}
@@ -274,10 +288,13 @@ main{
     <div class="stat combo" id="comboBox"><span class="lab">콤보</span><b id="sCombo">×1</b></div>
   </section>
 
-  <section class="nextbar" aria-label="다음 친구">
+  <section class="nextbar" aria-label="주인공과 다음 친구">
+    <button class="heroframe" id="heroBtn" type="button" title="주인공 바꾸기" aria-label="주인공 바꾸기">
+      <canvas id="heroCv"></canvas><span class="swap" aria-hidden="true">⇄</span>
+    </button>
     <div class="nextframe"><canvas id="nextCv"></canvas></div>
     <div class="nextinfo">
-      <span class="lab">다음 친구</span>
+      <span class="lab">주인공 <b id="heroName">안경 꼬마</b> · 다음 친구</span>
       <b id="nextName">꼬마 몽글이</b>
       <span class="hint" id="nextHint">놓을 곳을 눌러 주세요</span>
     </div>
@@ -366,7 +383,7 @@ var SIZES  = [1, 1.2, 1.44, 1.72, 2.04, 2.4, 2.82, 3.3, 3.86, 4.5];
 var SCORE_AT = [0, 3, 8, 20, 45, 90, 170, 300, 520, 900];
 var DROP_POOL = [0,0,0,0,0,1,1,1,2];
 var FIXED = 1/120;
-var LS_BEST = 'mongle_best_score', LS_UNLOCK = 'mongle_unlocked', LS_SOUND = 'mongle_sound';
+var LS_BEST = 'mongle_best_score', LS_UNLOCK = 'mongle_unlocked', LS_SOUND = 'mongle_sound', LS_HERO = 'mongle_hero';
 
 /* ───────────────────────── 작은 도구들 ───────────────────────── */
 function $(id){ return document.getElementById(id); }
@@ -387,7 +404,8 @@ var G = {
   unlocked:{}, aims:0, aimX:0, nextLevel:0,
   dropCd:0, over:false, started:false, paused:false, overTime:0,
   t:0, shake:0, sound:true, bestShown:0, bestAtStart:0,
-  newChip: -1
+  newChip: -1,
+  hero:0, heroX:null, heroVel:0, catX:null, catMove:0, catCheer:0
 };
 var world = {w:0,h:0,rBase:24,lineY:80,dropY:40,wall:7};
 var canvas, ctx, stage, dpr = 1;
@@ -395,7 +413,7 @@ var spriteCache = {};
 var bgCv = null;
 
 /* ───────────────────────── 저장값 (변경될 때만 기록) ───────────────────────── */
-var savedBest = 0, savedUnlockJSON = '', savedSound = null;
+var savedBest = 0, savedUnlockJSON = '', savedSound = null, savedHero = null;
 
 function loadSaved(){
   var b = parseInt(lsGet(LS_BEST) || '0', 10);
@@ -422,6 +440,10 @@ function loadSaved(){
   var s = lsGet(LS_SOUND);
   savedSound = s;
   G.sound = (s === null) ? true : (s !== '0');
+
+  var hv = lsGet(LS_HERO);
+  savedHero = hv;
+  G.hero = (hv === '1') ? 1 : 0;
 }
 
 function persistBest(){
@@ -440,6 +462,12 @@ function persistUnlocked(){
   if (js === savedUnlockJSON) return;
   savedUnlockJSON = js;
   lsSet(LS_UNLOCK, js);
+}
+function persistHero(){
+  var v = String(G.hero);
+  if (savedHero === v) return;
+  savedHero = v;
+  lsSet(LS_HERO, v);
 }
 function persistSound(){
   var v = G.sound ? '1' : '0';
@@ -837,6 +865,269 @@ function drawChar(g, r, lv, o){
   g.restore();
 }
 
+/* ───────────────────────── 주인공 · 냥이 ───────────────────────── */
+var HEROES = [
+  {name:'안경 꼬마', src:'./char_jeju.png', ring:'#a9c8f5'},
+  {name:'하늘 꼬마', src:'./char_boy2.png', ring:'#ffd2a8'}
+];
+var CATSRC = './char_cat.png';
+var ART = {};
+
+function loadArt(){
+  if (typeof Image === 'undefined') return;
+  var list = [['h0', HEROES[0].src], ['h1', HEROES[1].src], ['cat', CATSRC]];
+  for (var i=0;i<list.length;i++){
+    (function(key, src){
+      var im = new Image();
+      im.onload = function(){
+        ART[key] = im;
+        spriteCache = {};
+        if (key === 'h' + G.hero) paintHero();
+      };
+      im.onerror = function(){ ART[key] = null; };
+      im.src = src;
+    })(list[i][0], list[i][1]);
+  }
+}
+
+function heroImg(idx){ return ART['h' + (idx === undefined ? G.hero : idx)] || null; }
+function heroAspect(){
+  var im = heroImg();
+  if (!im) return 0.68;
+  return (im.naturalWidth || im.width) / (im.naturalHeight || im.height);
+}
+function catAspect(){
+  var im = ART.cat;
+  if (!im) return 1.06;
+  return (im.naturalWidth || im.width) / (im.naturalHeight || im.height);
+}
+
+function actorLayout(){
+  var heroH = clamp(world.lineY * 0.92, 42, 118);
+  var heroW = heroH * heroAspect();
+  var catH = heroH * 0.42;
+  var catW = catH * catAspect();
+  return {heroH:heroH, heroW:heroW, catH:catH, catW:catW, railY:world.lineY + 4};
+}
+
+function paintHero(){
+  var cv = $('heroCv');
+  if (!cv) return;
+  var size = 46, d = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.width = Math.round(size*d); cv.height = Math.round(size*d);
+  var g = cv.getContext('2d');
+  g.setTransform(d,0,0,d,0,0);
+  g.clearRect(0,0,size,size);
+  var bg = g.createLinearGradient(0,0,0,size);
+  bg.addColorStop(0,'#fff8ec'); bg.addColorStop(1,'#ffe9f4');
+  g.fillStyle = bg; g.beginPath(); g.arc(size/2,size/2,size/2,0,Math.PI*2); g.fill();
+
+  g.save();
+  g.beginPath(); g.arc(size/2, size/2, size/2 - 0.5, 0, Math.PI*2); g.clip();
+  var im = heroImg();
+  if (im){
+    var bw = im.naturalWidth || im.width, bh = im.naturalHeight || im.height;
+    var scale = (size*1.02) / bw;
+    g.drawImage(im, (size - bw*scale)/2, size*0.5 - bh*0.27*scale, bw*scale, bh*scale);
+  } else {
+    drawHeroFallback(g, size/2, size*0.94, size*0.8);
+  }
+  g.restore();
+}
+
+function drawHeroFallback(g, cx, feetY, h){
+  var r = h*0.26;
+  g.save();
+  g.fillStyle = '#ffe6cf';
+  g.strokeStyle = 'rgba(214,166,120,.8)';
+  g.lineWidth = Math.max(1, h*0.02);
+  // 몸
+  g.beginPath();
+  g.moveTo(cx - r*0.9, feetY);
+  g.quadraticCurveTo(cx - r*1.05, feetY - h*0.42, cx, feetY - h*0.46);
+  g.quadraticCurveTo(cx + r*1.05, feetY - h*0.42, cx + r*0.9, feetY);
+  g.closePath(); g.fillStyle = '#cfe4ff'; g.fill(); g.stroke();
+  // 머리
+  g.fillStyle = '#ffe9d6';
+  circ(g, cx, feetY - h*0.66, r); g.fill(); g.stroke();
+  // 앞머리
+  g.fillStyle = '#3a3238';
+  g.beginPath(); g.arc(cx, feetY - h*0.66, r*1.01, Math.PI*1.02, Math.PI*1.98); g.closePath(); g.fill();
+  // 눈
+  g.fillStyle = '#4a3750';
+  circ(g, cx - r*0.34, feetY - h*0.64, r*0.11); g.fill();
+  circ(g, cx + r*0.34, feetY - h*0.64, r*0.11); g.fill();
+  g.restore();
+}
+
+function drawCatFallback(g, cx, feetY, h, bob){
+  g.save();
+  g.translate(cx, feetY + (bob||0));
+  g.fillStyle = '#d7dbe4'; g.strokeStyle = 'rgba(130,140,160,.75)'; g.lineWidth = Math.max(1, h*0.04);
+  g.beginPath(); g.ellipse(0, -h*0.45, h*0.5, h*0.42, 0, 0, Math.PI*2); g.fill(); g.stroke();
+  for (var s2=-1;s2<=1;s2+=2){
+    g.beginPath(); g.moveTo(s2*h*0.22, -h*0.72); g.lineTo(s2*h*0.34, -h*1.0); g.lineTo(s2*h*0.05, -h*0.86); g.closePath();
+    g.fillStyle='#d7dbe4'; g.fill(); g.stroke();
+  }
+  g.fillStyle = '#4a3750';
+  circ(g, -h*0.16, -h*0.5, h*0.05); g.fill();
+  circ(g, h*0.16, -h*0.5, h*0.05); g.fill();
+  g.fillStyle = '#ff9fb8';
+  circ(g, 0, -h*0.4, h*0.04); g.fill();
+  g.restore();
+}
+
+function drawActorImg(g, im, cx, feetY, h, flip, bob){
+  var w = h * ((im.naturalWidth || im.width) / (im.naturalHeight || im.height));
+  g.save();
+  g.translate(cx, feetY + (bob || 0));
+  if (flip) g.scale(-1, 1);
+  g.drawImage(im, -w/2, -h, w, h);
+  g.restore();
+  return w;
+}
+
+function roundRect(g, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  g.beginPath();
+  g.moveTo(x+r, y);
+  g.lineTo(x+w-r, y); g.quadraticCurveTo(x+w, y, x+w, y+r);
+  g.lineTo(x+w, y+h-r); g.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  g.lineTo(x+r, y+h); g.quadraticCurveTo(x, y+h, x, y+h-r);
+  g.lineTo(x, y+r); g.quadraticCurveTo(x, y, x+r, y);
+  g.closePath();
+}
+
+function speechBubble(g, x, y, text, alpha, u){
+  var fs = Math.max(10, u*0.36);
+  y = Math.max(fs*2.2, y);
+  g.save();
+  g.globalAlpha = clamp(alpha, 0, 1);
+  g.font = '900 ' + fs.toFixed(1) + 'px Jua, "Pretendard", sans-serif';
+  var tw = g.measureText(text).width;
+  var padX = fs*0.5, padY = fs*0.30;
+  var bw = tw + padX*2, bh = fs + padY*2;
+  var bx = x - bw/2, by = y - bh;
+  g.fillStyle = '#fff';
+  g.strokeStyle = 'rgba(255,150,180,.85)';
+  g.lineWidth = Math.max(1.2, fs*0.13);
+  roundRect(g, bx, by, bw, bh, bh*0.42); g.fill(); g.stroke();
+  g.beginPath();
+  g.moveTo(x - fs*0.20, by + bh - 1);
+  g.lineTo(x, by + bh + fs*0.44);
+  g.lineTo(x + fs*0.20, by + bh - 1);
+  g.closePath();
+  g.fillStyle = '#fff'; g.fill();
+  g.strokeStyle = 'rgba(255,150,180,.85)';
+  g.beginPath(); g.moveTo(x - fs*0.20, by + bh - 1); g.lineTo(x, by + bh + fs*0.44); g.lineTo(x + fs*0.20, by + bh - 1); g.stroke();
+  g.fillStyle = '#ff6f95';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, x, by + bh/2 + fs*0.04);
+  g.restore();
+}
+
+function updateActors(dt){
+  var lay = actorLayout();
+  var aim = clamp(G.aimX, world.wall + lay.heroW*0.5, world.w - world.wall - lay.heroW*0.5);
+  if (G.heroX === null) G.heroX = aim;
+  var prev = G.heroX;
+  G.heroX += (aim - G.heroX) * Math.min(1, dt*11);
+  G.heroVel = (G.heroX - prev) / Math.max(dt, 0.0001);
+  var tx = G.heroX - lay.heroW*0.58 - lay.catW*0.5;
+  tx = clamp(tx, world.wall + lay.catW*0.5, world.w - world.wall - lay.catW*0.5);
+  if (G.catX === null) G.catX = tx;
+  var dx = tx - G.catX;
+  G.catX += dx * Math.min(1, dt*7);
+  G.catMove += (Math.min(1, Math.abs(dx)/8) - G.catMove) * Math.min(1, dt*8);
+  if (G.catCheer > 0) G.catCheer = Math.max(0, G.catCheer - dt);
+}
+
+function catCheer(){
+  G.catCheer = 1.05;
+  var lay = actorLayout();
+  var cx = (G.catX === null ? world.w/2 : G.catX);
+  heartBurst(cx, lay.railY - lay.catH*0.7, 3);
+}
+
+function heartBurst(x, y, n){
+  for (var i=0;i<n;i++){
+    G.parts.push({
+      x:x + rnd(-9,9), y:y + rnd(-4,4),
+      vx:rnd(-26,26), vy:rnd(-95,-55),
+      life:0.75, max:0.75,
+      size:rnd(2.6,4.4) * (world.rBase/26),
+      color: i%2 ? '#ff9dbc' : '#ffc2d2',
+      rot:rnd(-0.25,0.25), vr:rnd(-1,1), kind:'heart'
+    });
+  }
+}
+
+function drawLauncher(g){
+  var lay = actorLayout();
+  var heroX = (G.heroX === null ? world.w/2 : G.heroX);
+  var catX = (G.catX === null ? heroX - lay.heroW*0.6 : G.catX);
+  var railY = lay.railY;
+
+  // 레일
+  g.save();
+  g.strokeStyle = 'rgba(122,162,214,.30)';
+  g.lineWidth = 3; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(world.wall+6, railY); g.lineTo(world.w - world.wall - 6, railY); g.stroke();
+  g.restore();
+
+  // 발밑 그림자
+  g.fillStyle = 'rgba(23,50,90,.10)';
+  ell(g, catX, railY + 2.5, lay.catW*0.34, 3.0); g.fill();
+  ell(g, heroX, railY + 3, lay.heroW*0.33, 3.6); g.fill();
+
+  // 냥이
+  var bobC;
+  if (G.catCheer > 0) bobC = -Math.abs(Math.sin(G.catCheer*Math.PI*4)) * lay.catH*0.26;
+  else if (G.catMove > 0.12) bobC = -Math.abs(Math.sin(G.t*16)) * lay.catH*0.10;
+  else bobC = Math.sin(G.t*2.4) * lay.catH*0.02;
+  var catIm = ART.cat;
+  var faceRight = (heroX >= catX);
+  if (catIm) drawActorImg(g, catIm, catX, railY, lay.catH, !faceRight, bobC);
+  else drawCatFallback(g, catX, railY, lay.catH, bobC);
+
+  // 주인공
+  var lean = clamp(G.heroVel*0.0035, -0.05, 0.05);
+  g.save();
+  g.translate(heroX, railY);
+  g.rotate(lean);
+  g.translate(-heroX, -railY);
+  var hIm = heroImg();
+  if (hIm) drawActorImg(g, hIm, heroX, railY, lay.heroH, false, 0);
+  else drawHeroFallback(g, heroX, railY, lay.heroH);
+  g.restore();
+
+  // 손에 든 다음 친구
+  if (G.started && !G.over){
+    var d = Math.min(radiusFor(G.nextLevel)*2, lay.heroH*0.30, 30);
+    var rr = Math.max(3, d/1.93);
+    var sp = sprite(G.nextLevel, rr, 'normal', false);
+    var hx = heroX + lay.heroW*0.32;
+    var hy = world.dropY;
+    g.save();
+    g.globalAlpha = G.dropCd > 0 ? 0.6 : 1;
+    var bobH = Math.sin(G.t*3)*1.1;
+    var glow = g.createRadialGradient(hx, hy + bobH, d*0.15, hx, hy + bobH, d*0.95);
+    glow.addColorStop(0, 'rgba(255,255,255,.62)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = glow;
+    g.beginPath(); g.arc(hx, hy + bobH, d*0.95, 0, Math.PI*2); g.fill();
+    g.drawImage(sp.cv, hx - sp.S/2, hy - sp.S/2 + bobH, sp.S, sp.S);
+    g.restore();
+  }
+
+  // "냥!" 말풍선
+  if (G.catCheer > 0.22){
+    var a = G.catCheer > 0.8 ? (1.05 - G.catCheer)/0.25 : Math.min(1, G.catCheer/0.32);
+    var rise = Math.sin(clamp(1 - G.catCheer/1.05, 0, 1) * Math.PI) * 5;
+    speechBubble(g, catX, railY - lay.catH - 5 - rise, '냥!', a, lay.catH);
+  }
+}
+
 /* ───────────────────────── 스프라이트 캐시 ───────────────────────── */
 function sprite(lv, r, mood, blink){
   var rr = Math.round(r*2)/2;
@@ -933,7 +1224,7 @@ function layout(){
   world.w = w; world.h = h;
   world.rBase = Math.max(12, Math.min(w*0.069, h*0.088));
   world.lineY = Math.max(52, h*0.15);
-  world.dropY = Math.max(22, world.lineY*0.5);
+  world.dropY = Math.max(28, world.lineY*0.68 + 4);
   world.wall = Math.max(4, Math.min(8, w*0.02));
 
   if (oldW > 0 && oldR > 0){
@@ -1179,6 +1470,7 @@ function merge(a, b){
   }
   sMerge(lv);
   if (lv === 9) sKing();
+  catCheer();
 }
 
 function addScore(p){
@@ -1228,6 +1520,13 @@ function updateParticles(dt){
     f.y -= 42*dt;
   }
 }
+function heartPath(g, x, y, s){
+  g.beginPath();
+  g.moveTo(x, y + s*0.95);
+  g.bezierCurveTo(x - s*1.45, y - s*0.2, x - s*0.6, y - s*1.15, x, y - s*0.35);
+  g.bezierCurveTo(x + s*0.6, y - s*1.15, x + s*1.45, y - s*0.2, x, y + s*0.95);
+  g.closePath();
+}
 function drawParticles(g){
   for (var i=0;i<G.parts.length;i++){
     var p = G.parts[i];
@@ -1236,6 +1535,9 @@ function drawParticles(g){
     g.fillStyle = p.color;
     if (p.kind === 'star'){
       starPath(g, 0, 0, p.size*1.5, p.size*0.55, 4, 0); g.fill();
+    } else if (p.kind === 'heart'){
+      heartPath(g, 0, 0, p.size);
+      g.fill();
     } else {
       circ(g, 0, 0, p.size*0.7); g.fill();
     }
@@ -1292,9 +1594,12 @@ function render(){
   g.beginPath(); g.moveTo(world.wall+2, world.lineY); g.lineTo(w-world.wall-2, world.lineY); g.stroke();
   g.restore();
   g.font = '800 9.5px "Pretendard", sans-serif';
-  g.textAlign = 'right'; g.textBaseline = 'top';
+  g.textAlign = 'left'; g.textBaseline = 'top';
   g.fillStyle = 'rgba(214,86,120,.55)';
-  g.fillText('위험선', w - world.wall - 6, world.lineY + 3);
+  g.fillText('위험선', world.wall + 6, world.lineY + 3);
+
+  // 주인공 · 냥이 · 다음 친구
+  drawLauncher(g);
 
   // 조준선
   if (G.started && !G.over){
@@ -1304,24 +1609,10 @@ function render(){
     var ag = g.createLinearGradient(0, 0, 0, h);
     ag.addColorStop(0, 'rgba(90,147,255,.20)');
     ag.addColorStop(1, 'rgba(90,147,255,.03)');
-    g.strokeStyle = ag; g.lineWidth = Math.max(2, gr*0.12);
+    g.strokeStyle = ag; g.lineWidth = Math.max(2, gr*0.11);
     g.setLineDash([Math.max(6, gr*0.28), Math.max(6, gr*0.3)]);
-    g.beginPath(); g.moveTo(aim, world.dropY + gr*0.8); g.lineTo(aim, h - 10); g.stroke();
+    g.beginPath(); g.moveTo(aim, world.dropY + gr*0.7); g.lineTo(aim, h - 10); g.stroke();
     g.restore();
-
-    // 고스트 몽글
-    g.save();
-    g.globalAlpha = G.dropCd > 0 ? 0.22 : 0.5;
-    var sp0 = sprite(G.nextLevel, gr, 'normal', false);
-    var bob = Math.sin(G.t*3)*gr*0.045;
-    g.drawImage(sp0.cv, aim - sp0.S/2, world.dropY - sp0.S/2 + bob, sp0.S, sp0.S);
-    g.restore();
-
-    // 낙하 표시 삼각형
-    g.fillStyle = 'rgba(77,141,255,.5)';
-    g.beginPath();
-    g.moveTo(aim - 5, 3); g.lineTo(aim + 5, 3); g.lineTo(aim, 11);
-    g.closePath(); g.fill();
   }
 
   // 몽글들
@@ -1397,6 +1688,24 @@ function updateHUD(force){
     setTxt($('dexCount'), dc + ' / ' + CHARS.length + ' 발견');
     setTxt($('dexCount2'), dc + ' / ' + CHARS.length);
     hudCache.dex = dc;
+  }
+}
+
+function updateHeroLabel(){
+  setTxt($('heroName'), HEROES[G.hero].name);
+}
+
+function switchHero(){
+  G.hero = (G.hero + 1) % HEROES.length;
+  persistHero();
+  paintHero();
+  updateHeroLabel();
+  var hb = $('heroBtn');
+  if (hb){ hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop'); }
+  tone(920, 0.08, 'sine', 0.06);
+  tone(1240, 0.1, 'triangle', 0.04, 0.06);
+  if (G.started && G.heroX !== null){
+    addFloat(G.heroX, world.lineY - actorLayout().heroH*0.85, '안녕!', '#2f6fe0', 0.9);
   }
 }
 
@@ -1592,6 +1901,8 @@ function bindUI(){
   if (db) db.addEventListener('click', function(){ openSheet(); });
   var rb = $('restartBtn');
   if (rb) rb.addEventListener('click', askRestart);
+  var hb = $('heroBtn');
+  if (hb) hb.addEventListener('click', switchHero);
 
   var st = $('startBtn');
   if (st) st.addEventListener('click', function(){ startGame(); });
@@ -1628,6 +1939,7 @@ function frame(ts){
     if (G.comboTimer <= 0){ G.comboTimer = 0; G.combo = 0; }
   }
   G.shake *= Math.exp(-4.5*dt);
+  updateActors(dt);
 
   if (!G.over && !G.paused){
     acc += dt;
@@ -1653,6 +1965,9 @@ function boot(){
   bindUI();
   buildDex();
   buildStartArt();
+  loadArt();
+  paintHero();
+  updateHeroLabel();
 
   layout();
   G.nextLevel = nextRandomLevel();
@@ -1690,6 +2005,7 @@ window.__mongle = {
   physics: physics, drop: drop, restart: restart, layout: layout,
   spawn: function(lv, x, y){ var b = makeBody(x, y, lv); G.bodies.push(b); unlock(lv); return b; },
   merge: merge, CHARS: CHARS, radiusFor: radiusFor, render: render, paint: paintChar,
+  ART: ART, paintHero: paintHero, updateActors: updateActors, actorLayout: actorLayout, sprite: sprite,
   nextLevel: function(v){ G.nextLevel = v; G.aimX = world.w/2; },
   start: function(){ G.started = true; hideOverlay('startOver'); }
 };

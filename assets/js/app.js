@@ -1,0 +1,611 @@
+/* ==========================================================================
+   WOO GAME · 성우 & 은우 놀이터 — portal interactions
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var PLAY_URL = "./monggeul.html";
+
+  var PEOPLE = {
+    eunwoo: {
+      id: "eunwoo",
+      name: "은우",
+      emoji: "🐣",
+      role: "놀이터 길잡이 · 막내",
+      img: "assets/img/char-eunwoo.webp",
+      tag: "동그란 안경 너머로 새 몽글을 제일 먼저 발견하는 막내예요. 노란색을 좋아하고, 주머니에는 늘 몽글 알이 한 알씩 들어 있어요.",
+      stats: [
+        ["레벨", "7"],
+        ["도감", "10 / 10"],
+        ["최고 콤보", "×12"],
+        ["좋아하는 색", "노랑"]
+      ],
+      items: [
+        ["🐣", "새 몽글이 나타나면 누구보다 먼저 달려가요."],
+        ["✨", "진화할 때 나는 반짝 소리를 제일 좋아해요."],
+        ["🎒", "비밀 주머니에는 늘 몽글 알 하나를 숨겨 둬요."]
+      ]
+    },
+    ari: {
+      id: "ari",
+      name: "아리",
+      emoji: "🐱",
+      role: "마스코트 · 은빛 태비",
+      img: "assets/img/char-cat-mascot.webp",
+      tag: "은빛 털에 검은 소용돌이 무늬가 있는 놀이터 마스코트 고양이예요. 창가 햇살을 제일 좋아하고, 몽글이가 진화할 때마다 꼬리를 살랑살랑 흔들어요.",
+      stats: [
+        ["레벨", "9"],
+        ["오늘의 낮잠", "3번"],
+        ["제일 좋아하는 것", "햇살"],
+        ["특기", "꼬리 인사"]
+      ],
+      items: [
+        ["☀️", "창가 햇살 자리를 늘 먼저 차지해요."],
+        ["🐾", "게임이 잘 풀리면 앞발로 하이파이브를 해요."],
+        ["🧶", "몽글 알을 굴리는 놀이를 좋아해요."]
+      ]
+    },
+    seongwoo: {
+      id: "seongwoo",
+      name: "성우",
+      emoji: "🎮",
+      role: "놀이터 기록 담당 · 형",
+      img: "assets/img/char-seongwoo.webp",
+      tag: "가방을 메고 다니며 놀이터 기록을 적어 두는 형이에요. 어려운 단계도 차분하게 하나씩 풀어 가고, 새 기록이 나오면 제일 먼저 알려 줘요.",
+      stats: [
+        ["레벨", "11"],
+        ["도감", "10 / 10"],
+        ["최고 콤보", "×21"],
+        ["좋아하는 색", "크림"]
+      ],
+      items: [
+        ["📒", "오늘의 최고 점수를 가방 속 수첩에 적어 둬요."],
+        ["🏆", "황금 왕관 킹몽글을 두 번 만들었어요."],
+        ["🤝", "동생이 막히면 조용히 힌트를 건네요."]
+      ]
+    }
+  };
+
+  var GAMES = [
+    {
+      id: "monggeul",
+      kind: "game",
+      title: "몽글몽글 진화 놀이터",
+      emoji: ["🥚", "🐣", "🍊", "🐥"],
+      badge: "PLAY",
+      desc: "같은 몽글끼리 만나면 한 단계씩 진화해요. 꼬마 몽글이부터 황금 왕관 킹몽글까지 10단계를 모아 보세요.",
+      chips: ["10단계 진화", "주인공 2명", "무료"],
+      href: PLAY_URL,
+      status: "지금 바로 플레이",
+      role: "지금 놀 수 있는 게임",
+      panelTag:
+        "같은 몽글을 만나게 붙이면 한 단계씩 진화하는 말랑 합치기 놀이예요. 성우와 은우 중 주인공을 골라 시작할 수 있어요.",
+      stats: [
+        ["진화 단계", "10단계"],
+        ["주인공", "성우 · 은우"],
+        ["조작", "탭 / 클릭"],
+        ["이용료", "무료"]
+      ],
+      items: [
+        ["1", "가운데로 떨어지는 몽글을 놓을 곳을 골라요."],
+        ["2", "같은 몽글이 만나면 한 단계 위로 진화해요."],
+        ["3", "도감을 채워 황금 왕관 킹몽글까지 만들어요."]
+      ],
+      cta: "▶ 바로 플레이"
+    },
+    {
+      id: "color",
+      kind: "game",
+      title: "몽글 색칠 놀이",
+      emoji: ["🎨", "🖍️"],
+      badge: "SOON",
+      desc: "좋아하는 몽글을 골라 알록달록 색을 칠하는 놀이를 준비하고 있어요.",
+      chips: ["준비 중"],
+      soon: true,
+      status: "다음 놀이 준비 중",
+      role: "준비 중인 게임",
+      panelTag: "좋아하는 몽글을 골라 색을 칠하고, 내가 만든 몽글을 도감에 저장하는 놀이예요. 지금 열심히 만들고 있어요.",
+      stats: [
+        ["단계", "준비 중"],
+        ["조작", "탭 / 클릭"],
+        ["이용료", "무료 예정"],
+        ["공개", "곧"]
+      ],
+      items: [
+        ["🖍️", "몽글 10종을 골라 자유롭게 색칠해요."],
+        ["💾", "내가 칠한 몽글을 도감에 저장해요."],
+        ["🎁", "완성하면 놀이터에 전시돼요."]
+      ]
+    },
+    {
+      id: "run",
+      kind: "game",
+      title: "놀이터 달리기",
+      emoji: ["🏃", "🌳"],
+      badge: "SOON",
+      desc: "성우와 은우가 놀이터를 가로질러 달리는 미니 러닝 게임을 준비하고 있어요.",
+      chips: ["준비 중"],
+      soon: true,
+      status: "다음 놀이 준비 중",
+      role: "준비 중인 게임",
+      panelTag: "점프하고 숨으며 놀이터 끝까지 달리는 짧고 신나는 달리기 놀이예요. 장애물과 아이템을 다듬고 있어요.",
+      stats: [
+        ["단계", "준비 중"],
+        ["조작", "탭 / 클릭"],
+        ["이용료", "무료 예정"],
+        ["공개", "곧"]
+      ],
+      items: [
+        ["🌳", "나무와 그네 사이를 지나며 달려요."],
+        ["⏱️", "가장 빠른 기록에 도전해요."],
+        ["👟", "성우와 은우 중 달릴 친구를 골라요."]
+      ]
+    }
+  ];
+
+  var BOOTHS = [
+    {
+      id: "monggeul",
+      icon: "🐣",
+      label: "몽글몽글 진화 놀이터",
+      status: "지금 바로 입장",
+      link: PLAY_URL
+    },
+    {
+      id: "soon",
+      icon: "🎮",
+      label: "새 게임 준비 중",
+      status: "곧 열려요",
+      link: null
+    }
+  ];
+
+  var state = {
+    selected: { type: "game", id: "monggeul" },
+    toastTimer: 0
+  };
+
+  var $ = function (sel, root) {
+    return (root || document).querySelector(sel);
+  };
+
+  function h(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function pad(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function findGame(id) {
+    for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i];
+    return null;
+  }
+
+  function toast(msg) {
+    var el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () {
+      el.classList.remove("is-on");
+    }, 2400);
+  }
+
+  /* ---------- clock ---------- */
+  var clockFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Seoul",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+  var dateFmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  });
+  var weekFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", weekday: "short" });
+
+  function tickClock() {
+    var el = $("#kst-clock");
+    if (el) el.textContent = clockFmt.format(new Date()) + " KST";
+  }
+
+  function stampSceneDate() {
+    var el = $("#scene-date");
+    if (!el) return;
+    var now = new Date();
+    var parts = dateFmt.formatToParts(now);
+    var map = {};
+    parts.forEach(function (p) {
+      map[p.type] = p.value;
+    });
+    el.textContent = map.year + "-" + map.month + "-" + map.day + " (" + weekFmt.format(now).replace("요일", "") + ")";
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(mode) {
+    document.documentElement.dataset.theme = mode;
+    var btn = $("#theme-toggle");
+    if (btn) {
+      var dark = mode === "dark";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? "밝은 화면으로 전환" : "어두운 화면으로 전환");
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#0d1b24" : "#eaf7ff");
+    try {
+      localStorage.setItem("woo-game-theme", mode);
+    } catch (e) {}
+  }
+
+  /* ---------- render: booths ---------- */
+  function renderBooths() {
+    var host = $("#booths");
+    if (!host) return;
+    host.textContent = "";
+    BOOTHS.forEach(function (b) {
+      var wrap = h("div", "booth" + (b.link ? "" : " booth--soon"));
+      wrap.dataset.id = b.id;
+
+      var main = h("button", "booth__main");
+      main.type = "button";
+      main.setAttribute("aria-pressed", "false");
+
+      main.appendChild(h("span", "booth__icon", b.icon));
+      main.appendChild(h("span", "booth__label", b.label));
+
+      var st = h("span", "booth__status");
+      var dot = h("i", b.link ? "" : "t-gold");
+      st.appendChild(dot);
+      st.appendChild(document.createTextNode(b.status));
+      main.appendChild(st);
+
+      main.addEventListener("click", function () {
+        select({ type: "booth", id: b.id });
+        if (!b.link) toast("새 게임을 준비하고 있어요. 조금만 기다려 주세요!");
+      });
+
+      wrap.appendChild(main);
+
+      if (b.link) {
+        var go = h("a", "booth__go", "▶ 입장");
+        go.href = b.link;
+        go.setAttribute("aria-label", b.label + " 바로 입장");
+        wrap.appendChild(go);
+      }
+
+      host.appendChild(wrap);
+    });
+    syncActive();
+  }
+
+  /* ---------- render: figures ---------- */
+  function renderFigures() {
+    var host = $("#figures");
+    if (!host) return;
+    host.textContent = "";
+    ["eunwoo", "ari", "seongwoo"].forEach(function (id) {
+      var p = PEOPLE[id];
+      var btn = h("button", "figure");
+      btn.type = "button";
+      btn.dataset.id = id;
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", p.name + " 소개 보기");
+
+      var media = h("span", "figure__media");
+      var img = document.createElement("img");
+      img.src = p.img;
+      img.alt = p.name + " 캐릭터";
+      img.width = 700;
+      img.height = 1400;
+      img.loading = "eager";
+      media.appendChild(img);
+
+      var plate = h("span", "figure__plate");
+      plate.appendChild(h("span", "figure__name", p.name));
+      plate.appendChild(h("span", "figure__role", id === "ari" ? p.role : p.role.split(" · ")[0]));
+
+      btn.appendChild(media);
+      btn.appendChild(plate);
+      btn.addEventListener("click", function () {
+        select({ type: "person", id: id });
+      });
+      host.appendChild(btn);
+    });
+    syncActive();
+  }
+
+  /* ---------- render: game cards ---------- */
+  function renderGames() {
+    var host = $("#games-grid");
+    if (!host) return;
+    host.textContent = "";
+    GAMES.forEach(function (g) {
+      var card = h("article", "game-card" + (g.soon ? " game-card--soon" : ""));
+      card.dataset.id = g.id;
+
+      var art = h("div", "game-card__art");
+      art.setAttribute("aria-hidden", "true");
+      (g.emoji || []).forEach(function (e) {
+        art.appendChild(h("em", null, e));
+      });
+      var badge = h("span", "game-card__badge" + (g.soon ? " game-card__badge--soon" : ""), g.badge);
+      art.appendChild(badge);
+      card.appendChild(art);
+
+      var body = h("div", "game-card__body");
+      body.appendChild(h("h3", "game-card__title", g.title));
+      body.appendChild(h("p", "game-card__desc", g.desc));
+
+      var chips = h("div", "game-card__chips");
+      (g.chips || []).forEach(function (c) {
+        chips.appendChild(h("span", "chip", c));
+      });
+      body.appendChild(chips);
+
+      var cta = h("div", "game-card__cta");
+      if (g.soon) {
+        var b = h("button", "btn btn--ghost", "준비 중이에요");
+        b.type = "button";
+        b.addEventListener("click", function () {
+          select({ type: "game", id: g.id });
+          toast(g.title + " 게임을 만들고 있어요!");
+        });
+        cta.appendChild(b);
+      } else {
+        var a = h("a", "btn btn--primary", g.cta || "▶ 바로 플레이");
+        a.href = g.href;
+        a.setAttribute("aria-label", g.title + " 바로 플레이");
+        a.addEventListener("click", function () {
+          select({ type: "game", id: g.id });
+        });
+        cta.appendChild(a);
+        var info = h("button", "btn btn--ghost btn--sm", "소개 보기");
+        info.type = "button";
+        info.style.marginTop = "6px";
+        info.addEventListener("click", function () {
+          select({ type: "game", id: g.id });
+          var panel = $("#panel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        cta.appendChild(info);
+      }
+      body.appendChild(cta);
+      card.appendChild(body);
+      host.appendChild(card);
+    });
+  }
+
+  /* ---------- render: panel ---------- */
+  function panelActions(playable) {
+    var box = h("div", "panel__actions");
+    if (playable) {
+      var play = h("a", "btn btn--primary", "게임 플레이하기 (몽글몽글 진화 놀이터)");
+      play.href = PLAY_URL;
+      box.appendChild(play);
+    } else {
+      var soonBtn = h("button", "btn btn--ghost", "준비 중이에요 · 게임 목록 보기");
+      soonBtn.type = "button";
+      soonBtn.addEventListener("click", function () {
+        var games = $("#games");
+        if (games) games.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      box.appendChild(soonBtn);
+    }
+    var list = h("a", "btn btn--ghost", "게임 목록 보기");
+    list.href = "#games";
+    box.appendChild(list);
+    return box;
+  }
+
+  function renderPanel() {
+    var panel = $("#panel");
+    if (!panel) return;
+    panel.textContent = "";
+
+    var sel = state.selected;
+    var isPerson = sel.type === "person";
+    var person = isPerson ? PEOPLE[sel.id] : null;
+    var booth = sel.type === "booth" ? BOOTHS.filter(function (b) { return b.id === sel.id; })[0] : null;
+    var game = sel.type === "game" ? findGame(sel.id) : booth && booth.link ? findGame("monggeul") : null;
+
+    var eyebrow = h("span", "panel__eyebrow", isPerson ? "Player" : booth && !booth.link ? "Coming soon" : "Game booth");
+
+    if (isPerson) {
+      var av = h("div", "panel__avatar");
+      var im = document.createElement("img");
+      im.src = person.img;
+      im.alt = "";
+      av.appendChild(im);
+      panel.appendChild(av);
+    } else {
+      var av2 = h("div", "panel__avatar");
+      av2.appendChild(h("span", null, booth ? booth.icon : game && game.soon ? "🧩" : "🐣"));
+      panel.appendChild(av2);
+    }
+
+    panel.appendChild(eyebrow);
+
+    if (isPerson) {
+      panel.appendChild(h("h2", "panel__title", person.name));
+      panel.appendChild(h("p", "panel__role", person.role));
+      panel.appendChild(h("p", "panel__tag", person.tag));
+
+      var stats = h("div", "panel__stats");
+      person.stats.forEach(function (s) {
+        var box = h("div", "panel__stat");
+        box.appendChild(h("span", null, s[0]));
+        box.appendChild(h("strong", null, s[1]));
+        stats.appendChild(box);
+      });
+      panel.appendChild(stats);
+
+      panel.appendChild(h("div", "panel__subhead", "이런 걸 좋아해요"));
+      var items = h("div", "panel__items");
+      person.items.forEach(function (it) {
+        var row = h("div", "panel__item");
+        row.appendChild(h("em", null, it[0]));
+        row.appendChild(h("span", null, it[1]));
+        items.appendChild(row);
+      });
+      panel.appendChild(items);
+
+      panel.appendChild(panelActions(true));
+      panel.appendChild(
+        h(
+          "p",
+          "panel__foot",
+          isPerson && person.id === "ari"
+            ? "아리는 놀이터 마스코트예요. 몽글몽글 진화 놀이터에서도 만날 수 있어요."
+            : "성우와 은우는 이 놀이터의 주인공이에요. 게임에서 만나요!"
+        )
+      );
+      return;
+    }
+
+    // booth or game
+    if (booth && !booth.link) {
+      var soonGame = GAMES.filter(function (g) { return g.soon; });
+      panel.appendChild(h("h2", "panel__title", booth.label));
+      panel.appendChild(h("p", "panel__role", "다음 놀이를 준비하고 있어요"));
+      panel.appendChild(
+        h(
+          "p",
+          "panel__tag",
+          "성우와 은우가 새 게임을 만들고 있어요. 완성되면 이 자리에서 바로 열 수 있어요. 그동안 몽글몽글 진화 놀이터에서 먼저 놀아 보세요!"
+        )
+      );
+
+      var stats2 = h("div", "panel__stats");
+      [["지금 플레이", "1개"], ["준비 중", soonGame.length + "개"], ["업데이트", "곧"], ["이용료", "무료"]].forEach(function (s) {
+        var box = h("div", "panel__stat");
+        box.appendChild(h("span", null, s[0]));
+        box.appendChild(h("strong", null, s[1]));
+        stats2.appendChild(box);
+      });
+      panel.appendChild(stats2);
+
+      panel.appendChild(h("div", "panel__subhead", "준비 중인 게임"));
+      var items2 = h("div", "panel__items");
+      soonGame.forEach(function (g) {
+        var row = h("div", "panel__item");
+        row.appendChild(h("em", null, g.emoji ? g.emoji[0] : "🎮"));
+        row.appendChild(h("span", null, g.title + " · " + g.status));
+        items2.appendChild(row);
+      });
+      panel.appendChild(items2);
+
+      panel.appendChild(panelActions(true));
+      panel.appendChild(h("p", "panel__foot", "새 게임 소식은 이 페이지에서 가장 먼저 알려 드려요."));
+      return;
+    }
+
+    if (!game) return;
+
+    panel.appendChild(h("h2", "panel__title", game.title));
+    panel.appendChild(h("p", "panel__role", game.role));
+    panel.appendChild(h("p", "panel__tag", game.panelTag));
+
+    var stats3 = h("div", "panel__stats");
+    game.stats.forEach(function (s) {
+      var box = h("div", "panel__stat");
+      box.appendChild(h("span", null, s[0]));
+      box.appendChild(h("strong", null, s[1]));
+      stats3.appendChild(box);
+    });
+    panel.appendChild(stats3);
+
+    panel.appendChild(h("div", "panel__subhead", game.soon ? "이렇게 놀아요" : "놀이 방법"));
+    var items3 = h("div", "panel__items");
+    game.items.forEach(function (it) {
+      var row = h("div", "panel__item");
+      row.appendChild(h("em", null, it[0]));
+      row.appendChild(h("span", null, it[1]));
+      items3.appendChild(row);
+    });
+    panel.appendChild(items3);
+
+    panel.appendChild(panelActions(!game.soon));
+    panel.appendChild(
+      h("p", "panel__foot", game.soon ? "완성되면 이 자리에서 바로 입장할 수 있어요." : "휴대폰·태블릿·컴퓨터 모두에서 플레이할 수 있어요.")
+    );
+  }
+
+  function syncActive() {
+    var sel = state.selected;
+    document.querySelectorAll(".booth").forEach(function (el) {
+      var on = sel.type === "booth" && el.dataset.id === sel.id;
+      el.classList.toggle("is-active", on);
+      var main = el.querySelector(".booth__main");
+      if (main) main.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll(".game-card").forEach(function (el) {
+      var on = sel.type === "game" && el.dataset.id === sel.id;
+      el.classList.toggle("is-active", on);
+    });
+    document.querySelectorAll(".figure").forEach(function (el) {
+      var on = sel.type === "person" && el.dataset.id === sel.id;
+      el.classList.toggle("is-active", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function select(sel) {
+    state.selected = sel;
+    syncActive();
+    renderPanel();
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    try {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    } catch (e) {}
+
+    renderBooths();
+    renderFigures();
+    renderGames();
+    renderPanel();
+    tickClock();
+    stampSceneDate();
+    setInterval(tickClock, 1000);
+
+    var themeBtn = $("#theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+        toast(next === "dark" ? "저녁 놀이터로 바꿨어요" : "낮 놀이터로 바꿨어요");
+      });
+    }
+
+    var refreshBtn = $("#refresh-btn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        refreshBtn.classList.add("is-spinning");
+        setTimeout(function () {
+          refreshBtn.classList.remove("is-spinning");
+        }, 720);
+        renderBooths();
+        renderFigures();
+        renderGames();
+        renderPanel();
+        tickClock();
+        toast("놀이터를 새로 열었어요");
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

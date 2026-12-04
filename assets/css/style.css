@@ -920,7 +920,7 @@ main {
   justify-content: center;
   gap: 4px;
   height: 146px;
-  padding-bottom: 10px;
+  padding-bottom: 4px;
   overflow: hidden;
   background: linear-gradient(160deg, #d9f2ff 0%, #e9fff6 48%, #fff4d8 100%);
 }
@@ -935,8 +935,9 @@ main {
 .game-card__art em {
   position: relative;
   z-index: 1;
+  display: block;
   font-size: 40px;
-  line-height: 1;
+  line-height: 1.35;
   font-style: normal;
   filter: drop-shadow(0 6px 8px rgba(40, 90, 60, 0.18));
 }

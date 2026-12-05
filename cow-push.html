@@ -667,7 +667,7 @@ var PAL = {
   hero:  { body:"#FFFDF6", patch:"#585463", line:"#E2D3BD", snout:"#FFC2CB", snoutD:"#E8909D", ear:"#FBE6D2", horn:"#F4DFB6", hoof:"#D9B58D", blush:"#FFB3C1", blanket:"#BFE3F7" },
   cow:   { body:"#FFFCF3", patch:"#6B6478", line:"#E4D6C2", snout:"#FFC8D0", snoutD:"#E796A2", ear:"#F8E4D0", horn:"#F1DCB4", hoof:"#D6B189", blush:"#FFB9C6", blanket:"#CBE9C1" },
   calf:  { body:"#FFF6E2", patch:"#C9A98C", line:"#EBD9C0", snout:"#FFCBD3", snoutD:"#E89AA6", ear:"#FFE9D6", horn:"#F0DFC0", hoof:"#DDBD9A", blush:"#FFAFC0", blanket:"#FFE0C9" },
-  bull:  { body:"#DCA672", patch:"#B4794A", line:"#C08C5B", snout:"#F0BFAE", snoutD:"#CE8E7C", ear:"#C99367", horn:"#FFF4D8", hoof:"#8F5F33", blush:"#E9A08F", blanket:"#E8C48A" }
+  bull:  { body:"#DCA672", patch:"#B4794A", line:"#C08C5B", snout:"#F0BFAE", snoutD:"#CE8E7C", ear:"#C99367", horn:"#FFF4D8", hoof:"#8F5F33", blush:"#E9A08F", blanket:"#C6D9F2" }
 };
 
 function cowArt(len, pal, opt){
@@ -969,11 +969,12 @@ function pieceSVG(p, idx){
   else if(p.t === "cow") art = cowFront(len, PAL.cow, {});
   else if(p.t === "calf") art = cowFront(len, PAL.calf, {small:true});
   else if(p.t === "bull") art = cowFront(len, PAL.bull, {});
-  else if(p.t === "hay") art = hayStack(len);
-  else if(p.t === "crate") art = crateStack(len);
+  else if(p.t === "hay"){ art = '<g transform="translate(1 0) rotate(90)">' + hayArt(len) + '</g>'; }
+  else if(p.t === "crate"){ art = '<g transform="translate(1 0) rotate(90)">' + crateArt(len) + '</g>'; }
   else art = cowFront(len, PAL.cow, {});
+  var flat = (p.t === "hay" || p.t === "crate");
   var up = (idx % 2 === 0);
-  var g = up ? ('<g transform="translate(0,'+len+') scale(1,-1)">'+art+'</g>') : art;
+  var g = (flat || !up) ? art : ('<g transform="translate(0,'+len+') scale(1,-1)">'+art+'</g>');
   return '<svg viewBox="0 0 1 '+len+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
          '<rect x="0" y="0" width="1" height="'+len+'" fill="transparent"/>'+g+'</svg>';
 }

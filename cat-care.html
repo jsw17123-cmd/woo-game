@@ -979,7 +979,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function syncButtons() {
     var feed = $("#feedBtn"), play = $("#playBtn"), bathB = $("#bathBtn"), sleepB = $("#sleepBtn");
     if (feed) feed.disabled = busy.eat || busy.sleep;
-    if (play) play.disabled = busy.sleep || busy.bath;
+    if (play) play.disabled = busy.sleep || busy.bath || busy.eat;
     if (bathB) bathB.disabled = busy.bath || busy.sleep || busy.eat;
     if (sleepB) {
       sleepB.disabled = busy.eat || busy.bath;
@@ -1061,6 +1061,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
     if (busy.play) { finishPlay(false); return; }
     if (busy.sleep) { say("쿨쿨... 자는 중이냥"); return; }
     if (busy.eat || busy.bath) return;
+    closeSnacks();
     busy.play = true;
     playHits = 0;
     var toy = $("#toy");
@@ -1115,6 +1116,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 
   function bath() {
     if (busy.bath || busy.sleep || busy.eat) return;
+    closeSnacks();
     busy.bath = true;
     syncButtons();
     petAnim("act-bath", 2500);
@@ -1142,6 +1144,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function sleep() {
     if (busy.sleep) { wake(); return; }
     if (busy.eat || busy.bath) return;
+    closeSnacks();
     if (busy.play) finishPlay(false);
     busy.sleep = true;
     syncButtons();

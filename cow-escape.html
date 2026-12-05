@@ -533,7 +533,7 @@ function resize(){
   cv.style.width = W + "px";
   cv.style.height = H + "px";
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  unit = clamp(Math.min(W, H) / 430, 0.6, 1.55);
+  unit = clamp(Math.min(W, H) / 410, 0.6, 1.85);
   computeField();
   if(game.loaded){
     rescale(oldW, oldH);
@@ -1133,16 +1133,14 @@ function cowR(c){ return cowSize(c) * 0.31; }
 
 function moveHerd(dt){
   var p = game.player;
-  var nodes = [];
-  if(game.companion && !heroOf().cat) nodes.push(game.companion);
-  for(var i=0;i<game.herd.length;i++) nodes.push(game.herd[i]);
+  var nodes = game.herd.slice();
 
   var prevX = p.x, prevY = p.y, prevR = p.r;
   for(var n=0; n<nodes.length; n++){
     var node = nodes[n];
-    var nr = (node === game.companion) ? node.r : cowR(node);
+    var nr = cowR(node);
     node.r = nr;
-    var gap = prevR + nr + (node === game.companion ? 6*unit : 4*unit);
+    var gap = prevR + nr + 4*unit;
     var dx = prevX - node.x, dy = prevY - node.y;
     var d = Math.sqrt(dx*dx + dy*dy) || 0.001;
     var ux = dx/d, uy = dy/d;
@@ -1159,8 +1157,22 @@ function moveHerd(dt){
     node.by = node.y + ux * sway;
     prevX = node.x; prevY = node.y; prevR = nr;
   }
-  // 무리의 소는 계속 살짝 들썩
-  game.herd.forEach(function(c){ c.vx = 0; });
+
+  // 고양이 친구는 주인공 옆에서 따라온다
+  var comp = game.companion;
+  if(comp && !heroOf().cat){
+    var ctx = p.x - 36 * unit;
+    var cty = p.y + 9 * unit;
+    var k2 = 1 - Math.exp(-9 * dt);
+    var cx0 = comp.x, cy0 = comp.y;
+    comp.x += (ctx - comp.x) * k2;
+    comp.y += (cty - comp.y) * k2;
+    comp.spd = dist(comp.x, comp.y, cx0, cy0) / Math.max(dt, 0.001);
+    comp.phase = (comp.phase || 0) + dt * (6 + comp.spd / (24 * unit));
+    comp.bx = comp.x;
+    comp.by = comp.y;
+  }
+
   game.cows.forEach(function(c){
     if(c.state !== "follow" && c.state !== "stream"){ c.bx = c.x; c.by = c.y; }
   });
@@ -1413,45 +1425,46 @@ function stageDown(){
 
 /* ══════════════ 그리기 ══════════════ */
 function drawFence(g, f){
-  var rad = 5 * unit;
+  var horiz = f.w >= f.h;
+  var wood = "#eec295", wood2 = "#e0ae7c", post = "#d6a068";
+  var edge = "rgba(120,78,44,.45)";
+  var railT = Math.min(f.w, f.h) * 0.36;
   g.save();
-  g.globalAlpha = 0.16;
+  g.globalAlpha = 0.15;
   g.fillStyle = "#2f4a2c";
-  rr(g, f.x + 2*unit, f.y + 3*unit, f.w, f.h, rad); g.fill();
+  rr(g, f.x + 2*unit, f.y + 3.5*unit, f.w, f.h, railT); g.fill();
+  g.globalAlpha = 1;
+  g.lineWidth = Math.max(0.8, 1 * unit);
+
+  var i, off;
+  if(horiz){
+    for(i = 0; i < 2; i++){
+      off = f.h * (i ? 0.56 : 0.1);
+      rr(g, f.x, f.y + off, f.w, railT, railT * 0.5);
+      g.fillStyle = i ? wood2 : wood; g.fill();
+      g.strokeStyle = edge; g.stroke();
+    }
+    [1, 2, 3].forEach(function(n){
+      var px = f.x + f.w * (n / 4) - 3*unit;
+      rr(g, px, f.y - 2*unit, 6*unit, f.h + 4*unit, 3*unit);
+      g.fillStyle = post; g.fill();
+      g.strokeStyle = edge; g.stroke();
+    });
+  } else {
+    for(i = 0; i < 2; i++){
+      off = f.w * (i ? 0.56 : 0.1);
+      rr(g, f.x + off, f.y, railT, f.h, railT * 0.5);
+      g.fillStyle = i ? wood2 : wood; g.fill();
+      g.strokeStyle = edge; g.stroke();
+    }
+    [1, 2, 3].forEach(function(n){
+      var py = f.y + f.h * (n / 4) - 3*unit;
+      rr(g, f.x - 2*unit, py, f.w + 4*unit, 6*unit, 3*unit);
+      g.fillStyle = post; g.fill();
+      g.strokeStyle = edge; g.stroke();
+    });
+  }
   g.restore();
-
-  var grd = g.createLinearGradient(f.x, f.y, f.x, f.y + f.h);
-  grd.addColorStop(0, "#f0c692");
-  grd.addColorStop(1, "#c88f57");
-  g.fillStyle = grd;
-  rr(g, f.x, f.y, f.w, f.h, rad);
-  g.fill();
-  g.strokeStyle = "rgba(120,78,44,.5)";
-  g.lineWidth = Math.max(1, 1.2 * unit);
-  g.stroke();
-
-  g.strokeStyle = "rgba(120,78,44,.22)";
-  g.lineWidth = 1 * unit;
-  if(f.w >= f.h){
-    g.beginPath();
-    g.moveTo(f.x + 4*unit, f.y + f.h*0.42);
-    g.lineTo(f.x + f.w - 4*unit, f.y + f.h*0.42);
-    g.stroke();
-  } else {
-    g.beginPath();
-    g.moveTo(f.x + f.w*0.42, f.y + 4*unit);
-    g.lineTo(f.x + f.w*0.42, f.y + f.h - 4*unit);
-    g.stroke();
-  }
-  // 기둥
-  g.fillStyle = "#b9803f";
-  if(f.w >= f.h){
-    rr(g, f.x - 1*unit, f.y - 3*unit, 5*unit, f.h + 6*unit, 2*unit); g.fill();
-    rr(g, f.x + f.w - 4*unit, f.y - 3*unit, 5*unit, f.h + 6*unit, 2*unit); g.fill();
-  } else {
-    rr(g, f.x - 3*unit, f.y - 1*unit, f.w + 6*unit, 5*unit, 2*unit); g.fill();
-    rr(g, f.x - 3*unit, f.y + f.h - 4*unit, f.w + 6*unit, 5*unit, 2*unit); g.fill();
-  }
 }
 
 function drawHay(g, h){
@@ -1809,9 +1822,10 @@ function drawGate(g){
   g.lineWidth = 1.3*unit; g.stroke();
 
   // 간판
-  var sw = Math.min(gw * 0.86, 132 * unit);
+  var sw = Math.min(gw * 0.86, 136 * unit);
   var sh = 21 * unit;
-  rr(g, gx - sw/2, gy - gh - 9*unit - sh - 3*unit, sw, sh, 6*unit);
+  var signY = gy - gh - 9*unit - sh + 2*unit;
+  rr(g, gx - sw/2, signY, sw, sh, 6*unit);
   g.fillStyle = gate.open ? "#fffbe8" : "#fff5e0";
   g.fill();
   g.strokeStyle = gate.open ? "#ffcb5c" : "rgba(170,130,80,.6)";
@@ -1821,7 +1835,7 @@ function drawGate(g){
   g.font = "800 " + Math.round(11 * unit) + "px 'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.fillText(gate.open ? "초원 출구 ▶" : "초원 출구", gx, gy - gh - 9*unit - sh/2 - 2.5*unit);
+  g.fillText(gate.open ? "초원 출구 ▶" : "초원 출구", gx, signY + sh/2);
   g.restore();
 
   // 잠김 표시
@@ -1834,15 +1848,24 @@ function drawGate(g){
     g.lineTo(gx + gw/2 - postW, gy - gh*0.42);
     g.stroke();
     g.setLineDash([]);
-    g.save();
-    g.font = Math.round(13 * unit) + "px sans-serif";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.fillText("🔒", gx, gy - gh*0.42 - 9*unit);
-    g.restore();
+    // 작은 자물쇠
+    var lx = gx, ly = gy - gh*0.42 - 12*unit;
+    g.strokeStyle = "rgba(150,110,60,.85)";
+    g.lineWidth = 2 * unit;
+    g.beginPath();
+    g.arc(lx, ly - 1*unit, 3.4*unit, Math.PI, 0);
+    g.stroke();
+    g.fillStyle = "#ffcf63";
+    rr(g, lx - 5.4*unit, ly - 1.4*unit, 10.8*unit, 8.4*unit, 2.2*unit);
+    g.fill();
+    g.strokeStyle = "rgba(150,110,60,.85)";
+    g.lineWidth = 1.2 * unit;
+    g.stroke();
+    g.fillStyle = "rgba(140,98,40,.8)";
+    g.beginPath(); g.arc(lx, ly + 2.6*unit, 1.3*unit, 0, TAU); g.fill();
   } else {
     // 열린 화살표
-    var ay = gy - gh - 9*unit - sh - 8*unit + Math.sin(game.t * 4) * 3 * unit;
+    var ay = gy - gh - 9*unit - sh - 4*unit + Math.sin(game.t * 4) * 3 * unit;
     g.fillStyle = "#ffb73d";
     g.beginPath();
     g.moveTo(gx, ay + 9*unit);

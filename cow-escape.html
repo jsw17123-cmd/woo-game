@@ -2158,7 +2158,7 @@ function showClear(){
   var i = game.stage;
   var stars = game.lastStars;
   el.clearStarsOn.textContent = new Array(stars + 1).join("★");
-  el.clearStarsOff.textContent = new Array(4 - stars + 1).join("☆");
+  el.clearStarsOff.textContent = new Array(3 - stars + 1).join("☆");
   el.clearTitle.textContent = THEMES[i % THEMES.length].name + " 탈출!";
   el.clearSub.textContent = "소 " + game.totalCows + "마리를 모두 초원에 보냈어요. +" + game.bonus + " 보너스!";
   el.clearScore.textContent = game.score;

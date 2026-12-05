@@ -1367,7 +1367,12 @@ html[data-theme="dark"] .toast {
 }
 
 @media (max-width: 760px) {
+  .scene {
+    height: 520px;
+  }
+
   .booths {
+    top: 88px;
     gap: 5px;
     flex-wrap: wrap;
     align-content: flex-start;

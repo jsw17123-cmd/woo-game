@@ -1042,36 +1042,58 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
   /* ==========================================================
      9. 집게 상태 기계
      ========================================================== */
-  function sortedTop(x) {
-    var best = null, bestY = 1e9;
+  /* 집게 판정 기준 --------------------------------------------------
+     ratio = 인형 중심에서 집게 중심까지의 거리 / 인형 반지름.
+     · ratio <= GRAB_SOLID : 발이 인형을 깔끔하게 감싼 상태 → 절대 미끄러지지 않고
+                            경품구까지 100% 옮겨요.
+     · GRAB_SOLID ~ GRAB_EDGE : 발끝으로 가장자리만 걸친 상태 → 잡히긴 하지만
+                            아주 살짝 미끄러질 수 있어요(최대 30%).
+     · GRAB_EDGE 밖 : 발이 닿지 않아 그냥 헛집기. */
+  var GRAB_SOLID = 0.82;
+  var GRAB_EDGE = 1.12;
+  var GRAB_DROP = 0.3;
+
+  function grabRatio(p) { return Math.abs(p.x - claw.x) / Math.max(1, p.r); }
+
+  // 하강 목표: 집게 바로 아래에서 가장 잘 맞은(중심에 가까운) 인형 (없으면 바닥까지)
+  function aimTop(x) {
+    var best = null, bestRatio = 1e9, bestY = 1e9;
     for (var i = 0; i < plushies.length; i++) {
       var p = plushies[i];
       if (p.held || p.mode !== "pile") continue;
-      if (Math.abs(p.x - x) > p.r * 0.92) continue;
-      if (p.y < bestY) { bestY = p.y; best = p; }
+      var ratio = Math.abs(p.x - x) / Math.max(1, p.r);
+      if (ratio > GRAB_EDGE) continue;
+      // 잘 맞은 인형 우선, 비슷하게 맞았으면 위에 있는 인형
+      if (ratio < bestRatio - 0.12) {
+        best = p; bestRatio = ratio; bestY = p.y;
+      } else if (Math.abs(ratio - bestRatio) <= 0.12 && p.y < bestY) {
+        best = p; bestRatio = Math.min(bestRatio, ratio); bestY = p.y;
+      }
     }
     return best;
   }
 
+  // 집기 순간: 발 안에 들어온 인형 중 가장 잘 맞은 하나
   function pickCandidate() {
-    var tipY = claw.y + 16 * U;
-    var reach = 10 * U;
-    var best = null, bestD = 1e9;
+    var edge = GRAB_EDGE * (state.missStreak >= 2 ? 1.04 : 1);
+    var best = null, bestScore = 1e9;
     for (var i = 0; i < plushies.length; i++) {
       var p = plushies[i];
       if (p.held || p.mode !== "pile") continue;
-      var dx = p.x - claw.x, dy = p.y - tipY;
-      var d = Math.sqrt(dx * dx + dy * dy);
-      var allow = p.r + reach * (state.missStreak >= 2 ? 1.45 : 1);
-      if (d > allow) continue;
-      if (d < bestD) { bestD = d; best = p; }
+      var ratio = Math.abs(p.x - claw.x) / Math.max(1, p.r);
+      if (ratio > edge) continue;
+      // 집게 발이 닿는 세로 범위 (한 줄 아래 인형까지는 닿지 않아요)
+      var dy = (p.y - claw.y) / Math.max(1, p.r);
+      if (dy < -0.45 || dy > 1.55) continue;
+      var score = ratio + Math.abs(dy - 0.42) * 0.25;
+      if (score < bestScore) { bestScore = score; best = p; }
     }
     return best;
   }
 
   function startGrab() {
     if (phase !== "aim") return;
-    var cand = sortedTop(claw.x);
+    var cand = aimTop(claw.x);
     targetY = cand ? cand.y - cand.r * 0.42 : M.floorY - 40 * U;
     targetY = clamp(targetY, M.railY + 52 * U, M.floorY - 12 * U);
     phase = "down"; phaseT = 0; claw.open = 1;
@@ -1082,25 +1104,31 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
   }
 
   function attach(p) {
-    var dx = Math.abs(p.x - claw.x);
-    var ratio = clamp(dx / (p.r * 0.95), 0, 1);
-    var slipChance = Math.max(0, (ratio - 0.32) / 0.68) * 0.5;
-    if (state.missStreak >= 2) slipChance *= 0.45;
+    var ratio = clamp(grabRatio(p), 0, 2);
+    // 가장자리(GRAB_SOLID 밖)에서만, 그것도 살짝만 미끄러져요.
+    var slipChance = 0;
+    if (ratio > GRAB_SOLID) {
+      var t = clamp((ratio - GRAB_SOLID) / (GRAB_EDGE - GRAB_SOLID), 0, 1);
+      slipChance = Math.pow(t, 1.7) * GRAB_DROP;
+    }
+    if (state.missStreak >= 2) slipChance *= 0.35;
     held = p;
     p.held = true;
     p.mode = "held";
     p.vx = p.vy = 0;
-    p.gx = p.x - claw.x;
+    // 잡은 뒤에는 발 안쪽으로 살짝 당겨요 (비뚤게 잡아도 발에 딱 맞게)
+    var gxRaw = p.x - claw.x;
+    p.gx = gxRaw * (ratio <= GRAB_SOLID ? 0.18 : 0.32);
     p.gy = p.y - claw.y;
     holdMeta = {
       ratio: ratio,
       slip: rnd() < slipChance,
       slipAt: 0.22 + rnd() * 0.38,
       slipped: false,
-      amp: 0.05 + ratio * 0.22
+      amp: 0.03 + ratio * 0.08
     };
     sfxGrab();
-    if (ratio > 0.55) showMsg("앗, 조금 비뚤게 잡았어요!", 1400);
+    if (ratio > GRAB_SOLID) showMsg("가장자리라 조심조심…", 1400);
   }
 
   function releaseHeld(slipped) {
@@ -1118,7 +1146,7 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
     if (slipped) {
       sfxSlip();
       state.missStreak++;
-      showMsg("앗, 손에서 미끄러졌어요! 한 번 더!", 1800);
+      showMsg("앗, 끝에서 미끄러졌어요! 조금만 더 가운데로!", 1800);
     }
   }
 

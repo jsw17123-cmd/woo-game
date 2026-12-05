@@ -238,7 +238,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 
 /* toy */
 .toy{
-  position:absolute;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;padding:0;
+  position:absolute;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;padding:0;
   display:grid;place-items:center;z-index:14;background:none;
   transition:left .26s cubic-bezier(.3,1.6,.5,1),top .26s cubic-bezier(.3,1.6,.5,1),transform .12s;
   animation:toyGlow 1.8s ease-in-out infinite;
@@ -468,12 +468,13 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <defs>
             <radialGradient id="yarnG" cx="35%" cy="30%" r="78%">
-              <stop offset="0" stop-color="#fff4b8"/>
-              <stop offset="58%" stop-color="#ffc9de"/>
-              <stop offset="100%" stop-color="#ff8fb8"/>
+              <stop offset="0" stop-color="#fff8c8"/>
+              <stop offset="55%" stop-color="#ffc2da"/>
+              <stop offset="100%" stop-color="#ff7cae"/>
             </radialGradient>
           </defs>
-          <circle cx="24" cy="24" r="17" fill="url(#yarnG)"/>
+          <circle cx="24" cy="24" r="19" fill="url(#yarnG)" stroke="rgba(255,255,255,.9)" stroke-width="1.6"/>
+          <circle cx="17" cy="16" r="4" fill="rgba(255,255,255,.55)"/>
           <path d="M9 19c9 1 17 6 23 17" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.1" stroke-linecap="round"/>
           <path d="M13 34c6-9 13-15 24-17" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.1" stroke-linecap="round"/>
           <path d="M25 6c0 11 4 23 13 29" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.1" stroke-linecap="round"/>
@@ -1050,9 +1051,9 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function hopToy() {
     var toy = $("#toy");
     if (!toy) return;
-    var band = Math.random() < 0.5 ? rnd(10, 29) : rnd(67, 84);
+    var band = Math.random() < 0.5 ? rnd(9, 27) : rnd(70, 86);
     toy.style.left = band.toFixed(1) + "%";
-    toy.style.top = rnd(16, 54).toFixed(1) + "%";
+    toy.style.top = rnd(48, 64).toFixed(1) + "%";
   }
 
   function startPlay() {

@@ -337,13 +337,13 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
   var HEROES = [
     { id: "seongwoo", name: "성우", img: "char_boy2.png",
       hello: "배고픈 친구들한테 먹이를 던져 줄까?",
-      tip: "나는 성우야! 하나씩 차근차근 던져 보자." },
+      tip: "먹이를 골라 동물을 콕 눌러 봐. 끌어서 던져도 돼!" },
     { id: "eunwoo", name: "은우", img: "char_jeju.png",
       hello: "나는 은우야! 같이 먹이 던지자!",
       tip: "동물을 콕 누르면 먹이가 씽 하고 날아가!" },
     { id: "ari", name: "아리", img: "char_cat_new.png",
       hello: "냥! 생선부터 던져 보자냥!",
-      tip: "아리는 냥이 친구가 제일 반가워! 생선을 골라 봐냥." }
+      tip: "냥이 친구한테는 생선을 골라 봐냥!" }
   ];
 
   var FOODS = [
@@ -1669,8 +1669,9 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     if (el.heroImg) el.heroImg.src = h.img;
     if (el.startHero) el.startHero.src = h.img;
     if (el.startBubble) {
-      el.startBubble.innerHTML = "안녕! 나는 <b>" + h.name + "</b>야.<br>" +
-        (stageOf().n >= 1 && starCount() > 0 ? h.tip : h.hello);
+      el.startBubble.innerHTML = starCount() > 0
+        ? "<b>" + h.name + "</b>와 함께 놀아요! " + h.tip
+        : "안녕! 나는 <b>" + h.name + "</b>야.<br>" + h.hello;
     }
     var alt = h.name + " 캐릭터";
     if (el.heroImg) el.heroImg.alt = alt;

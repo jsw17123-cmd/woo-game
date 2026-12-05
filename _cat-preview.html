@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아리 10단계 미리보기</title>
+<style>
+  :root{--line:#f2e3dc}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:linear-gradient(180deg,#fff7ef,#eef7ff);color:#4a3d46;padding:16px}
+  h1{font-size:18px;margin:4px 0 2px}
+  p.note{margin:0 0 14px;font-size:12px;color:#8b7682}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid #f0e2da;border-radius:18px;padding:8px 8px 10px;box-shadow:0 10px 24px -22px rgba(90,50,60,.7)}
+  .stage{position:relative;height:250px;border-radius:14px;overflow:hidden;background:
+    radial-gradient(circle at 50% 18%,#fffdf6,#fff3e6 62%,#ffe9d8 100%)}
+  .stage .rug{position:absolute;left:12%;right:12%;bottom:8px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffe9f0,#ffc6d9 70%,#ffb0c8);box-shadow:0 8px 14px -10px rgba(160,80,110,.8)}
+  .stage svg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:94%;max-width:240px;height:auto;transform-origin:50% 92%;animation:breathe 3.8s ease-in-out infinite}
+  .meta{display:flex;align-items:center;gap:6px;padding:7px 4px 0}
+  .lv{font-size:10px;font-weight:900;color:#fff;background:linear-gradient(140deg,#ffb37a,#ff8fb3);border-radius:999px;padding:2px 7px}
+  .nm{font-size:12.5px;font-weight:900}
+  .xp{margin-left:auto;font-size:10px;color:#a08b96;font-weight:800}
+  @keyframes breathe{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-3px) scale(1.014,.986)}}
+  @keyframes catBlink{0%,90%,100%{transform:scaleY(1)}93%,95%{transform:scaleY(.06)}97%{transform:scaleY(1)}}
+  @keyframes catEarL{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-6deg)}92%{transform:rotate(2deg)}96%{transform:rotate(0)}}
+  @keyframes catEarR{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(6deg)}94%{transform:rotate(-2deg)}97%{transform:rotate(0)}}
+  @keyframes catTail{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+  .catEye{transform-box:fill-box;transform-origin:center;animation:catBlink 5.2s infinite}
+  .catEar{transform-box:fill-box;transform-origin:50% 100%}
+  .earL{animation:catEarL 7s infinite}
+  .earR{animation:catEarR 6.4s infinite}
+  .catTail{transform-box:fill-box;transform-origin:12% 88%;animation:catTail 3.6s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<h1>🐱 아리 10단계 성장 미리보기</h1>
+<p class="note">1단계 꼬마 아기 냥이 → 10단계 전설의 대장냥. 카드 안 고양이는 실제 게임과 같은 SVG입니다.</p>
+<div class="grid" id="grid"></div>
+<script src="_cat_svg.js"></script>
+<script>
+(function(){
+  var grid=document.getElementById("grid");
+  CAT_STAGES.forEach(function(s,i){
+    var card=document.createElement("div");
+    card.className="card";
+    var stage=document.createElement("div");
+    stage.className="stage";
+    stage.innerHTML='<span class="rug"></span>'+catSVG(i);
+    var meta=document.createElement("div");
+    meta.className="meta";
+    meta.innerHTML='<span class="lv">Lv.'+(i+1)+'</span><span class="nm">'+s.name+'</span><span class="xp">'+s.need+' XP</span>';
+    card.appendChild(stage);card.appendChild(meta);grid.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

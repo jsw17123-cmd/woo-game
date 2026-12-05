@@ -5,6 +5,7 @@
   "use strict";
 
   var PLAY_URL = "./monggeul.html";
+  var COW_URL = "./cow-escape.html";
 
   var PEOPLE = {
     eunwoo: {
@@ -118,28 +119,30 @@
       ]
     },
     {
-      id: "run",
+      id: "cow",
       kind: "game",
-      title: "놀이터 달리기",
-      emoji: ["🏃", "🌳"],
-      badge: "SOON",
-      desc: "성우와 은우가 놀이터를 가로질러 달리는 미니 러닝 게임을 준비하고 있어요.",
-      chips: ["준비 중"],
-      soon: true,
-      status: "다음 놀이 준비 중",
-      role: "준비 중인 게임",
-      panelTag: "점프하고 숨으며 놀이터 끝까지 달리는 짧고 신나는 달리기 놀이예요. 장애물과 아이템을 다듬고 있어요.",
+      title: "소 탈출 대작전",
+      emoji: ["🐮", "🌿", "🐄"],
+      badge: "PLAY",
+      desc: "흩어진 소를 만나면 졸졸 따라와요. 소 떼를 이끌고 울타리와 잠든 친구를 피해 초원 출구로 탈출! 여섯 개의 초원을 지나요.",
+      chips: ["초원 6개", "주인공 3명", "무료"],
+      href: COW_URL,
+      status: "지금 바로 플레이",
+      role: "지금 놀 수 있는 게임",
+      panelTag:
+        "흩어진 소를 모아 초원 출구로 탈출시키는 떼지어 달리기 놀이예요. 모은 소는 줄줄이 따라오고, 울타리와 흙탕, 잠든 늑대를 피해요. 주인공은 은우·성우·아리 중에 고를 수 있어요.",
       stats: [
-        ["단계", "준비 중"],
-        ["조작", "탭 / 클릭"],
-        ["이용료", "무료 예정"],
-        ["공개", "곧"]
+        ["초원", "6개"],
+        ["주인공", "은우 · 성우 · 아리"],
+        ["조작", "드래그 / 키보드"],
+        ["이용료", "무료"]
       ],
       items: [
-        ["🌳", "나무와 그네 사이를 지나며 달려요."],
-        ["⏱️", "가장 빠른 기록에 도전해요."],
-        ["👟", "성우와 은우 중 달릴 친구를 골라요."]
-      ]
+        ["1", "화면을 끌어 소를 만나면 소가 따라와요."],
+        ["2", "울타리와 흙탕, 잠든 늑대를 피해요."],
+        ["3", "소를 모두 모으면 초원 출구가 열려요."]
+      ],
+      cta: "▶ 바로 플레이"
     }
   ];
 
@@ -152,9 +155,16 @@
       link: PLAY_URL
     },
     {
+      id: "cow",
+      icon: "🐮",
+      label: "소 탈출 대작전",
+      status: "지금 바로 입장",
+      link: COW_URL
+    },
+    {
       id: "soon",
-      icon: "🎮",
-      label: "새 게임 준비 중",
+      icon: "🎨",
+      label: "몽글 색칠 놀이",
       status: "곧 열려요",
       link: null
     }
@@ -384,11 +394,11 @@
   }
 
   /* ---------- render: panel ---------- */
-  function panelActions(playable) {
+  function panelActions(playGame) {
     var box = h("div", "panel__actions");
-    if (playable) {
-      var play = h("a", "btn btn--primary", "게임 플레이하기 (몽글몽글 진화 놀이터)");
-      play.href = PLAY_URL;
+    if (playGame) {
+      var play = h("a", "btn btn--primary", "게임 플레이하기 (" + playGame.title + ")");
+      play.href = playGame.href;
       box.appendChild(play);
     } else {
       var soonBtn = h("button", "btn btn--ghost", "준비 중이에요 · 게임 목록 보기");
@@ -414,7 +424,7 @@
     var isPerson = sel.type === "person";
     var person = isPerson ? PEOPLE[sel.id] : null;
     var booth = sel.type === "booth" ? BOOTHS.filter(function (b) { return b.id === sel.id; })[0] : null;
-    var game = sel.type === "game" ? findGame(sel.id) : booth && booth.link ? findGame("monggeul") : null;
+    var game = sel.type === "game" ? findGame(sel.id) : booth && booth.link ? findGame(booth.id) : null;
 
     var eyebrow = h("span", "panel__eyebrow", isPerson ? "Player" : booth && !booth.link ? "Coming soon" : "Game booth");
 
@@ -457,13 +467,13 @@
       });
       panel.appendChild(items);
 
-      panel.appendChild(panelActions(true));
+      panel.appendChild(panelActions(findGame("monggeul")));
       panel.appendChild(
         h(
           "p",
           "panel__foot",
           isPerson && person.id === "ari"
-            ? "아리는 놀이터 마스코트예요. 몽글몽글 진화 놀이터에서도 만날 수 있어요."
+            ? "아리는 놀이터 마스코트예요. 두 게임 모두에서 만날 수 있어요."
             : "성우와 은우는 이 놀이터의 주인공이에요. 게임에서 만나요!"
         )
       );
@@ -484,7 +494,7 @@
       );
 
       var stats2 = h("div", "panel__stats");
-      [["지금 플레이", "1개"], ["준비 중", soonGame.length + "개"], ["업데이트", "곧"], ["이용료", "무료"]].forEach(function (s) {
+      [["지금 플레이", "2개"], ["준비 중", soonGame.length + "개"], ["업데이트", "곧"], ["이용료", "무료"]].forEach(function (s) {
         var box = h("div", "panel__stat");
         box.appendChild(h("span", null, s[0]));
         box.appendChild(h("strong", null, s[1]));
@@ -502,7 +512,7 @@
       });
       panel.appendChild(items2);
 
-      panel.appendChild(panelActions(true));
+      panel.appendChild(panelActions(findGame("monggeul")));
       panel.appendChild(h("p", "panel__foot", "새 게임 소식은 이 페이지에서 가장 먼저 알려 드려요."));
       return;
     }
@@ -532,7 +542,7 @@
     });
     panel.appendChild(items3);
 
-    panel.appendChild(panelActions(!game.soon));
+    panel.appendChild(panelActions(game.soon ? null : game));
     panel.appendChild(
       h("p", "panel__foot", game.soon ? "완성되면 이 자리에서 바로 입장할 수 있어요." : "휴대폰·태블릿·컴퓨터 모두에서 플레이할 수 있어요.")
     );

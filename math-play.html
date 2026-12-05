@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🧮 반짝 수학 놀이터 · WOO GAME</title>
-<meta name="description" content="더하기·빼기·곱하기·나누기 네 단계를 한 걸음씩! 성우·은우·아리와 함께 10문제씩 풀며 별을 모으는 어린이 수학 놀이.">
+<meta name="description" content="더하기·빼기·곱하기·나누기·분수·소수 여섯 단계를 한 걸음씩! 성우·은우·아리와 함께 10문제씩 풀며 별을 모으는 어린이 수학 놀이.">
 <meta name="theme-color" content="#eef8ff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
@@ -285,6 +285,29 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
 .dots .grp{letter-spacing:1px}
 .dots .grp.fade{opacity:.3; text-decoration:line-through}
 .dots .op{font-size:12px; font-weight:900; color:#a58cb5}
+.dots.fbars{gap:7px 6px; align-items:flex-end}
+.fb{display:inline-flex; flex-direction:column; align-items:center; gap:2px}
+.fb__cells{
+  display:flex; gap:2px; padding:2px; border-radius:8px; background:#fff;
+  box-shadow:inset 0 0 0 1.5px #e9dcf2;
+}
+.fb__cells i{width:9px; height:16px; border-radius:3px; background:#f6effa}
+.fb__cells i.on{background:linear-gradient(180deg,#ffc9de,#ff9ec2)}
+.fb__cells i.on.mint{background:linear-gradient(180deg,#bdf0dc,#7fdcb8)}
+.fb__cells i.on.cut{background:repeating-linear-gradient(45deg,#ffe0ea 0 3px,#ffb9cd 3px 6px)}
+.fb__cells i.empty{background:#fffdf4; box-shadow:inset 0 0 0 1.4px #ffd98a}
+.fb__cells.is-dec i{width:7px; height:13px}
+.fb__cap{font-size:9.5px; font-weight:900; color:#a08caf; font-variant-numeric:tabular-nums}
+
+/* 분수 표기 */
+.equation.frac{display:flex; align-items:center; justify-content:center; gap:.1em; font-size:clamp(24px,5.8vw,33px)}
+.fr{display:inline-flex; flex-direction:column; align-items:center; line-height:1.06; font-size:.8em; vertical-align:middle; margin:0 .04em}
+.fr span{padding:0 .12em}
+.fr span:first-child{border-bottom:2.5px solid currentColor}
+.eqop{font-size:.72em; font-weight:900; color:#a58cb5; padding:0 .05em}
+.qmark{color:#e0699b}
+.choice.frac{font-size:clamp(20px,5vw,24px)}
+.choice.frac .fr{font-size:.86em}
 
 .choices{flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .choice{
@@ -410,7 +433,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
 
       <div class="secHead">
         <h2>단계를 골라요</h2>
-        <span class="total" id="starTotal">모은 별 ⭐ 0 / 12</span>
+        <span class="total" id="starTotal">모은 별 ⭐ 0 / 18</span>
       </div>
       <div class="stages" id="stages" role="group" aria-label="수학 단계"></div>
 
@@ -423,7 +446,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
       </div>
 
       <button class="startBtn" id="startBtn" type="button">▶ 1단계 더하기 시작!</button>
-      <p class="tip">10문제를 풀면 별 1~3개를 받아요. 별을 모아 4단계까지 차례대로 도전!</p>
+      <p class="tip">10문제를 풀면 별 1~3개를 받아요. 별을 모아 6단계까지 차례대로 도전!</p>
     </section>
 
     <!-- ───────── 놀이 ───────── -->
@@ -503,7 +526,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
       lines: ["정답이다냥!", "천재다냥!", "냥냥 성공!", "한 걸음 더!", "반짝반짝!"] }
   ];
 
-  /* ── 4단계 ── */
+  /* ── 6단계 ── */
   var STAGES = [
     { id: "add", step: 1, icon: "➕", name: "더하기", desc: "한 자리 · 두 자리 더하기",
       c: "#ffb2cc", tint: "#fff0f6" },
@@ -512,7 +535,11 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     { id: "mul", step: 3, icon: "✖️", name: "곱하기", desc: "2~9단 구구단",
       c: "#ffd46e", tint: "#fff9e6" },
     { id: "div", step: 4, icon: "➗", name: "나누기", desc: "구구단으로 나누기 (나머지 없이)",
-      c: "#c3a7ff", tint: "#f7f0ff" }
+      c: "#c3a7ff", tint: "#f7f0ff" },
+    { id: "frac", step: 5, icon: "🍕", name: "분수", desc: "같은 분모끼리 더하기 · 빼기",
+      c: "#4fc3a6", tint: "#e9fff7" },
+    { id: "dec", step: 6, icon: "🔟", name: "소수", desc: "한 자리 소수 더하기 · 빼기",
+      c: "#ff9772", tint: "#fff2ec" }
   ];
 
   var TOTAL = 10;
@@ -754,7 +781,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
       });
       el.stages.appendChild(b);
     });
-    el.starTotal.textContent = "모은 별 ⭐ " + total + " / 12";
+    el.starTotal.textContent = "모은 별 ⭐ " + total + " / " + (STAGES.length * 3);
     document.body.setAttribute("data-stage", state.stage);
   }
   function syncStartButton() {
@@ -863,8 +890,107 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     };
   }
 
+  /* ── 5단계 · 분수 ── */
+  function decStr(t) { return (t / 10).toFixed(1); }
+
+  function fracChoices(n, d, extras) {
+    var ansKey = n + "/" + d, seen = {}, pool = [];
+    function add(nn, dd) {
+      if (typeof nn !== "number" || typeof dd !== "number") return;
+      if (dd < 2 || dd > 18) return;
+      if (nn < 1 || nn >= dd) return;
+      if (nn * d === n * dd) return;            /* 값이 같은 분수는 보기에서 뺀다 */
+      var k = nn + "/" + dd;
+      if (k === ansKey || seen[k]) return;
+      seen[k] = 1;
+      pool.push(k);
+    }
+    (extras || []).forEach(function (o) { if (o) add(o.n, o.d); });
+    [1, 2, 3].forEach(function (o) { add(n + o, d); add(n - o, d); });
+    var guard = 0;
+    while (pool.length < 3 && guard < 90) {
+      var dd = 3 + rnd(7);
+      add(1 + rnd(dd - 1), dd);
+      guard++;
+    }
+    return shuffle([ansKey].concat(shuffle(pool).slice(0, 3)));
+  }
+
+  function makeFrac(i) {
+    var addMode = i < 6;
+    var dens = i < 3 ? [3, 4] : i < 6 ? [3, 4, 5, 6] : [3, 4, 5, 6, 7, 8, 9];
+    var d = pick(dens), n1, n2, n, op, hint;
+    if (addMode) {
+      n1 = 1 + rnd(d - 2);            /* 1 ~ d-2  */
+      n2 = 1 + rnd(d - 1 - n1);       /* 합이 분모보다 작게 */
+      n = n1 + n2; op = "+";
+      hint = "분모는 그대로 두고 분자만 더해요. " + n1 + " + " + n2 + " = " + n + " 이니까 답은 " + n + "/" + d + "!";
+    } else {
+      n1 = 2 + rnd(d - 2);            /* 2 ~ d-1 */
+      n2 = 1 + rnd(n1 - 1);           /* n2 < n1  */
+      n = n1 - n2; op = "-";
+      hint = "분모는 그대로 두고 분자끼리 빼요. " + n1 + " - " + n2 + " = " + n + " 이니까 답은 " + n + "/" + d + "!";
+    }
+    return {
+      kind: "frac", label: "분수",
+      text: n1 + "/" + d + " " + op + " " + n2 + "/" + d,
+      answer: n + "/" + d, hint: hint, visual: null,
+      choices: fracChoices(n, d, [
+        { n: n1 + n2, d: d }, { n: n1 - n2, d: d },
+        { n: n, d: d + d }, { n: n1 + n2, d: d + d }
+      ]),
+      f: { n1: n1, n2: n2, d: d, op: op },
+      bar: { kind: "frac", d: d, a: n1, b: n2, op: op }
+    };
+  }
+
+  /* ── 6단계 · 소수 ── */
+  function decChoices(ans, extras) {
+    var seen = {}, pool = [];
+    function add(t) {
+      if (typeof t !== "number" || t < 1 || t > 60 || t === ans || seen[t]) return;
+      seen[t] = 1; pool.push(t);
+    }
+    (extras || []).forEach(add);
+    [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 10, -10, 11, -11]
+      .forEach(function (o) { add(ans + o); });
+    var guard = 0;
+    while (pool.length < 3 && guard < 80) {
+      add(ans + (1 + rnd(15)) * (rnd(2) ? 1 : -1));
+      guard++;
+    }
+    return shuffle([ans].concat(shuffle(pool).slice(0, 3))).map(decStr);
+  }
+
+  function makeDec(i) {
+    var addMode = i < 6, a, b, n, op, hint;
+    if (addMode) {
+      if (i < 3) { a = 1 + rnd(8); b = 1 + rnd(10 - a); }   /* 0.1~0.8 + 0.1~0.9 = 1.0 이하 */
+      else if (i < 6) { a = 5 + rnd(15); b = 1 + rnd(9); }  /* 1의 자리를 넘어가요 */
+      else { a = 10 + rnd(14); b = 3 + rnd(9); }
+      n = a + b; op = "+";
+      hint = "소수점을 맞추고 계산해요. " + decStr(a) + "은 " + a + "칸, " + decStr(b) + "은 " + b + "칸. " + a + " + " + b + " = " + n + "칸이라서 " + decStr(n) + "!";
+    } else {
+      if (i < 8) { a = 4 + rnd(16); b = 1 + rnd(a - 1); }
+      else { a = 12 + rnd(16); b = 2 + rnd(9); if (b >= a) b = a - 1; }
+      n = a - b; op = "-";
+      hint = "소수점을 맞추고 빼요. " + decStr(a) + "은 " + a + "칸, " + decStr(b) + "은 " + b + "칸. " + a + " - " + b + " = " + n + "칸이라서 " + decStr(n) + "!";
+    }
+    var bar = null;
+    if (a <= 10 && b <= 10 && n <= 10 && (addMode ? i < 3 : i < 8)) {
+      bar = { kind: "dec", a: a, b: b, op: op };
+    }
+    return {
+      kind: "dec", label: "소수",
+      text: decStr(a) + " " + op + " " + decStr(b),
+      answer: decStr(n), hint: hint, visual: null,
+      choices: decChoices(n, [a + b, a - b, n + 10, n - 10, n + 5]),
+      bar: bar
+    };
+  }
+
   function buildQuestions(stageId) {
-    var out = [], maker = stageId === "sub" ? makeSub : stageId === "mul" ? makeMul : stageId === "div" ? makeDiv : makeAdd;
+    var out = [], maker = stageId === "sub" ? makeSub : stageId === "mul" ? makeMul : stageId === "div" ? makeDiv : stageId === "frac" ? makeFrac : stageId === "dec" ? makeDec : makeAdd;
     for (var i = 0; i < TOTAL; i++) out.push(maker(i));
     return out;
   }
@@ -952,7 +1078,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     el.hudProgress.textContent = (state.idx + 1) + " / " + TOTAL;
     el.hudScore.textContent = num(state.score) + (state.streak > 1 ? " · 🔥" + state.streak : "");
     el.qLabel.textContent = q.label + " · " + stageOf(state.stage).step + "단계";
-    el.equation.textContent = q.text + " = ?";
+    renderEquation(q);
     renderDots(q);
     el.hint.hidden = true;
     el.hint.textContent = "";
@@ -962,8 +1088,78 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     startTimer();
   }
 
+  function fracHTML(n, d) {
+    return '<span class="fr"><span>' + n + '</span><span>' + d + '</span></span>';
+  }
+  function fracFromText(s) {
+    var p = String(s).split("/");
+    return fracHTML(p[0], p[1]);
+  }
+  function renderEquation(q) {
+    if (q.kind === "frac" && q.f) {
+      el.equation.classList.add("frac");
+      el.equation.innerHTML = fracHTML(q.f.n1, q.f.d) +
+        '<span class="eqop">' + q.f.op + '</span>' +
+        fracHTML(q.f.n2, q.f.d) +
+        '<span class="eqop">=</span><span class="qmark">?</span>';
+    } else {
+      el.equation.classList.remove("frac");
+      el.equation.textContent = q.text + " = ?";
+    }
+    el.equation.setAttribute("aria-label", q.text + " 은 얼마일까요?");
+  }
+
+  function barNode(cells, fill, tone, empty, cap) {
+    var wrap = document.createElement("span");
+    wrap.className = "fb";
+    var box = document.createElement("span");
+    box.className = "fb__cells" + (cells > 9 ? " is-dec" : "");
+    for (var i = 0; i < cells; i++) {
+      var c = document.createElement("i");
+      if (empty) c.className = "empty";
+      else if (i < fill) c.className = "on" + (tone ? " " + tone : "");
+      box.appendChild(c);
+    }
+    wrap.appendChild(box);
+    if (cap) {
+      var s = document.createElement("span");
+      s.className = "fb__cap";
+      s.textContent = cap;
+      wrap.appendChild(s);
+    }
+    return wrap;
+  }
+  function drawBar(q) {
+    el.dots.textContent = "";
+    el.dots.hidden = false;
+    el.dots.classList.add("fbars");
+    var b = q.bar;
+    if (!b) return;
+    if (b.kind === "frac") {
+      el.dots.appendChild(barNode(b.d, b.a, "pink"));
+      el.dots.appendChild(opNode(b.op));
+      el.dots.appendChild(barNode(b.d, b.b, b.op === "-" ? "cut" : "mint"));
+      el.dots.appendChild(opNode("="));
+      el.dots.appendChild(barNode(b.d, 0, "", true));
+    } else {
+      el.dots.appendChild(barNode(10, b.a, "pink", false, decStr(b.a)));
+      el.dots.appendChild(opNode(b.op));
+      el.dots.appendChild(barNode(10, b.b, b.op === "-" ? "cut" : "mint", false, decStr(b.b)));
+      el.dots.appendChild(opNode("="));
+      el.dots.appendChild(barNode(10, 0, "", true, "?"));
+    }
+  }
+  function opNode(t) {
+    var s = document.createElement("span");
+    s.className = "op";
+    s.textContent = t;
+    return s;
+  }
+
   function renderDots(q) {
     el.dots.textContent = "";
+    el.dots.classList.remove("fbars");
+    if (q.bar && state.idx < 3) { drawBar(q); return; }
     if (!q.visual) { el.dots.hidden = true; return; }
     el.dots.hidden = false;
     q.visual.forEach(function (v) {
@@ -985,14 +1181,15 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     q.choices.forEach(function (v, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "choice";
+      b.className = "choice" + (q.kind === "frac" ? " frac" : "");
       b.setAttribute("aria-label", (i + 1) + "번 " + v);
       var k = document.createElement("span");
       k.className = "key";
       k.setAttribute("aria-hidden", "true");
       k.textContent = i + 1;
       var t = document.createElement("span");
-      t.textContent = v;
+      if (q.kind === "frac") t.innerHTML = fracFromText(v);
+      else t.textContent = v;
       b.appendChild(k); b.appendChild(t);
       b.addEventListener("click", function () { choose(i); });
       el.choices.appendChild(b);
@@ -1039,6 +1236,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
       say("괜찮아, 같이 생각해 보자!", "sad");
       el.hint.hidden = false;
       el.hint.textContent = "힌트: " + q.hint;
+      if (q.bar && el.dots.hidden) drawBar(q);
       el.hudScore.textContent = num(state.score);
       state.advanceId = setTimeout(nextQuestion, 2400);
     }
@@ -1069,7 +1267,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     syncStartButton();
 
     var title, crown = false;
-    if (stage.id === "div" && stars >= 1) { title = "모든 단계 완료! 🏆"; crown = true; }
+    if (stage.step === STAGES.length && stars >= 1) { title = "모든 단계 완료! 🏆"; crown = true; }
     else if (stars === 3) { title = "완벽해요! 반짝반짝!"; crown = true; }
     else if (stars === 2) { title = "아주 잘했어요!"; }
     else if (stars === 1) { title = "좋아요! 한 번 더 해 볼까?"; }
@@ -1111,7 +1309,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
     stopTimer();
     if (!state.timed) { el.timerWrap.hidden = true; return; }
     el.timerWrap.hidden = false;
-    state.timeMax = state.stage === "mul" || state.stage === "div" ? 15000 : 12000;
+    state.timeMax = state.stage === "add" || state.stage === "sub" ? 12000 : 15000;
     state.qStart = Date.now();
     el.timerFill.style.width = "100%";
     el.timerBar.classList.remove("is-low");

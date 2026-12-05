@@ -1330,7 +1330,6 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
   }
 
   function aimAngleNow() {
-    if (S.charge.on) return S.aim.angle;
     return S.aim.angle;
   }
   function aimPowerNow() {
@@ -1833,7 +1832,6 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     el.soundBtn.addEventListener("click", toggleSound);
     el.restartBtn.addEventListener("click", function () {
       if (S.screen === "play") {
-        S.stageIdx = S.stageIdx;
         startStage(S.stageIdx);
         toast("이 단계를 처음부터 다시 시작해요");
       } else {

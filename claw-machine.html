@@ -243,9 +243,12 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
 }
 .shelfItem__art{position:relative; width:100%; aspect-ratio:1/1; display:grid; place-items:center}
 .shelfItem__art img{width:82%; height:82%; object-fit:contain; filter:drop-shadow(0 4px 5px rgba(120,60,110,.14))}
-.shelfItem__q{
-  position:absolute; inset:0; display:none; place-items:center;
-  font-size:20px; font-weight:900; color:#ccb9d6;
+.shelfItem__q{display:none}
+.shelfItem.is-locked .shelfItem__art::after{
+  content:"?"; position:absolute; right:2px; bottom:0;
+  width:17px; height:17px; border-radius:50%;
+  background:#efe6f7; color:#b9a5cb; font-size:10px; font-weight:900;
+  display:grid; place-items:center;
 }
 .shelfItem__name{font-size:10.5px; font-weight:900; color:#6f5c7b; letter-spacing:-.02em; line-height:1.15}
 .shelfItem__cnt{font-size:10px; font-weight:900; color:#c07ba0; font-variant-numeric:tabular-nums}
@@ -256,8 +259,8 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
   border-radius:999px; padding:2px 6px; box-shadow:0 6px 12px -8px rgba(200,50,110,.9);
 }
 .shelfItem.is-locked{background:linear-gradient(180deg,#fbf9fd,#f6f2fa); border-color:#efe8f4}
-.shelfItem.is-locked img{filter:grayscale(1) brightness(1.5) opacity(.35)}
-.shelfItem.is-locked .shelfItem__q{display:grid}
+.shelfItem.is-locked img{filter:grayscale(1) brightness(1.35) opacity(.55)}
+
 .shelfItem.is-locked .shelfItem__cnt{visibility:hidden}
 .shelfItem.is-new{border-color:#ffc2da; background:linear-gradient(180deg,#fff,#fff0f7)}
 .shelfItem.is-new .shelfItem__new{display:block}
@@ -957,7 +960,7 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
   function makePlush(id, x, y, r) {
     return {
       id: id, type: byId[id], x: x, y: y, r: r,
-      vx: 0, vy: 0, rot: (rnd() - 0.5) * 0.5, vr: 0,
+      vx: 0, vy: 0, rot: (rnd() - 0.5) * 0.6, vr: 0,
       held: false, mode: "pile", gx: 0, dead: false
     };
   }
@@ -1025,7 +1028,7 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
           p.vr *= 0.78;
           if (Math.abs(p.vx) < 2 * U) p.vx = 0;
           if (Math.abs(p.vr) < 0.02) p.vr = 0;
-          if (settling && Math.abs(p.rot) > 0.001) p.rot *= 0.86;
+          if (settling && Math.abs(p.rot) > 0.28) p.rot *= 0.9;
         }
         if (p.y - p.r < M.railY + 6 * U) { p.y = M.railY + 6 * U + p.r; p.vy = Math.abs(p.vy) * 0.2; }
       }
@@ -1273,8 +1276,8 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
       if (p.y - p.r < M.railY + 30 * U) continue; // 집게 뒤쪽
       drawPlush(p);
     }
-    drawClaw();
     if (held) drawPlush(held);
+    drawClaw();
     for (i = 0; i < plushies.length; i++) {
       p = plushies[i];
       if (p.mode === "held") continue;
@@ -1290,7 +1293,7 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
     ctx.translate(p.x, p.y);
     // 바닥 그림자
     ctx.save();
-    ctx.globalAlpha = 0.16;
+    ctx.globalAlpha = p.mode === "held" ? 0 : 0.16;
     ctx.fillStyle = "#7a5a8a";
     ctx.beginPath();
     ctx.ellipse(0, p.r * 0.82, p.r * 0.92, p.r * 0.32, 0, 0, Math.PI * 2);

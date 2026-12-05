@@ -478,17 +478,17 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
   /* slots: [가로 비율, 발 위치 세로 비율, 크기 배율, 동물] */
   var STAGES = [
     { n: 1, name: "봄 들판", emoji: "🌼", sub: "토끼와 냥이", goal: 4, move: 0, hop: 0,
-      slots: [[0.62, 0.93, 1.00, "rabbit"], [0.85, 0.87, 0.92, "cat"]] },
+      slots: [[0.62, 0.895, 1.00, "rabbit"], [0.85, 0.83, 0.92, "cat"]] },
     { n: 2, name: "과일 그늘", emoji: "🍎", sub: "강아지도 왔어요", goal: 5, move: 0, hop: 0,
-      slots: [[0.56, 0.93, 1.00, "rabbit"], [0.86, 0.94, 0.92, "dog"], [0.72, 0.86, 0.90, "cat"]] },
+      slots: [[0.56, 0.895, 1.00, "rabbit"], [0.86, 0.90, 0.92, "dog"], [0.72, 0.82, 0.90, "cat"]] },
     { n: 3, name: "콩콩 언덕", emoji: "⛰️", sub: "동물이 콩콩 뛰어요", goal: 6, move: 0, hop: 1,
-      slots: [[0.55, 0.93, 1.00, "rabbit"], [0.78, 0.94, 0.94, "dog"], [0.68, 0.85, 0.90, "cat"]] },
+      slots: [[0.55, 0.895, 1.00, "rabbit"], [0.78, 0.90, 0.94, "dog"], [0.68, 0.81, 0.90, "cat"]] },
     { n: 4, name: "신나는 소풍", emoji: "🧺", sub: "원숭이도 합류!", goal: 7, move: 1, hop: 0,
-      slots: [[0.50, 0.93, 0.98, "rabbit"], [0.73, 0.94, 0.92, "dog"], [0.61, 0.85, 0.88, "cat"], [0.86, 0.82, 0.80, "monkey"]] },
+      slots: [[0.50, 0.895, 0.98, "rabbit"], [0.73, 0.90, 0.92, "dog"], [0.61, 0.81, 0.88, "cat"], [0.86, 0.78, 0.80, "monkey"]] },
     { n: 5, name: "바쁜 점심", emoji: "⏰", sub: "친구들이 빨리 움직여요", goal: 8, move: 1.5, hop: 0.7,
-      slots: [[0.47, 0.93, 0.96, "rabbit"], [0.67, 0.94, 0.92, "dog"], [0.86, 0.93, 0.86, "panda"], [0.57, 0.84, 0.86, "cat"], [0.77, 0.83, 0.80, "monkey"]] },
+      slots: [[0.47, 0.895, 0.96, "rabbit"], [0.67, 0.90, 0.92, "dog"], [0.86, 0.89, 0.86, "panda"], [0.57, 0.80, 0.86, "cat"], [0.77, 0.79, 0.80, "monkey"]] },
     { n: 6, name: "여섯 친구 파티", emoji: "🎉", sub: "모두 모였어요!", goal: 10, move: 1.7, hop: 0.9,
-      slots: [[0.46, 0.93, 0.94, "rabbit"], [0.65, 0.94, 0.92, "dog"], [0.86, 0.93, 0.90, "panda"], [0.55, 0.81, 0.78, "cat"], [0.74, 0.80, 0.78, "monkey"], [0.87, 0.80, 0.78, "bear"]] }
+      slots: [[0.46, 0.895, 0.94, "rabbit"], [0.65, 0.90, 0.92, "dog"], [0.86, 0.89, 0.90, "panda"], [0.55, 0.78, 0.78, "cat"], [0.74, 0.77, 0.78, "monkey"], [0.87, 0.77, 0.78, "bear"]] }
   ];
 
   /* ==========================================================
@@ -700,7 +700,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
   function groundY() { return vh * 0.955; }
   function basket() {
     var heroH = vh * 0.33;
-    return { x: vw * 0.115 + heroH * 0.26, y: vh * 0.95 - heroH * 0.60 };
+    return { x: vw * 0.115 + heroH * 0.30, y: vh * 0.925 - heroH * 0.44 };
   }
   function animalSize(mult) {
     return Math.min(vw * 0.235, vh * 0.195) * mult;
@@ -961,7 +961,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     }
     if (a.full > 0) sq *= 1 + 0.04 * Math.sin(a.full * 12);
     ctx.save();
-    ctx.translate(a.x, a.feetY + bobY + s * 0.5);
+    ctx.translate(a.x, a.feetY + bobY);
     ctx.rotate(rot);
     ctx.scale(1 / sq, sq);
     if (img && img.complete && img.naturalWidth) {
@@ -986,11 +986,11 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
 
     // 이름표
     ctx.save();
-    ctx.fillStyle = "rgba(255,255,255,.8)";
-    var nameW = a.size * 0.42;
-    rr(ctx, a.x - nameW / 2, a.feetY + s * 0.44, nameW, s * 0.16, s * 0.08);
+    ctx.fillStyle = "rgba(255,255,255,.82)";
+    var nameW = a.size * 0.46;
+    rr(ctx, a.x - nameW / 2, a.feetY + s * 0.02, nameW, s * 0.16, s * 0.08);
     ctx.fill();
-    label(ctx, a.def.name, a.x, a.feetY + s * 0.525, Math.max(11, s * 0.115), "#6b5b74", 850);
+    label(ctx, a.def.name, a.x, a.feetY + s * 0.105, Math.max(11, s * 0.108), "#6b5b74", 850);
     ctx.restore();
   }
 
@@ -1023,7 +1023,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     var heroH = vh * 0.33;
     var heroW = heroH * (IMG[HEROES[S.hero].id] && IMG[HEROES[S.hero].id].naturalWidth
       ? (IMG[HEROES[S.hero].id].naturalWidth / IMG[HEROES[S.hero].id].naturalHeight) : 0.55);
-    var hx = vw * 0.115, feet = vh * 0.95;
+    var hx = vw * 0.115, feet = vh * 0.925;
     var bob = Math.sin(R.time * 2.2) * 3;
     ctx.save();
     ctx.translate(hx, feet + bob);

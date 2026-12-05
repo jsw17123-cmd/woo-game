@@ -734,8 +734,8 @@ function cowArt(len, pal, opt){
   return s;
 }
 
-function hayArt(len){
-  var s = shadow(len);
+function hayArt(len, noShadow){
+  var s = noShadow ? "" : shadow(len);
   s += '<rect x="0.05" y="0.24" width="'+(len-0.10)+'" height="0.56" rx="0.10" fill="#FADF98" stroke="#E2B95E" stroke-width="0.030"/>';
   s += '<ellipse cx="'+(len*0.30)+'" cy="0.34" rx="'+(len*0.16)+'" ry="0.06" fill="#FFF3CB" opacity="0.9"/>';
   // loose straw along the top and bottom edges
@@ -762,8 +762,8 @@ function hayArt(len){
   return s;
 }
 
-function crateArt(len){
-  var s = shadow(len);
+function crateArt(len, noShadow){
+  var s = noShadow ? "" : shadow(len);
   s += '<rect x="0.07" y="0.18" width="'+(len-0.14)+'" height="0.66" rx="0.10" fill="#EBC28F" stroke="#C08E4E" stroke-width="0.035"/>';
   s += '<rect x="0.07" y="0.40" width="'+(len-0.14)+'" height="0.06" fill="#D6A263" opacity="0.7"/>';
   s += '<rect x="0.07" y="0.66" width="'+(len-0.14)+'" height="0.06" fill="#D6A263" opacity="0.7"/>';
@@ -969,8 +969,8 @@ function pieceSVG(p, idx){
   else if(p.t === "cow") art = cowFront(len, PAL.cow, {});
   else if(p.t === "calf") art = cowFront(len, PAL.calf, {small:true});
   else if(p.t === "bull") art = cowFront(len, PAL.bull, {});
-  else if(p.t === "hay"){ art = '<g transform="translate(1 0) rotate(90)">' + hayArt(len) + '</g>'; }
-  else if(p.t === "crate"){ art = '<g transform="translate(1 0) rotate(90)">' + crateArt(len) + '</g>'; }
+  else if(p.t === "hay"){ art = shadowV(len) + '<g transform="translate(1 0) rotate(90)">' + hayArt(len, true) + '</g>'; }
+  else if(p.t === "crate"){ art = shadowV(len) + '<g transform="translate(1 0) rotate(90)">' + crateArt(len, true) + '</g>'; }
   else art = cowFront(len, PAL.cow, {});
   var flat = (p.t === "hay" || p.t === "crate");
   var up = (idx % 2 === 0);
@@ -1551,6 +1551,7 @@ function buildStageGrid(){
     var got = save.stars[i] || 0;
     var marks = "";
     for(var k=0;k<3;k++) marks += '<i class="' + (k<got?"":"off") + '">★</i>';
+    b.setAttribute("aria-label", (i + 1) + "번째 목장 · " + st.name + " · 별 " + got + "개");
     b.innerHTML = "<b>" + (i+1) + "</b><span style='display:flex;gap:1px'>" + marks + "</span>";
     b.addEventListener("click", function(){
       $("#stagesOver").classList.remove("show");

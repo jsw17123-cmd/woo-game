@@ -33,6 +33,7 @@ body{
   touch-action:manipulation;
 }
 button{font:inherit; color:inherit; cursor:pointer}
+.app{display:flex; flex-direction:column; height:100%; width:100%}
 [hidden]{display:none!important}
 img{display:block}
 
@@ -362,13 +363,22 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
   .heroCard__img{width:48px; height:48px}
   .choice{min-height:46px}
 }
+@media (min-width:820px) and (min-height:700px){
+  body{align-items:center; justify-content:center; padding:18px}
+  .app{
+    width:min(720px,100%); height:min(940px, calc(100dvh - 36px));
+    border-radius:30px; overflow:hidden;
+    background:linear-gradient(180deg,#fdfbff 0%,#eef8ff 55%,#f6fff6 100%);
+    box-shadow:0 34px 70px -40px rgba(80,50,90,.55), 0 0 0 1px rgba(255,255,255,.8);
+  }
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important; animation-iteration-count:1!important; transition-duration:.001s!important}
 }
 </style>
 </head>
 <body data-stage="add">
-<div class="app" id="app" style="display:flex;flex-direction:column;height:100%">
+<div class="app" id="app">
   <header class="top">
     <a class="tg back" href="./" aria-label="놀이터 메인으로 돌아가기">← <span class="txt">메인</span></a>
     <div class="brand">

@@ -1365,6 +1365,34 @@ html[data-theme="dark"] .toast {
   }
 }
 
+@media (max-width: 760px) {
+  .booths {
+    gap: 6px;
+  }
+
+  .booth__status {
+    display: none;
+  }
+
+  .booth__main {
+    padding: 8px 5px 4px;
+  }
+
+  .booth__label {
+    font-size: 9.5px;
+    line-height: 1.3;
+  }
+
+  .booth__icon {
+    font-size: 16px;
+  }
+
+  .booth__go {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;

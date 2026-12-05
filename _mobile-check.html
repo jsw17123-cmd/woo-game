@@ -22,18 +22,20 @@
     <iframe id="game" src="./school-life.html?embed=1" title="몽글 학교 하루 모바일 확인"></iframe>
   </div>
   <div class="col">
+    <h1>index.html · 390×844</h1>
+    <iframe id="idx" src="./index.html?embed=1" title="놀이터 메인 모바일 확인"></iframe>
+  </div>
+  <div class="col">
     <div class="btns">
       <button data-act="start">시작 화면</button>
-      <button data-act="day">하루 시작</button>
       <button data-act="p1">1교시</button>
-      <button data-act="p2">2교시</button>
       <button data-act="p3">3교시</button>
       <button data-act="p4">4교시</button>
       <button data-act="p5">5교시</button>
       <button data-act="end">상장</button>
       <button data-act="metrics">크기 재기</button>
     </div>
-    <pre id="out" style="white-space:pre-wrap;max-width:390px;font-size:12px;color:#b9c0cf"></pre>
+    <pre id="out" style="white-space:pre-wrap;max-width:300px;font-size:12px;color:#b9c0cf"></pre>
   </div>
 </div>
 <script>
@@ -43,9 +45,7 @@
     b.addEventListener('click', function () {
       var act = b.getAttribute('data-act'), t = T();
       if (act === 'start') t.renderStart();
-      else if (act === 'day') t.startDay();
       else if (act === 'p1') { t.startDay(); t.goPeriod(0); }
-      else if (act === 'p2') { t.startDay(); t.goPeriod(1); }
       else if (act === 'p3') { t.startDay(); t.goPeriod(2); }
       else if (act === 'p4') { t.startDay(); t.goPeriod(3); }
       else if (act === 'p5') { t.startDay(); t.goPeriod(4); }

@@ -160,7 +160,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
 /* 시점 버튼 */
 .views{
   flex:0 0 auto; display:flex; gap:5px; align-items:center; justify-content:center;
-  padding:4px 10px 3px; max-width:960px; margin:0 auto; width:100%;
+  padding:4px 10px 3px; max-width:560px; margin:0 auto; width:100%;
 }
 .vw{
   border:1px solid var(--line2); background:#fff; border-radius:999px;
@@ -175,7 +175,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
 /* 면 돌리기 버튼 */
 .pad{
   flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
-  padding:5px 10px 0; max-width:960px; margin:0 auto; width:100%;
+  padding:5px 10px 0; max-width:720px; margin:0 auto; width:100%;
 }
 .fc{
   display:flex; flex-direction:column; gap:4px; padding:4px 5px 5px;
@@ -208,7 +208,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
 /* 도움 버튼 */
 .helpers{
   flex:0 0 auto; display:flex; gap:6px; padding:6px 10px calc(8px + var(--safe));
-  max-width:960px; margin:0 auto; width:100%;
+  max-width:560px; margin:0 auto; width:100%;
 }
 .hb{
   flex:1 1 0; padding:9px 4px; border-radius:13px; border:1.5px solid var(--line2);
@@ -835,7 +835,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
   }
 
   function autoBase(view) {
-    var target = (Math.min(VW, VH) * 0.47) / unitExtent(view);
+    var target = (Math.min(VW, VH) * 0.415) / unitExtent(view);
     if (!baseReady) { base = target; baseReady = true; }
     else base = base + (target - base) * 0.22;
     return base;
@@ -947,7 +947,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
           body: bodyPts,
           face: facePts,
           d: dsum / 4,
-          bc: shade("#443b52", 0.84 + 0.2 * lam),
+          bc: shade("#4b4157", 0.84 + 0.2 * lam),
           fc: shade(Engine.COLORS[st.c] || "#ffffff", 0.8 + 0.28 * lam)
         });
       }
@@ -957,9 +957,12 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
 
   function drawTile(ctx, t) {
     var e = minEdge(t.body);
-    roundedPoly(ctx, t.body, Math.max(1.4, Math.min(8, e * 0.3)));
+    roundedPoly(ctx, t.body, Math.max(0.8, Math.min(3, e * 0.12)));
     ctx.fillStyle = t.bc;
     ctx.fill();
+    ctx.strokeStyle = t.bc;
+    ctx.lineWidth = 1;
+    ctx.stroke();
     var e2 = minEdge(t.face);
     roundedPoly(ctx, t.face, Math.max(1.1, Math.min(7, e2 * 0.26)));
     ctx.fillStyle = t.fc;
@@ -1018,7 +1021,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
     var view = makeView();
     var b = autoBase(view);
     var cx = VW / 2;
-    var cy = VH / 2 + VH * 0.015;
+    var cy = VH / 2 - VH * 0.025;
 
     /* 바닥 그림자 */
     var sp = proj(view, [0, -1.12, 0], b, cx, cy);

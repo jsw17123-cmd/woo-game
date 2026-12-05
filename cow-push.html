@@ -178,6 +178,7 @@ main{
 }
 .pc--v{width:calc(100%/6);height:calc(var(--len)*100%/6)}
 .pc.dragging{transition:none;cursor:grabbing;z-index:14}
+.pc:focus{outline:none}
 .pc__body{position:absolute;inset:3.5%;display:block}
 .pc__body svg{display:block;width:100%;height:100%;overflow:visible}
 .pc.is-sel{z-index:12}
@@ -861,14 +862,20 @@ function cowFront(len, pal, opt){
 function hayStack(len){
   var s = shadowV(len);
   for(var i=0;i<len;i++){
-    var y = i + 0.06;
-    s += '<rect x="0.10" y="'+y+'" width="0.80" height="0.86" rx="0.17" fill="'+(i%2?"#F8DA88":"#F3CE71")+'" stroke="#DDB14E" stroke-width="0.03"/>';
-    s += '<path d="M0.18 '+(y+0.24)+' q0.16 -0.05 0.32 0 t0.32 0" stroke="#E4B852" stroke-width="0.028" fill="none" opacity="0.8"/>';
-    s += '<path d="M0.18 '+(y+0.52)+' q0.16 -0.05 0.32 0 t0.32 0" stroke="#E4B852" stroke-width="0.028" fill="none" opacity="0.8"/>';
-    s += '<rect x="0.10" y="'+(y+0.36)+'" width="0.80" height="0.06" fill="#C9903F" opacity="0.75"/>';
-    s += '<rect x="0.44" y="'+(y+0.32)+'" width="0.12" height="0.14" rx="0.03" fill="#A9722B"/>';
+    var y = i + 0.07;
+    var inset = (i % 2) ? 0.02 : 0;
+    s += '<rect x="'+(0.10+inset)+'" y="'+y+'" width="'+(0.80-inset*2)+'" height="0.86" rx="0.17" fill="'+(i%2?"#FBE3A2":"#F6D57C")+'" stroke="#E0B75B" stroke-width="0.028"/>';
+    for(var k=0;k<3;k++){
+      var ly = y + 0.20 + k*0.24;
+      s += '<path d="M'+(0.17+inset)+' '+ly+' q0.14 -0.045 0.28 0 t0.28 0" stroke="#E6BF5F" stroke-width="0.022" fill="none" opacity="0.85"/>';
+    }
+    s += '<path d="M'+(0.13+inset)+' '+(y+0.30)+' q0.36 0.10 0.74 0" stroke="#D9A94A" stroke-width="0.045" fill="none" opacity="0.9"/>';
+    s += '<path d="M'+(0.13+inset)+' '+(y+0.56)+' q0.36 0.10 0.74 0" stroke="#D9A94A" stroke-width="0.045" fill="none" opacity="0.9"/>';
+    s += '<circle cx="0.5" cy="'+(y+0.30)+'" r="0.045" fill="#C08E38"/>';
+    s += '<ellipse cx="0.35" cy="'+(y+0.16)+'" rx="0.16" ry="0.05" fill="#FFF0BE" opacity="0.85"/>';
   }
-  s += '<ellipse cx="0.62" cy="0.06" rx="0.05" ry="0.03" fill="#8FD06B" transform="rotate(-18 0.62 0.06)"/>';
+  s += '<ellipse cx="0.62" cy="0.07" rx="0.05" ry="0.032" fill="#8FD06B" transform="rotate(-18 0.62 0.07)"/>';
+  s += '<path d="M0.30 0.10 q0.02 -0.05 0.07 -0.06" stroke="#7FBF58" stroke-width="0.02" fill="none" stroke-linecap="round"/>';
   return s;
 }
 
@@ -924,7 +931,8 @@ function pieceSVG(p, idx){
     else if(p.t === "tractor") art = tractorArt(len, p.who);
     else if(p.t === "cart") art = cartArt(len, p.who);
     else art = cowArt(len, PAL.cow, {});
-    return '<svg viewBox="0 0 '+len+' 1" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+art+'</svg>';
+    return '<svg viewBox="0 0 '+len+' 1" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+           '<rect x="0" y="0" width="'+len+'" height="1" fill="transparent"/>'+art+'</svg>';
   }
   if(p.t === "hero") art = cowFront(len, PAL.hero, {hero:true});
   else if(p.t === "cow") art = cowFront(len, PAL.cow, {});
@@ -935,7 +943,8 @@ function pieceSVG(p, idx){
   else art = cowFront(len, PAL.cow, {});
   var up = (idx % 2 === 0);
   var g = up ? ('<g transform="translate(0,'+len+') scale(1,-1)">'+art+'</g>') : art;
-  return '<svg viewBox="0 0 1 '+len+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+g+'</svg>';
+  return '<svg viewBox="0 0 1 '+len+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+         '<rect x="0" y="0" width="1" height="'+len+'" fill="transparent"/>'+g+'</svg>';
 }
 
 /* ───────────── 놀이판 ───────────── */
@@ -1003,6 +1012,9 @@ function renderAll(){
     var d = document.createElement("div");
     d.className = "pc" + (p.ax === "v" ? " pc--v" : "") + (p.t === "hero" ? " pc--hero" : "");
     d.dataset.i = String(i);
+    d.setAttribute("role", "button");
+    d.setAttribute("tabindex", "0");
+    d.setAttribute("aria-label", (p.t === "hero" ? "주인공 소" : (NAME_OF[p.t] || "친구")) + " " + p.len + "칸 " + (p.ax === "h" ? "가로" : "세로"));
     d.style.setProperty("--x", state.pos[i].x);
     d.style.setProperty("--y", state.pos[i].y);
     d.style.setProperty("--len", p.len);
@@ -1010,6 +1022,7 @@ function renderAll(){
     body.className = "pc__body";
     body.innerHTML = pieceSVG(p, i);
     d.appendChild(body);
+    d.addEventListener("focus", function(){ selectPiece(Number(this.dataset.i)); });
     if(p.ax === "h"){
       d.insertAdjacentHTML("beforeend", '<button class="ar ar--l" type="button" data-dir="-1" aria-label="왼쪽으로">◀</button><button class="ar ar--r" type="button" data-dir="1" aria-label="오른쪽으로">▶</button>');
     } else {
@@ -1214,8 +1227,8 @@ function finishStage(){
 }
 
 function starsFor(st, moves){
-  if(moves <= st.min) return 3;
-  if(moves <= st.min + Math.max(3, Math.ceil(st.min * 0.7))) return 2;
+  if(moves <= st.min + 2) return 3;
+  if(moves <= st.min + Math.max(6, Math.round(st.min * 1.2))) return 2;
   return 1;
 }
 

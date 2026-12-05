@@ -121,7 +121,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
 @media (min-width:600px){ .stages{grid-template-columns:repeat(3,1fr)} }
 .stageCard{
   position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:1px;
-  padding:9px 11px 9px; border-radius:16px; border:2px solid #fff; text-align:left;
+  padding:9px 26px 9px 11px; border-radius:16px; border:2px solid #fff; text-align:left;
   background:linear-gradient(150deg,#fff,#fffaf4);
   box-shadow:0 12px 22px -20px rgba(90,50,90,.6);
   transition:transform .1s, border-color .15s, box-shadow .15s;
@@ -828,6 +828,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     drawTrees(w, h);
     drawGround(w, h);
     drawBunting(w, h);
+    drawBirds(w, h);
     if (S.windAccel) drawWindFlag();
     drawBalloons();
     drawTarget();
@@ -852,7 +853,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     ctx.fillRect(0, 0, w, h);
 
     /* 해 */
-    var sx = w * 0.86, sy = h * 0.11, sr = Math.max(16, h * 0.045);
+    var sx = w * 0.86, sy = h * 0.145, sr = Math.max(16, h * 0.045);
     ctx.save();
     ctx.globalAlpha = 0.5;
     ctx.fillStyle = "#fff2b8";
@@ -877,6 +878,25 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     ctx.arc(x - r * 0.8, y + r * 0.14, r * 0.5, 0, TAU);
     ctx.arc(x + r * 0.1, y - r * 0.4, r * 0.5, 0, TAU);
     ctx.fill();
+    ctx.restore();
+  }
+
+
+  function drawBirds(w, h) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(150,178,196,.55)";
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    for (var i = 0; i < 3; i++) {
+      var x = ((S.t * (9 + i * 4) + i * w * 0.37) % (w + 80)) - 40;
+      var y = h * (0.20 + i * 0.045) + Math.sin(S.t * 1.4 + i) * 3;
+      var s2 = Math.max(4, w * 0.011);
+      ctx.beginPath();
+      ctx.moveTo(x - s2, y);
+      ctx.quadraticCurveTo(x - s2 * 0.4, y - s2 * 0.75, x, y);
+      ctx.quadraticCurveTo(x + s2 * 0.4, y - s2 * 0.75, x + s2, y);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 

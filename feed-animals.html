@@ -805,6 +805,13 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     cloud(g, vw * 0.46, vh * 0.055, 0.72);
     cloud(g, vw * 0.72, vh * 0.15, 0.55);
 
+    // 하늘 풍경 — 열기구와 새
+    balloon(g, vw * 0.30, vh * 0.20, 0.9, "#ffc0d6", "#ffe0a8");
+    balloon(g, vw * 0.93, vh * 0.30, 0.6, "#bfe3ff", "#d8f0c4");
+    bird(g, vw * 0.60, vh * 0.14, 1.0);
+    bird(g, vw * 0.66, vh * 0.185, 0.75);
+    bird(g, vw * 0.41, vh * 0.255, 0.65);
+
     // 먼 언덕
     hill(g, vw * 0.2, vh * 0.48, vw * 0.62, vh * 0.19, "#dff3cd");
     hill(g, vw * 0.78, vh * 0.45, vw * 0.66, vh * 0.17, "#d2efc0");
@@ -852,6 +859,31 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     g.fillStyle = "rgba(255,255,255,.85)";
     circ(g, x, y, 26 * k); circ(g, x + 30 * k, y + 6 * k, 20 * k);
     circ(g, x - 30 * k, y + 7 * k, 17 * k); circ(g, x + 8 * k, y - 12 * k, 19 * k);
+  }
+  function bird(g, x, y, k) {
+    g.strokeStyle = "rgba(120,150,170,.55)";
+    g.lineWidth = 2.2 * k; g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(x - 9 * k, y); g.quadraticCurveTo(x - 4 * k, y - 6 * k, x, y);
+    g.quadraticCurveTo(x + 4 * k, y - 6 * k, x + 9 * k, y);
+    g.stroke();
+  }
+  function balloon(g, x, y, k, c1, c2) {
+    g.fillStyle = c1;
+    g.beginPath();
+    g.ellipse(x, y, 20 * k, 23 * k, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = c2;
+    g.beginPath();
+    g.ellipse(x + 7 * k, y - 4 * k, 7 * k, 19 * k, 0.2, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = "rgba(120,110,110,.4)"; g.lineWidth = 1.2 * k;
+    g.beginPath();
+    g.moveTo(x - 8 * k, y + 20 * k); g.lineTo(x - 4 * k, y + 30 * k);
+    g.moveTo(x + 8 * k, y + 20 * k); g.lineTo(x + 4 * k, y + 30 * k);
+    g.stroke();
+    g.fillStyle = "#d8a468";
+    g.fillRect(x - 5 * k, y + 29 * k, 10 * k, 7 * k);
   }
   function hill(g, x, y, w, h, color) {
     g.fillStyle = color;

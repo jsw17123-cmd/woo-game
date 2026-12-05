@@ -1606,6 +1606,7 @@ window.CowPush = {
   reset: resetStage,
   hint: showHint,
   starsFor: starsFor,
+  svg: function(t, len, ax, who, idx){ return pieceSVG({ t:t, len:len, ax:ax, who:who }, idx || 0); },
   errors: function(){ return window.__cowpushErrors; },
   /* 모든 단계를 BFS로 풀어 실제로 클리어되는지 확인 */
   selftest: function(){

@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🏫 몽글 학교 하루 · WOO GAME</title>
+<meta name="description" content="성우·은우·아리와 함께 보내는 어린이 학교 생활 놀이! 가방 챙기기, 즐거운 수업, 맛있는 급식, 신나는 체육, 교실 정리까지 다섯 교시를 놀면서 채워요.">
+<meta name="theme-color" content="#fff7ee">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#43374c; --ink2:#5f5169; --mute:#9b8da6;
+  --line:#f0e6ea; --line2:#e8dbe2;
+  --pink:#ffd3e2; --pink2:#ff8fb3; --mint:#c9f0dc; --mint2:#63c9a0;
+  --sky:#d8efff; --gold:#ffd782; --gold2:#ffb84d; --leaf:#bfe79a;
+  --safe:env(safe-area-inset-bottom,0px);
+  --shadow:0 18px 32px -26px rgba(90,50,90,.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; height:100vh; height:100dvh; overflow:hidden;
+  display:flex; flex-direction:column;
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  letter-spacing:-.01em; color:var(--ink); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(120% 60% at 50% 0%, #fff9ec 0%, transparent 62%),
+    radial-gradient(100% 50% at 50% 100%, #ffeef5 0%, transparent 60%),
+    linear-gradient(180deg,#fffdf8 0%,#fff7ee 55%,#fdf1f6 100%);
+  overscroll-behavior:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+button{font:inherit; color:inherit; cursor:pointer; -webkit-appearance:none}
+[hidden]{display:none!important}
+img{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb2cc; outline-offset:2px}
+.srOnly{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ── 상단 바 ── */
+.top{
+  flex:0 0 auto; position:relative; z-index:30;
+  display:flex; align-items:center; gap:8px; justify-content:space-between;
+  padding:7px 10px; padding-top:calc(7px + env(safe-area-inset-top,0px));
+  background:rgba(255,255,255,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(120,80,110,.08);
+}
+.tg{
+  border:1px solid var(--line2); background:#fff; border-radius:999px;
+  padding:6px 10px; font-size:12px; font-weight:800; color:#6b5b74;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  text-decoration:none; white-space:nowrap; transition:transform .08s, background .15s, border-color .15s;
+}
+.tg:active{transform:scale(.95)}
+.tg.back{background:#fff8f3; color:#8a6a55}
+.tg.back:hover{background:#fff1e5; border-color:#f0d6c2}
+.brand{display:flex; align-items:center; gap:8px; min-width:0}
+.bi{
+  width:34px; height:34px; border-radius:12px; display:grid; place-items:center;
+  font-size:18px; flex:0 0 auto; background:linear-gradient(150deg,#fff3c9,#ffe0ef 60%,#dff6ea);
+  box-shadow:0 8px 18px -12px rgba(90,50,90,.9);
+}
+.bt{min-width:0}
+.bt h1{margin:0; font-size:14.5px; font-weight:850; line-height:1.15; white-space:nowrap; letter-spacing:-.03em}
+.bt p{margin:1px 0 0; font-size:10.5px; font-weight:700; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tools{display:flex; gap:5px; align-items:center; flex:0 0 auto}
+.herobtn{padding:3px 8px 3px 3px; position:relative}
+.herobtn img{width:22px; height:22px; object-fit:contain; border-radius:50%; background:#fff8ef}
+.herobtn .swap{
+  position:absolute; right:-3px; bottom:-3px; width:14px; height:14px; border-radius:50%;
+  background:#fff; border:1px solid var(--line2); font-size:8px; font-weight:900; color:#8a6f96;
+  display:grid; place-items:center;
+}
+@media (max-width:430px){
+  .bt p{display:none}
+  .tg .txt{display:none}
+  .tg{padding:7px 9px}
+  .tg.back .txt{display:inline; font-size:10.5px; font-weight:800}
+  .herobtn{padding:5px}
+  .herobtn .swap{display:none}
+}
+
+/* ── 오늘의 진행 · 기분 바 ── */
+.daybar{
+  flex:0 0 auto; display:flex; flex-direction:column; gap:4px;
+  padding:6px 10px 7px; background:rgba(255,255,255,.72);
+  border-bottom:1px solid rgba(120,80,110,.07); position:relative; z-index:20;
+}
+body.is-start .daybar{display:none}
+.periods{display:flex; gap:5px}
+.pchip{
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:0;
+  padding:3px 2px 4px; border-radius:12px; background:#f8f3fa; border:1px solid #efe6f3;
+  color:#a294ad; transition:background .2s, border-color .2s, color .2s;
+}
+.pchip .pi{font-size:14px; line-height:1.15; filter:grayscale(.55); opacity:.75}
+.pchip .pn{font-size:9.5px; font-weight:800; line-height:1.2; white-space:nowrap}
+.pchip .pd{display:none}
+.pchip.is-on{background:#fff5da; border-color:#ffd27a; color:#8a6414; box-shadow:0 6px 14px -12px rgba(200,140,0,.9)}
+.pchip.is-on .pi{filter:none; opacity:1}
+.pchip.is-done{background:#eafbe9; border-color:#c6ebc0; color:#4f8b45}
+.pchip.is-done .pi{filter:none; opacity:1}
+.stats{display:flex; align-items:center; gap:6px}
+.stat{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:3px}
+.stat .si{font-size:11px; line-height:1; flex:0 0 auto}
+.stat .track{flex:1 1 auto; min-width:6px; height:6px; border-radius:99px; background:#f0e8f1; overflow:hidden}
+.stat .track b{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#ffe0a3,#ffc0d6); transition:width .55s cubic-bezier(.3,1.4,.5,1)}
+.stat .sv{font-size:8.5px; font-weight:800; color:#b3a6bd; flex:0 0 auto; line-height:1}
+.stampChip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; padding:2px 7px;
+  border-radius:999px; background:#fff6d9; border:1px solid #ffe1a0; color:#a5761a;
+  font-size:10px; font-weight:900;
+}
+.stampChip b{font-size:11px}
+@media (max-width:420px){
+  .stat .sv{display:none}
+  .stat .si{font-size:10px}
+}
+
+/* ── 본문 ── */
+main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.stage{width:100%; max-width:840px; margin:0 auto; padding:10px 11px calc(18px + var(--safe))}
+
+/* ── 시작 화면 ── */
+.start{display:flex; flex-direction:column; gap:10px; padding-top:4px}
+.startCard{
+  display:flex; align-items:center; gap:12px; padding:12px 14px;
+  background:linear-gradient(140deg,#ffffff,#fffdf3 58%,#fff4f8);
+  border:2px solid #fff; border-radius:24px; box-shadow:var(--shadow);
+}
+.startHero{
+  width:clamp(84px,20vw,120px); height:auto; flex:0 0 auto; object-fit:contain;
+  filter:drop-shadow(0 10px 12px rgba(90,50,90,.18)); animation:bob 3.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.startTxt{min-width:0}
+.startTxt .kicker{font-size:10px; font-weight:900; letter-spacing:.08em; color:#c98aa6; text-transform:uppercase}
+.startTxt h2{margin:2px 0 3px; font-size:20px; font-weight:900; letter-spacing:-.04em}
+.startTxt p{margin:0; font-size:12.5px; font-weight:700; line-height:1.5; color:#6b5b74}
+.secHead{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; padding:0 3px}
+.secHead h3{margin:0; font-size:13.5px; font-weight:900; letter-spacing:-.03em}
+.secMeta{font-size:10.5px; font-weight:800; color:#b4a6bd}
+.pickRow{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+.pick{
+  display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 4px;
+  border-radius:18px; border:2px solid #fff; background:#fff; box-shadow:0 10px 18px -16px rgba(90,50,90,.9);
+  transition:transform .1s, border-color .15s, background .15s;
+}
+.pick img{width:clamp(40px,9vw,54px); height:auto; object-fit:contain}
+.pick span{font-size:11px; font-weight:900; color:#6f6079}
+.pick:active{transform:scale(.95)}
+.pick.is-on{border-color:#ffc9dd; background:#fff7fb; box-shadow:0 0 0 3px #ffe6f0}
+.preview{display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
+.pv{
+  display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 2px 6px;
+  border-radius:14px; background:#fff; border:1px solid #f2e8f1; box-shadow:0 8px 16px -16px rgba(90,50,90,.9);
+}
+.pv b{font-size:17px; line-height:1.1}
+.pv span{font-size:10px; font-weight:900; color:#6f6079; white-space:nowrap}
+.pv i{font-size:8.5px; font-style:normal; font-weight:800; color:#c0b2c6}
+.bigBtn{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+  padding:15px 14px; border-radius:20px; border:0; margin-top:2px;
+  background:linear-gradient(#ffe08f,#ffbe57); color:#6b4809;
+  font-size:16.5px; font-weight:900; letter-spacing:-.02em;
+  box-shadow:0 14px 22px -14px rgba(210,140,20,.95), inset 0 -3px 0 rgba(190,120,10,.18);
+  transition:transform .1s, filter .15s;
+}
+.bigBtn:active{transform:translateY(2px) scale(.995)}
+.bigBtn:disabled{filter:grayscale(.5) brightness(.98); opacity:.62}
+.bigBtn.is-ready{animation:readyPulse 1.5s ease-in-out infinite}
+@keyframes readyPulse{0%,100%{box-shadow:0 14px 22px -14px rgba(210,140,20,.95)}50%{box-shadow:0 0 0 6px rgba(255,209,120,.45),0 14px 22px -14px rgba(210,140,20,.95)}}
+.saveLine{margin:0; text-align:center; font-size:11px; font-weight:800; color:#a394ad}
+
+/* ── 교시 공통 ── */
+.phead{display:flex; align-items:center; gap:7px; padding:2px 3px 7px}
+.phead .pno{
+  font-size:10px; font-weight:900; color:#b06a86; background:#ffe9f1;
+  border:1px solid #ffd3e2; border-radius:999px; padding:2px 8px; flex:0 0 auto;
+}
+.phead h2{margin:0; font-size:15px; font-weight:900; letter-spacing:-.03em; min-width:0}
+.pgoal{
+  margin-left:auto; flex:0 0 auto; font-size:11px; font-weight:900; color:#6a8f5b;
+  background:#f2ffe9; border:1px solid #dcf0cc; border-radius:999px; padding:3px 9px; white-space:nowrap;
+}
+.scene{
+  position:relative; border-radius:24px; padding:11px 11px 9px; overflow:hidden;
+  box-shadow:var(--shadow); border:3px solid #fff;
+}
+.scene--class{background:linear-gradient(180deg,#fff6e6 0%,#fff1dc 62%,#ffe9cd 100%)}
+.scene--class::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:26%;
+  background:linear-gradient(180deg,#f6dfc0,#eed0ab); opacity:.5; z-index:0;
+}
+.scene--lunch{background:linear-gradient(180deg,#fff7f0 0%,#ffeedd 60%,#ffe4cd 100%)}
+.scene--play{background:linear-gradient(180deg,#dff2ff 0%,#eaf8ff 56%,#c3ebae 56%,#a9df94 100%)}
+.scene > *{position:relative; z-index:1}
+.scNote{
+  background:rgba(255,255,255,.86); border:1px solid #ffe4c6; border-radius:14px;
+  padding:7px 10px; font-size:11.5px; font-weight:750; line-height:1.45; color:#7a6248;
+}
+.scNote b{color:#c9702f}
+.heroLine{display:flex; align-items:flex-end; gap:7px; margin-top:9px}
+.heroLine .heroImg{
+  width:clamp(54px,9vh,78px); height:auto; flex:0 0 auto; object-fit:contain;
+  filter:drop-shadow(0 8px 10px rgba(90,50,90,.18));
+}
+.bubble{
+  position:relative; flex:1 1 auto; min-width:0; min-height:46px;
+  background:#fff; border:2px solid #ffe1ec; border-radius:16px;
+  padding:8px 11px; font-size:12.5px; font-weight:750; line-height:1.45; color:#5e4a68;
+  display:flex; align-items:center;
+}
+.bubble::before{
+  content:""; position:absolute; left:-8px; bottom:14px; width:11px; height:11px;
+  background:#fff; border-left:2px solid #ffe1ec; border-bottom:2px solid #ffe1ec; transform:rotate(45deg);
+}
+.bubble b{color:#e0628e}
+.bubble.pop{animation:popIn .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popIn{0%{transform:scale(.94)}100%{transform:scale(1)}}
+.pals{display:flex; justify-content:flex-end; align-items:flex-end; gap:9px; margin-top:7px}
+.pal{display:flex; flex-direction:column; align-items:center; gap:0}
+.pal img{width:clamp(26px,4.6vh,34px); height:auto; object-fit:contain; opacity:.95}
+.pal b{font-size:8.5px; font-weight:900; color:#8b7a94; background:#fff; border-radius:999px; padding:0 5px; line-height:1.5}
+
+/* ── 1교시 ── */
+.deskGrid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px}
+.itemBtn{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  padding:8px 3px 7px; min-height:68px; border-radius:15px; border:2px solid #fff; background:#fff;
+  box-shadow:0 9px 16px -14px rgba(90,50,90,.95); transition:transform .1s, opacity .25s, box-shadow .2s;
+}
+.itemBtn .em{font-size:clamp(23px,5.4vw,29px); line-height:1}
+.itemBtn .nm{font-size:10px; font-weight:900; color:#6f6079}
+.itemBtn:active{transform:scale(.95)}
+.itemBtn.taken{opacity:.32; transform:scale(.93); box-shadow:none; pointer-events:none}
+.itemBtn.nope{animation:shake .38s}
+.itemBtn.ok{animation:popOk .38s; border-color:#b9e7a2; background:#fbfff6}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes popOk{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+.bagWrap{display:flex; justify-content:center; margin-top:9px}
+.bag{
+  display:flex; align-items:center; gap:9px; padding:7px 12px; border-radius:18px;
+  background:linear-gradient(#f8f0ff,#f2e6ff); border:2px dashed #d9c1f4;
+}
+.bag__icon{font-size:24px; line-height:1; filter:drop-shadow(0 3px 4px rgba(90,50,90,.18))}
+.bag__slots{display:flex; gap:5px}
+.slot{
+  width:clamp(38px,7.4vw,46px); height:clamp(38px,7.4vw,46px); border-radius:12px;
+  background:#fff; border:2px dashed #e2d2f6; display:grid; place-items:center; font-size:21px;
+}
+.slot.filled{border-style:solid; border-color:#c3a4ec; background:#fffdfe; animation:popOk .4s}
+.slot .got{font-size:21px; line-height:1}
+
+/* ── 2교시 ── */
+.teacherRow{display:flex; align-items:flex-start; gap:8px}
+.teacher{font-size:26px; line-height:1; flex:0 0 auto; margin-top:4px; animation:bob 3s ease-in-out infinite}
+.board{
+  position:relative; flex:1 1 auto; min-width:0; border-radius:14px; padding:11px 12px;
+  background:linear-gradient(#3f7b63,#356a55); border:4px solid #cfa87a;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.14), 0 10px 16px -14px rgba(0,0,0,.8);
+  color:#f4fff7; min-height:74px; display:flex; flex-direction:column; justify-content:center; gap:4px;
+}
+.board .qb{font-size:clamp(14px,3.6vw,17px); font-weight:900; line-height:1.4; letter-spacing:-.02em}
+.board .qh{
+  font-size:11px; font-weight:800; color:#d4f5c8; opacity:0; max-height:0; overflow:hidden;
+  transition:opacity .25s, max-height .25s;
+}
+.board .qh.is-on{opacity:1; max-height:44px; margin-top:2px}
+.board .chalkTip{position:absolute; right:8px; bottom:5px; font-size:10px; opacity:.55}
+.choices{display:flex; flex-direction:column; gap:6px; margin-top:9px}
+.choice{
+  display:flex; align-items:center; gap:9px; width:100%; padding:10px 12px;
+  border-radius:14px; border:2px solid #fff; background:#fff; box-shadow:0 8px 14px -14px rgba(90,50,90,.95);
+  font-size:13.5px; font-weight:850; color:#5e4c68; text-align:left; transition:transform .1s, border-color .15s, background .15s;
+}
+.choice b{
+  flex:0 0 auto; width:19px; height:19px; border-radius:50%; background:#fff3da; color:#b5882f;
+  font-size:10.5px; font-weight:900; display:grid; place-items:center;
+}
+.choice:active{transform:scale(.98)}
+.choice.nope{animation:shake .38s; border-color:#ffc2c2; background:#fff6f6}
+.choice.is-right{border-color:#a8e08d; background:#f6fff0; box-shadow:0 0 0 3px #e6fbda}
+.choice.is-right b{background:#d7f5c4; color:#3f7d2c}
+
+/* ── 3교시 ── */
+.trayCard{
+  padding:9px; border-radius:18px; background:linear-gradient(#fffdf3,#ffefd2);
+  border:2px solid #ffdba7; box-shadow:inset 0 0 0 2px #fff9ea;
+}
+.tray{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}
+.traySlot{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  aspect-ratio:1/1.06; border-radius:12px; background:#fffdf7; border:2px dashed #ecd7b3;
+  transition:background .2s, border-color .2s, opacity .3s, transform .3s;
+}
+.traySlot .ph{font-size:clamp(17px,4vw,21px); opacity:.22; line-height:1}
+.traySlot .lbl{font-size:8.5px; font-weight:900; color:#ab9269; line-height:1.2; text-align:center}
+.traySlot.filled{border-style:solid; border-color:#f0c78a; background:#fff; box-shadow:0 6px 12px -12px rgba(160,110,30,.9)}
+.traySlot.filled .ph{display:none}
+.traySlot .got{font-size:clamp(20px,4.6vw,25px); line-height:1}
+.traySlot.eaten{opacity:0; transform:scale(.7)}
+.eatBtn{
+  display:flex; align-items:center; justify-content:center; gap:5px; width:100%; margin-top:8px;
+  padding:10px; border-radius:14px; border:0; font-size:14px; font-weight:900;
+  background:linear-gradient(#ffe08f,#ffc163); color:#6b4809;
+  box-shadow:0 10px 16px -12px rgba(210,140,20,.95);
+}
+.eatBtn:disabled{background:#f1ece2; color:#b9ab99; box-shadow:none}
+.eatBtn:active{transform:translateY(1px)}
+.foodGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:8px}
+.foodBtn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  padding:7px 2px 6px; border-radius:13px; border:2px solid #fff; background:#fff;
+  box-shadow:0 8px 14px -14px rgba(90,50,90,.95); transition:transform .1s, opacity .25s;
+}
+.foodBtn .em{font-size:clamp(20px,4.4vw,24px); line-height:1}
+.foodBtn .nm{font-size:9px; font-weight:900; color:#6f6079; white-space:nowrap}
+.foodBtn:active{transform:scale(.94)}
+.foodBtn.is-used{opacity:.3; pointer-events:none}
+.foodBtn.nope{animation:shake .38s}
+
+/* ── 4교시 ── */
+.psky{position:absolute; inset:0 0 auto 0; height:56%; pointer-events:none; z-index:0}
+.psky .sun{position:absolute; right:9%; top:8%; font-size:26px; animation:bob 4s ease-in-out infinite}
+.psky .cloud{position:absolute; font-size:22px; opacity:.9}
+.psky .c1{left:8%; top:12%; animation:drift 9s ease-in-out infinite}
+.psky .c2{left:48%; top:4%; font-size:17px; animation:drift 12s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+.pstage{
+  position:relative; height:clamp(150px,25vh,215px); display:flex; align-items:flex-end; justify-content:center;
+}
+.pstage .jumpHero{
+  position:relative; z-index:2; width:clamp(80px,15vh,116px); height:auto; object-fit:contain;
+  margin-bottom:4px; filter:drop-shadow(0 10px 10px rgba(60,90,40,.22));
+}
+.pstage .jumpHero.jumping{animation:jumpUp .52s cubic-bezier(.3,1.3,.5,1)}
+@keyframes jumpUp{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-38px) scale(1.04)}70%{transform:translateY(2px) scale(.98)}100%{transform:translateY(0) scale(1)}}
+.rope{
+  position:absolute; left:50%; bottom:2px; z-index:1;
+  width:clamp(130px,26vh,170px); height:clamp(130px,26vh,170px);
+  margin-left:calc(clamp(130px,26vh,170px) / -2);
+  border:5px solid #ff9fbe; border-radius:50%;
+  border-bottom-color:transparent; border-left-color:transparent;
+  transform:rotate(45deg); opacity:.6;
+  animation:ropeSpin 1.7s linear infinite;
+}
+@keyframes ropeSpin{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
+.jumpBadge{
+  position:absolute; right:6px; top:6px; z-index:3;
+  background:#fff; border:2px solid #bfe79a; border-radius:999px;
+  padding:3px 9px; font-size:12px; font-weight:900; color:#4c7d38;
+}
+.meterWrap{margin-top:6px}
+.meter{
+  position:relative; height:38px; border-radius:14px; background:#fffdf8;
+  border:2px solid #fff; box-shadow:inset 0 2px 6px rgba(90,50,90,.1); overflow:hidden;
+}
+.meter::after{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 9.2%,rgba(120,90,140,.06) 9.2% 10%);
+  pointer-events:none;
+}
+.zone{
+  position:absolute; top:2px; bottom:2px; border-radius:11px;
+  background:linear-gradient(#d3f7e2,#94e2c2); box-shadow:inset 0 0 0 2px #7fd3b2;
+  transition:left .2s, width .2s;
+}
+.marker{
+  position:absolute; top:50%; left:4%; transform:translate(-50%,-50%); font-size:19px;
+  filter:drop-shadow(0 2px 3px rgba(120,20,60,.35)); line-height:1;
+}
+.meterHint{margin:5px 2px 0; text-align:center; font-size:11px; font-weight:800; color:#7f9370}
+.meterHint b{color:#2f8f6b}
+.scene--play .bubble{border-color:#d9f0c9}
+.scene--play .bubble::before{border-left-color:#d9f0c9; border-bottom-color:#d9f0c9}
+
+/* ── 5교시 ── */
+.board5{
+  border-radius:14px; padding:8px 11px; background:linear-gradient(#3f7b63,#356a55);
+  border:3px solid #cfa87a; color:#f2fff5; text-align:center; margin-bottom:8px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);
+}
+.board5 b{display:block; font-size:13px; font-weight:900; letter-spacing:-.02em}
+.board5 span{font-size:10px; font-weight:800; color:#cdeebe}
+.messy{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:7px; padding:9px;
+  border-radius:16px; background:linear-gradient(#fffdf6,#fff5e3); border:2px solid #ffe6c2;
+}
+.mess{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  padding:8px 3px; min-height:62px; border-radius:13px; background:#fff; border:2px dashed #ffd9b8;
+  transition:transform .18s, opacity .3s, background .2s;
+}
+.mess:nth-child(1){transform:rotate(-3deg)}
+.mess:nth-child(2){transform:rotate(2deg)}
+.mess:nth-child(3){transform:rotate(-2deg)}
+.mess:nth-child(4){transform:rotate(3deg)}
+.mess:nth-child(5){transform:rotate(-1.5deg)}
+.mess:nth-child(6){transform:rotate(2.5deg)}
+.mess .em{font-size:clamp(20px,4.6vw,25px); line-height:1}
+.mess .nm{font-size:9px; font-weight:900; color:#7a6a58; text-align:center; line-height:1.25}
+.mess:active{transform:scale(.95) rotate(0)}
+.mess.gone{opacity:0; transform:scale(.5) rotate(12deg); pointer-events:none; background:#f4fff0; border-color:#c8e9b8}
+.mess.gone::after{content:"✓"; font-size:20px; color:#63b04c; position:absolute}
+.cleanBar{display:flex; align-items:center; gap:7px; margin-top:8px; padding:0 2px}
+.cleanBar span{font-size:11px; font-weight:900; color:#7f9370; flex:0 0 auto}
+.cleanBar .track{flex:1 1 auto; height:8px; border-radius:99px; background:#eef4e6; overflow:hidden}
+.cleanBar .track b{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#c8efae,#7fd15c); transition:width .4s}
+.cleanBar .num{font-size:11px; font-weight:900; color:#5c8f45; flex:0 0 auto}
+
+/* ── 종소리 배너 ── */
+.bellBanner{
+  position:fixed; inset:0; z-index:60; display:grid; place-items:center;
+  background:rgba(255,250,241,.78); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  animation:fadeIn .25s;
+}
+.bellCard{
+  display:flex; flex-direction:column; align-items:center; gap:3px; padding:22px 30px;
+  background:#fff; border:3px solid #ffe1a8; border-radius:26px;
+  box-shadow:0 26px 50px -30px rgba(120,70,0,.6); animation:bellPop .45s cubic-bezier(.3,1.5,.5,1);
+}
+.bellCard span{font-size:40px; animation:ring 1s ease-in-out infinite}
+.bellCard b{font-size:19px; font-weight:900; letter-spacing:-.03em}
+.bellCard p{margin:0; font-size:12px; font-weight:800; color:#9b8da6}
+@keyframes bellPop{0%{transform:scale(.8); opacity:0}100%{transform:scale(1); opacity:1}}
+@keyframes ring{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── 상장 ── */
+.certWrap{display:flex; flex-direction:column; gap:10px}
+.cert{
+  position:relative; padding:16px 16px 14px; border-radius:24px; text-align:center;
+  background:linear-gradient(#fffdf5,#fff7e6 62%,#fff2f7);
+  border:3px solid #ffdca0; box-shadow:0 22px 40px -30px rgba(120,70,0,.7), inset 0 0 0 5px #fff;
+}
+.cert::before{
+  content:""; position:absolute; inset:8px; border:2px dashed #ffe3b0; border-radius:18px; pointer-events:none;
+}
+.cert .ribbon{
+  display:inline-block; font-size:10px; font-weight:900; letter-spacing:.1em; color:#b5862c;
+  background:#fff4d4; border:1px solid #ffdf9c; border-radius:999px; padding:2px 10px;
+}
+.cert h2{margin:7px 0 3px; font-size:23px; font-weight:900; letter-spacing:-.04em; color:#8a5a12}
+.cert .certLine{font-size:10.5px; font-weight:800; color:#b9a888}
+.certBody{display:flex; align-items:center; justify-content:center; gap:10px; margin:10px 0 6px}
+.certBody img{width:clamp(62px,14vw,86px); height:auto; object-fit:contain; filter:drop-shadow(0 8px 10px rgba(90,50,90,.16))}
+.certBody .who{text-align:left}
+.certBody .who b{display:block; font-size:17px; font-weight:900; letter-spacing:-.03em; color:#5b4a63}
+.certBody .who span{display:block; font-size:11.5px; font-weight:750; color:#7d6c86; line-height:1.5; margin-top:2px}
+.certStats{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:9px 0 4px; text-align:left}
+.certStat{display:flex; align-items:center; gap:5px; padding:6px 8px; border-radius:11px; background:#fffaee; border:1px solid #ffe9c4}
+.certStat i{font-style:normal; font-size:12px}
+.certStat .t{flex:1 1 auto; min-width:0; font-size:10px; font-weight:900; color:#8b7a63}
+.certStat .track{flex:0 0 46px; height:6px; border-radius:99px; background:#f2e8d6; overflow:hidden}
+.certStat .track b{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#ffd782,#ffa8c6)}
+.certStat .v{font-size:10px; font-weight:900; color:#a38f70; flex:0 0 auto}
+.certStamps{display:flex; align-items:center; justify-content:center; gap:4px; font-size:13px; font-weight:900; color:#b5862c; margin:6px 0 2px}
+.certStamps .dots{letter-spacing:1px; font-size:15px}
+.certDate{margin:6px 0 0; font-size:10px; font-weight:800; color:#bdb0a0}
+.certBtns{display:flex; gap:7px; align-items:center; justify-content:center; flex-wrap:wrap}
+.certBtns .bigBtn{flex:1 1 200px; margin:0; padding:12px; font-size:14.5px}
+.certBtns .tg{padding:11px 14px; font-size:12.5px; font-weight:900; background:#fff}
+
+/* ── 토스트 · 색종이 ── */
+.toast{
+  position:fixed; left:50%; bottom:calc(18px + var(--safe)); transform:translate(-50%,14px);
+  background:rgba(62,48,72,.93); color:#fff; font-size:12px; font-weight:800;
+  padding:8px 14px; border-radius:999px; opacity:0; pointer-events:none; z-index:80;
+  transition:opacity .2s, transform .2s; max-width:88vw; text-align:center;
+}
+.toast.is-on{opacity:1; transform:translate(-50%,0)}
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:70; overflow:hidden}
+.confetti i{position:absolute; top:-18px; width:8px; height:13px; border-radius:2px; animation-name:fall; animation-timing-function:linear; animation-fill-mode:forwards; display:block}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body class="is-start">
+<div class="app" id="app">
+  <header class="top">
+    <a class="tg back" href="./" aria-label="놀이터 메인으로 돌아가기">← <span class="txt">메인</span></a>
+    <div class="brand">
+      <span class="bi" aria-hidden="true">🏫</span>
+      <div class="bt">
+        <h1>몽글 학교 하루</h1>
+        <p>다섯 교시를 신나게 보내요</p>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="tg herobtn" id="heroBtn" type="button" aria-label="주인공 바꾸기" title="주인공 바꾸기">
+        <img id="heroImg" src="char_boy2.png" alt="" width="22" height="22">
+        <span class="swap" aria-hidden="true">↔</span>
+      </button>
+      <button class="tg" id="soundBtn" type="button" aria-pressed="true" aria-label="소리 끄기" title="소리 켜기/끄기">🔊</button>
+      <button class="tg" id="restartBtn" type="button" aria-label="이 교시 다시 하기" title="다시 하기">↺</button>
+    </div>
+  </header>
+
+  <div class="daybar" id="daybar" aria-label="오늘의 교시와 기분">
+    <div class="periods" id="periods"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <main id="main">
+    <div class="stage" id="stage"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     1. 데이터
+     ========================================================== */
+  var KEY = "woo-school-v1";
+
+  var HEROES = [
+    { id: "seongwoo", name: "성우", img: "char_boy2.png",
+      hello: "안녕! 나는 성우야.<br>오늘 학교에서 다섯 교시를 같이 보내자!" },
+    { id: "eunwoo", name: "은우", img: "char_jeju.png",
+      hello: "나는 은우야!<br>오늘은 내가 학교에 가 볼래!" },
+    { id: "ari", name: "아리", img: "char_cat_new.png",
+      hello: "냥! 아리도 학교에 갈래냥.<br>같이 신나게 놀자!" }
+  ];
+
+  var PERIODS = [
+    { id: "p1", no: "1", icon: "🎒", name: "등교" },
+    { id: "p2", no: "2", icon: "🎨", name: "수업" },
+    { id: "p3", no: "3", icon: "🍱", name: "급식" },
+    { id: "p4", no: "4", icon: "⚽", name: "체육" },
+    { id: "p5", no: "5", icon: "🧹", name: "정리" }
+  ];
+
+  var ITEMS1 = [
+    { id: "pencil", em: "✏️", name: "연필", ok: true },
+    { id: "toy", em: "🧸", name: "곰인형", ok: false, why: "곰인형은 집에서 안고 놀아요." },
+    { id: "snack", em: "🍪", name: "과자", ok: false, why: "과자는 쉬는 시간에 먹어요." },
+    { id: "notebook", em: "📓", name: "공책", ok: true },
+    { id: "game", em: "🎮", name: "게임기", ok: false, why: "게임기는 학교에 두고 와요." },
+    { id: "shoes", em: "👟", name: "실내화", ok: true },
+    { id: "ball", em: "⚽", name: "공", ok: false, why: "공은 운동장에서 놀아요." },
+    { id: "candy", em: "🍬", name: "사탕", ok: false, why: "사탕은 이가 아파요." },
+    { id: "yoyo", em: "🪀", name: "요요", ok: false, why: "요요는 집에서 놀아요." }
+  ];
+
+  var QUIZ = [
+    { q: "🐘 이 동물의 이름은 무엇일까요?", hint: "코가 길쭉~하고 귀가 커요!", a: ["코끼리", "기린", "토끼"], right: 0 },
+    { q: "빨강 🔴 + 노랑 🟡 = ?", hint: "귤이나 당근과 같은 색이에요!", a: ["초록 🟢", "주황 🟠", "보라 🟣"], right: 1 },
+    { q: "비 오는 날 머리 위로 펼치는 물건은?", hint: "우산이에요. 우산!", a: ["부채 🪭", "목도리 🧣", "우산 ☂️"], right: 2 },
+    { q: "가장 큰 수를 골라 보세요", hint: "9보다 작아요. 7과 4를 비교해 봐요!", a: ["4", "7", "9"], right: 2 },
+    { q: "‘학교’와 똑같은 낱말은?", hint: "글자 순서를 잘 살펴보세요!", a: ["하교", "학교", "학고"], right: 1 }
+  ];
+
+  var FOODS3 = [
+    { id: "rice", em: "🍚", name: "흰밥", cat: "밥", slot: 0 },
+    { id: "curry", em: "🍛", name: "카레밥", cat: "밥", slot: 0 },
+    { id: "soup1", em: "🍲", name: "미역국", cat: "국", slot: 1 },
+    { id: "soup2", em: "🥣", name: "콩나물국", cat: "국", slot: 1 },
+    { id: "side1", em: "🍳", name: "계란말이", cat: "반찬", slot: 2 },
+    { id: "side2", em: "🥦", name: "브로콜리", cat: "반찬", slot: 2 },
+    { id: "fruit", em: "🍎", name: "사과", cat: "과일·우유", slot: 3 },
+    { id: "milk", em: "🥛", name: "우유", cat: "과일·우유", slot: 3 }
+  ];
+  var TRAY_SLOTS = [
+    { cat: "밥", ph: "🍚" },
+    { cat: "국", ph: "🍲" },
+    { cat: "반찬", ph: "🍳" },
+    { cat: "과일·우유", ph: "🍎" }
+  ];
+
+  var MESS = [
+    { id: "chalk", em: "🖍️", name: "칠판 낙서" },
+    { id: "desk1", em: "🪑", name: "흐트러진 책상" },
+    { id: "trash1", em: "📄", name: "구겨진 종이" },
+    { id: "cup", em: "🥛", name: "빈 우유갑" },
+    { id: "books", em: "📚", name: "어질러진 책" },
+    { id: "bin", em: "🗑️", name: "넘어진 쓰레기통" }
+  ];
+
+  /* ==========================================================
+     2. 상태 / 저장
+     ========================================================== */
+  var S = {
+    hero: 0,
+    sound: true,
+    stamps: 0,
+    days: 0,
+    stats: { fun: 20, friends: 20, power: 20, diligence: 20 },
+    best: { fun: 0, friends: 0, power: 0, diligence: 0 },
+    phase: "start",
+    period: -1,
+    perfect: { p1: false, p2: false, p3: false, p4: false }
+  };
+  var P = {};
+  var END_DONE = false;
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        v: 1,
+        hero: S.hero,
+        sound: S.sound,
+        stamps: S.stamps,
+        days: S.days,
+        best: S.best
+      }));
+    } catch (e) {}
+  }
+
+  function load() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!raw || raw.v !== 1) return;
+      if (typeof raw.hero === "number" && raw.hero >= 0 && raw.hero < HEROES.length) S.hero = raw.hero;
+      if (raw.sound === false) S.sound = false;
+      if (typeof raw.stamps === "number" && raw.stamps > 0) S.stamps = Math.floor(raw.stamps);
+      if (typeof raw.days === "number" && raw.days > 0) S.days = Math.floor(raw.days);
+      if (raw.best && typeof raw.best === "object") {
+        for (var k in raw.best) {
+          if (!Object.prototype.hasOwnProperty.call(raw.best, k)) continue;
+          var v = Math.floor(Number(raw.best[k]));
+          if (v > 0) S.best[k] = Math.min(100, v);
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* ==========================================================
+     3. 작은 도우미
+     ========================================================== */
+  var stage = null, periodsEl = null, statsEl = null, mainEl = null;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function findById(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function hero() { return HEROES[S.hero]; }
+  function nowMs() {
+    if (window.performance && typeof window.performance.now === "function") return window.performance.now();
+    return Date.now();
+  }
+  function toast(msg) {
+    var el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("is-on"); }, 2200);
+  }
+  function setBubble(id, html) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.innerHTML = html;
+    b.classList.remove("pop");
+    void b.offsetWidth;
+    b.classList.add("pop");
+  }
+  function shake(el) {
+    if (!el) return;
+    el.classList.remove("nope");
+    void el.offsetWidth;
+    el.classList.add("nope");
+  }
+  function palsHTML() {
+    var out = "";
+    for (var i = 0; i < HEROES.length; i++) {
+      if (i === S.hero) continue;
+      out += '<span class="pal"><img src="' + HEROES[i].img + '" alt="' + HEROES[i].name + '"><b>' + HEROES[i].name + "</b></span>";
+    }
+    return '<div class="pals" aria-label="같이 노는 친구">' + out + "</div>";
+  }
+  function heroLine(bubbleId, text) {
+    return '<div class="heroLine">' +
+      '<img class="heroImg" src="' + hero().img + '" alt="' + hero().name + '" data-heroimg>' +
+      '<div class="bubble" id="' + bubbleId + '">' + text + "</div>" +
+      "</div>";
+  }
+  function phead(i, title, goalHTML) {
+    return '<div class="phead">' +
+      '<span class="pno">' + PERIODS[i].no + "교시</span>" +
+      "<h2>" + title + "</h2>" +
+      (goalHTML || "") +
+      "</div>";
+  }
+  function addStat(key, amount) {
+    S.stats[key] = Math.min(100, (S.stats[key] || 0) + amount);
+    paintHud();
+  }
+
+  /* ==========================================================
+     4. 소리
+     ========================================================== */
+  var actx = null;
+  function audioCtx() {
+    if (!S.sound) return null;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      if (!actx) actx = new C();
+      if (actx.state === "suspended" && actx.resume) actx.resume();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, start, dur, type, vol) {
+    var c = audioCtx();
+    if (!c) return;
+    try {
+      var t0 = c.currentTime + start;
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function sfxPick() { tone(760, 0, 0.05, "triangle", 0.05); tone(980, 0.04, 0.06, "sine", 0.04); }
+  function sfxGood() {
+    var notes = [660, 880, 1046];
+    for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.06, 0.16, "triangle", 0.075);
+  }
+  function sfxNope() { tone(300, 0, 0.09, "sine", 0.055); tone(210, 0.09, 0.14, "sine", 0.045); }
+  function sfxPop() { tone(880, 0, 0.06, "triangle", 0.06); }
+  function sfxMunch() { tone(300, 0, 0.05, "sine", 0.08); tone(230, 0.045, 0.07, "triangle", 0.06); }
+  function sfxEat() { tone(520, 0, 0.07, "triangle", 0.06); tone(390, 0.07, 0.1, "sine", 0.06); }
+  function sfxStamp() {
+    tone(150, 0, 0.13, "sine", 0.13);
+    tone(95, 0.02, 0.16, "triangle", 0.1);
+    tone(320, 0.03, 0.06, "square", 0.03);
+  }
+  function sfxChime() {
+    /* 딩동댕동~ 하교 종소리 */
+    var notes = [988, 784, 880, 659];
+    for (var i = 0; i < notes.length; i++) {
+      tone(notes[i], i * 0.42, 0.52, "sine", 0.11);
+      tone(notes[i] / 2, i * 0.42 + 0.01, 0.5, "triangle", 0.05);
+    }
+  }
+  function sfxFanfare() {
+    var notes = [523, 659, 784, 1046, 1318];
+    for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.12, 0.3, "triangle", 0.09);
+    tone(1046, 0.72, 0.5, "sine", 0.08);
+  }
+
+  /* ==========================================================
+     5. 진행 표시
+     ========================================================== */
+  function paintHud() {
+    document.body.classList.toggle("is-start", S.phase === "start");
+    if (!periodsEl || !statsEl) return;
+
+    var html = "";
+    for (var i = 0; i < PERIODS.length; i++) {
+      var done = S.phase === "end" || (S.period > i && S.phase !== "start");
+      var on = S.phase !== "end" && S.phase !== "start" && S.period === i;
+      html += '<div class="pchip' + (on ? " is-on" : "") + (done ? " is-done" : "") + '">' +
+        '<span class="pi" aria-hidden="true">' + PERIODS[i].icon + "</span>" +
+        '<span class="pn">' + PERIODS[i].name + "</span>" +
+        "</div>";
+    }
+    periodsEl.innerHTML = html;
+
+    var keys = [["fun", "😊", "즐거움"], ["friends", "🤝", "우정"], ["power", "💪", "체력"], ["diligence", "✏️", "성실"]];
+    var sh = "";
+    for (var k = 0; k < keys.length; k++) {
+      var key = keys[k][0], v = Math.round(S.stats[key] || 0);
+      sh += '<span class="stat" title="' + keys[k][2] + " " + v + '" aria-label="' + keys[k][2] + " " + v + '">' +
+        '<span class="si" aria-hidden="true">' + keys[k][1] + "</span>" +
+        '<span class="track"><b style="width:' + v + '%"></b></span>' +
+        '<span class="sv" aria-hidden="true">' + v + "</span>" +
+        "</span>";
+    }
+    sh += '<span class="stampChip" title="모은 칭찬 도장"><span aria-hidden="true">⭐</span><b>' + S.stamps + "</b></span>";
+    statsEl.innerHTML = sh;
+  }
+
+  /* ==========================================================
+     6. 시작 화면
+     ========================================================== */
+  function saveLineText() {
+    if (!S.stamps && !S.days) return "오늘의 첫 하루를 시작해 볼까요?";
+    return "지금까지 모은 칭찬 도장 ⭐ " + S.stamps + "개 · 하루 " + S.days + "번 완주";
+  }
+
+  function renderStart() {
+    stopLoop();
+    S.phase = "start";
+    S.period = -1;
+    P = {};
+    var h = hero();
+    var picks = "";
+    for (var i = 0; i < HEROES.length; i++) {
+      picks += '<button class="pick' + (i === S.hero ? " is-on" : "") + '" type="button" data-h="' + i + '" aria-pressed="' + (i === S.hero) + '">' +
+        '<img src="' + HEROES[i].img + '" alt="' + HEROES[i].name + '"><span>' + HEROES[i].name + "</span></button>";
+    }
+    var prev = "";
+    for (var j = 0; j < PERIODS.length; j++) {
+      prev += '<div class="pv"><b aria-hidden="true">' + PERIODS[j].icon + "</b><span>" + PERIODS[j].name + "</span><i>" + PERIODS[j].no + "교시</i></div>";
+    }
+    stage.innerHTML =
+      '<section class="start" aria-label="몽글 학교 하루 시작">' +
+        '<div class="startCard">' +
+          '<img class="startHero" src="' + h.img + '" alt="' + h.name + ' 캐릭터" data-heroimg>' +
+          '<div class="startTxt">' +
+            '<span class="kicker">오늘의 몽글 학교</span>' +
+            "<h2 data-heroname>" + h.name + "</h2>" +
+            "<p>" + h.hello + "</p>" +
+          "</div>" +
+        "</div>" +
+        '<div class="secHead"><h3>누구로 학교에 갈까요?</h3><span class="secMeta">바꿔도 돼요</span></div>' +
+        '<div class="pickRow">' + picks + "</div>" +
+        '<div class="secHead"><h3>오늘의 다섯 교시</h3><span class="secMeta">5교시까지</span></div>' +
+        '<div class="preview">' + prev + "</div>" +
+        '<button class="bigBtn" id="startBtn" type="button">▶ 학교 가기!</button>' +
+        '<p class="saveLine" id="saveLine">' + saveLineText() + "</p>" +
+      "</section>";
+
+    $$(".pick", stage).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-h"), 10);
+        if (isNaN(idx) || idx === S.hero) return;
+        S.hero = idx;
+        save();
+        sfxPick();
+        renderStart();
+      });
+    });
+    var sb = $("#startBtn", stage);
+    if (sb) sb.addEventListener("click", function () {
+      sfxChime();
+      beginDay();
+    });
+    paintHud();
+  }
+
+  /* ==========================================================
+     7. 하루 시작 / 교시 이동
+     ========================================================== */
+  function beginDay() {
+    S.stats = { fun: 20, friends: 20, power: 20, diligence: 20 };
+    S.perfect = { p1: false, p2: false, p3: false, p4: false };
+    END_DONE = false;
+    renderPeriod(0);
+  }
+
+  function renderPeriod(i) {
+    stopLoop();
+    S.period = i;
+    S.phase = PERIODS[i].id;
+    P = {};
+    if (i === 0) renderP1();
+    else if (i === 1) renderP2();
+    else if (i === 2) renderP3();
+    else if (i === 3) renderP4();
+    else renderP5();
+    paintHud();
+    try {
+      if (mainEl && typeof mainEl.scrollTo === "function") mainEl.scrollTo(0, 0);
+      else if (mainEl) mainEl.scrollTop = 0;
+    } catch (e) {}
+  }
+
+  function nextPeriod() {
+    if (S.period < 4) renderPeriod(S.period + 1);
+    else renderEnd();
+  }
+
+  /* ==========================================================
+     8. 1교시 · 등교 & 가방 챙기기
+     ========================================================== */
+  function renderP1() {
+    P = { picked: [], wrong: 0, done: false };
+    var items = "";
+    for (var i = 0; i < ITEMS1.length; i++) {
+      items += '<button class="itemBtn" type="button" data-id="' + ITEMS1[i].id + '">' +
+        '<span class="em" aria-hidden="true">' + ITEMS1[i].em + "</span>" +
+        '<span class="nm">' + ITEMS1[i].name + "</span></button>";
+    }
+    var slots = "";
+    for (var s = 0; s < 3; s++) slots += '<span class="slot" data-slot="' + s + '" aria-hidden="true"></span>';
+
+    stage.innerHTML =
+      phead(0, "🎒 등교 &amp; 가방 챙기기", '<span class="pgoal" id="g1">0 / 3</span>') +
+      '<div class="scene scene--class">' +
+        '<div class="scNote">오늘 필요한 건 <b>연필 · 공책 · 실내화</b>! 책상 위에서 찾아 가방에 쏙 넣어요.</div>' +
+        '<div class="deskGrid" id="deskGrid" role="group" aria-label="책상 위 물건">' + items + "</div>" +
+        '<div class="bagWrap"><div class="bag"><span class="bag__icon" aria-hidden="true">🎒</span>' +
+          '<span class="bag__slots" id="bagSlots">' + slots + "</span></div></div>" +
+        heroLine("b1", "학교에 필요한 걸 가방에 챙겨 보자!") +
+        palsHTML() +
+      "</div>";
+
+    $$(".itemBtn", stage).forEach(function (btn) {
+      btn.addEventListener("click", function () { pick1(btn); });
+    });
+  }
+
+  function pick1(btn) {
+    if (P.done) return;
+    var item = findById(ITEMS1, btn.getAttribute("data-id"));
+    if (!item) return;
+    if (item.ok) {
+      if (P.picked.indexOf(item.id) >= 0) return;
+      P.picked.push(item.id);
+      btn.classList.add("taken");
+      var slot = $('.slot[data-slot="' + (P.picked.length - 1) + '"]', stage);
+      if (slot) {
+        slot.innerHTML = '<span class="got">' + item.em + "</span>";
+        slot.classList.add("filled");
+      }
+      sfxGood();
+      setBubble("b1", "<b>" + item.name + "</b> 챙겼다! ");
+      var g = document.getElementById("g1");
+      if (g) g.textContent = P.picked.length + " / 3";
+      if (P.picked.length === 3) complete1();
+    } else {
+      P.wrong++;
+      shake(btn);
+      sfxNope();
+      setBubble("b1", "<b>" + item.name + "</b>은(는) 안 돼! " + item.why);
+    }
+  }
+
+  function complete1() {
+    P.done = true;
+    S.perfect.p1 = P.wrong === 0;
+    addStat("diligence", 28);
+    addStat("fun", 8);
+    sfxStamp();
+    setBubble("b1", "가방 완성! 🎒 오늘 하루도 준비 끝났어.");
+    var g = document.getElementById("g1");
+    if (g) g.textContent = "가방 완성 🎒";
+    setTimeout(function () { if (S.phase === "p1") nextPeriod(); }, 1050);
+  }
+
+  /* ==========================================================
+     9. 2교시 · 즐거운 수업 시간
+     ========================================================== */
+  function renderP2() {
+    P = { i: 0, first: 0, tries: 0, locked: false, done: false };
+    stage.innerHTML =
+      phead(1, "🎨 즐거운 수업 시간", '<span class="pgoal" id="g2">1 / 5</span>') +
+      '<div class="scene scene--class">' +
+        '<div class="teacherRow">' +
+          '<span class="teacher" aria-hidden="true">👩‍🏫</span>' +
+          '<div class="board" id="board"><span class="qb"></span><span class="qh" id="qh"></span><span class="chalkTip" aria-hidden="true">✏️</span></div>' +
+        "</div>" +
+        '<div class="choices" id="choices" role="group" aria-label="정답 고르기"></div>' +
+        heroLine("b2", "선생님 문제를 하나씩 맞혀 보자!") +
+        palsHTML() +
+      "</div>";
+    showQuestion2();
+  }
+
+  function showQuestion2() {
+    var q = QUIZ[P.i];
+    var qb = $(".board .qb", stage), qh = $("#qh", stage);
+    if (qb) qb.textContent = q.q;
+    if (qh) { qh.textContent = q.hint; qh.classList.remove("is-on"); }
+    var ch = "";
+    for (var k = 0; k < q.a.length; k++) {
+      ch += '<button class="choice" type="button" data-a="' + k + '"><b>' + (k + 1) + "</b><span>" + q.a[k] + "</span></button>";
+    }
+    var box = $("#choices", stage);
+    if (box) {
+      box.innerHTML = ch;
+      $$(".choice", box).forEach(function (btn) {
+        btn.addEventListener("click", function () { answer2(parseInt(btn.getAttribute("data-a"), 10)); });
+      });
+    }
+    P.tries = 0;
+    P.locked = false;
+    var g = document.getElementById("g2");
+    if (g) g.textContent = (P.i + 1) + " / 5";
+  }
+
+  function answer2(k) {
+    if (P.locked || P.done) return;
+    var q = QUIZ[P.i];
+    var btn = $('.choice[data-a="' + k + '"]', stage);
+    if (k === q.right) {
+      P.locked = true;
+      if (P.tries === 0) P.first++;
+      if (btn) btn.classList.add("is-right");
+      sfxGood();
+      setBubble("b2", ["정답이야! 최고! 🌟", "딩동댕! 잘했어!", "와, 척척 맞혀!"][P.i % 3]);
+      setTimeout(function () {
+        if (S.phase !== "p2") return;
+        P.i++;
+        if (P.i >= QUIZ.length) complete2();
+        else showQuestion2();
+      }, 760);
+    } else {
+      P.tries++;
+      shake(btn);
+      sfxNope();
+      var qh = $("#qh", stage);
+      if (qh) qh.classList.add("is-on");
+      setBubble("b2", "음~ 다시 생각해 보자! " + q.hint);
+    }
+  }
+
+  function complete2() {
+    P.done = true;
+    S.perfect.p2 = P.first === QUIZ.length;
+    addStat("fun", 30);
+    addStat("diligence", 6);
+    var g = document.getElementById("g2");
+    if (g) g.textContent = "5 / 5 ✓";
+    var qb = $(".board .qb", stage);
+    if (qb) qb.textContent = "다섯 문제 모두 통과! 👏";
+    var box = $("#choices", stage);
+    if (box) box.innerHTML = "";
+    setBubble("b2", "우와, 문제를 전부 맞혔어! 다음은 맛있는 급식 시간이야.");
+    sfxStamp();
+    setTimeout(function () { if (S.phase === "p2") nextPeriod(); }, 1100);
+  }
+
+  /* ==========================================================
+     10. 3교시 · 맛있는 급식 시간
+     ========================================================== */
+  function renderP3() {
+    P = { filled: [null, null, null, null], wrong: false, eating: false, done: false };
+    var slots = "";
+    for (var s = 0; s < TRAY_SLOTS.length; s++) {
+      slots += '<div class="traySlot" data-s="' + s + '">' +
+        '<span class="ph" aria-hidden="true">' + TRAY_SLOTS[s].ph + "</span>" +
+        '<span class="lbl">' + TRAY_SLOTS[s].cat + "</span></div>";
+    }
+    var foods = "";
+    for (var f = 0; f < FOODS3.length; f++) {
+      foods += '<button class="foodBtn" type="button" data-id="' + FOODS3[f].id + '">' +
+        '<span class="em" aria-hidden="true">' + FOODS3[f].em + "</span>" +
+        '<span class="nm">' + FOODS3[f].name + "</span></button>";
+    }
+    stage.innerHTML =
+      phead(2, "🍱 맛있는 급식 시간", '<span class="pgoal" id="g3">0 / 4</span>') +
+      '<div class="scene scene--lunch">' +
+        '<div class="scNote">밥 · 국 · 반찬 · 과일(또는 우유)을 <b>한 칸씩</b> 골라 식판을 채워요!</div>' +
+        '<div class="trayCard"><div class="tray" id="tray" role="group" aria-label="급식 식판">' + slots + "</div>" +
+          '<button class="eatBtn" id="eatBtn" type="button" disabled>🍚 냠냠 먹기!</button>' +
+        "</div>" +
+        '<div class="foodGrid" id="foodGrid" role="group" aria-label="오늘의 급식 음식">' + foods + "</div>" +
+        heroLine("b3", "오늘 급식은 뭐가 나왔을까? 식판을 예쁘게 채워 보자!") +
+        palsHTML() +
+      "</div>";
+
+    $$(".foodBtn", stage).forEach(function (btn) {
+      btn.addEventListener("click", function () { pick3(btn); });
+    });
+    var eb = $("#eatBtn", stage);
+    if (eb) eb.addEventListener("click", eat3);
+  }
+
+  function countLeft3() {
+    var n = 0;
+    for (var i = 0; i < P.filled.length; i++) if (!P.filled[i]) n++;
+    return n;
+  }
+
+  function pick3(btn) {
+    if (P.done || P.eating) return;
+    var food = findById(FOODS3, btn.getAttribute("data-id"));
+    if (!food) return;
+    if (P.filled[food.slot]) {
+      P.wrong = true;
+      shake(btn);
+      sfxNope();
+      setBubble("b3", "<b>" + food.cat + "</b>은(는) 하나면 충분해요. 다른 칸을 채워 볼까요?");
+      return;
+    }
+    P.filled[food.slot] = food;
+    var slotEl = $('.traySlot[data-s="' + food.slot + '"]', stage);
+    if (slotEl) {
+      slotEl.innerHTML = '<span class="got" aria-hidden="true">' + food.em + "</span>" +
+        '<span class="lbl">' + food.name + "</span>";
+      slotEl.classList.add("filled");
+    }
+    btn.classList.add("is-used");
+    sfxGood();
+    var left = countLeft3();
+    var g = document.getElementById("g3");
+    if (g) g.textContent = (4 - left) + " / 4";
+    if (left > 0) setBubble("b3", "<b>" + food.name + "</b> 좋아! 남은 칸 " + left + "개!");
+    else {
+      setBubble("b3", "맛있겠다! 이제 냠냠 먹어 볼까?");
+      var eb = $("#eatBtn", stage);
+      if (eb) { eb.disabled = false; eb.classList.add("is-ready"); }
+    }
+  }
+
+  function eat3() {
+    if (P.eating || P.done || countLeft3() > 0) return;
+    P.eating = true;
+    var eb = $("#eatBtn", stage);
+    if (eb) { eb.disabled = true; eb.classList.remove("is-ready"); eb.textContent = "냠냠냠~ 😋"; }
+    sfxEat();
+    setBubble("b3", "냠냠~ 냠냠~ 맛있다! 😋");
+    $$(".traySlot", stage).forEach(function (slot, i) {
+      setTimeout(function () {
+        slot.classList.add("eaten");
+        sfxMunch();
+      }, 170 * i);
+    });
+    setTimeout(function () {
+      if (S.phase !== "p3") return;
+      P.eating = false;
+      complete3();
+    }, 900);
+  }
+
+  function complete3() {
+    P.done = true;
+    S.perfect.p3 = P.wrong === false;
+    addStat("friends", 30);
+    addStat("power", 10);
+    sfxStamp();
+    setBubble("b3", "잘 먹었어! 기운이 뿅 하고 생겼다. 이제 운동장으로 가자!");
+    var eb = $("#eatBtn", stage);
+    if (eb) eb.textContent = "🍽️ 깨끗이 먹었어요!";
+    setTimeout(function () { if (S.phase === "p3") nextPeriod(); }, 1100);
+  }
+
+  /* ==========================================================
+     11. 4교시 · 신나는 체육 시간
+     ========================================================== */
+  var LOOP = 0;
+
+  function stopLoop() {
+    if (LOOP && window.cancelAnimationFrame) window.cancelAnimationFrame(LOOP);
+    LOOP = 0;
+    if (P && typeof P.run !== "undefined") P.run = false;
+  }
+
+  function renderP4() {
+    P = { hits: 0, target: 5, missed: 0, done: false, zoneA: 0.58, zoneB: 0.84, period: 2000, t0: nowMs(), pos: 0, run: true };
+    stage.innerHTML =
+      phead(3, "⚽ 신나는 체육 시간", '<span class="pgoal" id="g4">0 / 5</span>') +
+      '<div class="scene scene--play">' +
+        '<div class="psky" aria-hidden="true"><span class="sun">☀️</span><span class="cloud c1">☁️</span><span class="cloud c2">☁️</span></div>' +
+        '<div class="pstage">' +
+          '<div class="rope" aria-hidden="true"></div>' +
+          '<img class="jumpHero" id="jumpHero" src="' + hero().img + '" alt="' + hero().name + '" data-heroimg>' +
+          '<span class="jumpBadge" id="jumpBadge">0 / 5</span>' +
+        "</div>" +
+        '<div class="meterWrap">' +
+          '<div class="meter" id="meter"><div class="zone" id="zone"></div><div class="marker" id="marker" aria-hidden="true">❤</div></div>' +
+          '<p class="meterHint">하트가 <b>초록 칸</b>에 있을 때 눌러요!</p>' +
+        "</div>" +
+        '<button class="bigBtn" id="jumpBtn" type="button">⏱ 줄넘기!</button>' +
+        heroLine("b4", "줄넘기 다섯 번! 하트가 초록 칸에 오면 눌러 봐.") +
+        palsHTML() +
+      "</div>";
+
+    positionZone4();
+    var jb = $("#jumpBtn", stage);
+    if (jb) jb.addEventListener("click", jump4);
+    /* 친구들이 옆에서 응원해요 */
+    startLoop4();
+  }
+
+  function startLoop4() {
+    var step = function () {
+      if (!P || !P.run || S.phase !== "p4") return;
+      var elapsed = nowMs() - P.t0;
+      var phase = (elapsed % P.period) / P.period;
+      P.pos = 1 - Math.abs(1 - 2 * phase);
+      var m = $("#marker", stage);
+      if (m) m.style.left = (4 + P.pos * 92) + "%";
+      LOOP = window.requestAnimationFrame ? window.requestAnimationFrame(step) : setTimeout(step, 16);
+    };
+    LOOP = window.requestAnimationFrame ? window.requestAnimationFrame(step) : setTimeout(step, 16);
+  }
+
+  function positionZone4() {
+    var w = 0.26;
+    var a = 0.06 + Math.random() * (0.94 - w - 0.06);
+    P.zoneA = a;
+    P.zoneB = a + w;
+    var z = $("#zone", stage);
+    if (z) {
+      z.style.left = (4 + P.zoneA * 92) + "%";
+      z.style.width = (w * 92) + "%";
+    }
+  }
+
+  function jump4() {
+    if (!P || P.done || S.phase !== "p4") return;
+    jumpAt4(P.pos);
+  }
+
+  function jumpAt4(pos) {
+    if (!P || P.done || S.phase !== "p4") return false;
+    var hit = pos >= P.zoneA && pos <= P.zoneB;
+    var heroEl = $("#jumpHero", stage);
+    if (hit) {
+      P.hits++;
+      sfxGood();
+      if (heroEl) {
+        heroEl.classList.remove("jumping");
+        void heroEl.offsetWidth;
+        heroEl.classList.add("jumping");
+      }
+      var jb = $("#jumpBadge", stage);
+      if (jb) jb.textContent = P.hits + " / " + P.target;
+      var g = document.getElementById("g4");
+      if (g) g.textContent = P.hits + " / " + P.target;
+      setBubble("b4", ["쨘! 잘했어! 🎉", "딩! 완벽해!", "와, 또 성공!"][P.hits % 3]);
+      if (P.hits >= P.target) {
+        P.done = true;
+        complete4();
+        return true;
+      }
+      P.period = Math.max(1150, 2000 - P.hits * 155);
+      P.t0 = nowMs();
+      positionZone4();
+    } else {
+      P.missed++;
+      sfxNope();
+      setBubble("b4", "앗, 살짝 빗나갔어! <b>초록 칸</b>에 맞춰 다시 눌러 봐.");
+      if (heroEl) heroEl.classList.remove("jumping");
+    }
+    return hit;
+  }
+
+  function complete4() {
+    stopLoop();
+    S.perfect.p4 = P.missed === 0;
+    addStat("power", 32);
+    addStat("fun", 6);
+    sfxStamp();
+    var jb = $("#jumpBadge", stage);
+    if (jb) jb.textContent = "다섯 번 성공! 🎉";
+    setBubble("b4", "줄넘기 다섯 번 성공! 몸이 튼튼해졌어 💪");
+    var btn = $("#jumpBtn", stage);
+    if (btn) { btn.textContent = "🎉 성공!"; btn.disabled = true; }
+    setTimeout(function () { if (S.phase === "p4") nextPeriod(); }, 1050);
+  }
+
+  /* ==========================================================
+     12. 5교시 · 교실 정리 & 하교
+     ========================================================== */
+  function renderP5() {
+    P = { cleaned: [], done: false };
+    var mess = "";
+    for (var i = 0; i < MESS.length; i++) {
+      mess += '<button class="mess" type="button" data-id="' + MESS[i].id + '">' +
+        '<span class="em" aria-hidden="true">' + MESS[i].em + "</span>" +
+        '<span class="nm">' + MESS[i].name + "</span></button>";
+    }
+    stage.innerHTML =
+      phead(4, "🧹 교실 정리 &amp; 하교", '<span class="pgoal" id="g5">0 / 6</span>') +
+      '<div class="scene scene--class">' +
+        '<div class="board5"><b>오늘 하루도 수고했어요!</b><span>다 같이 교실을 말끔하게 정리해요</span></div>' +
+        '<div class="messy" id="messy" role="group" aria-label="정리할 것들">' + mess + "</div>" +
+        '<div class="cleanBar"><span>정리</span><span class="track"><b id="cleanFill"></b></span><i class="num" id="cleanNum">0 / 6</i></div>' +
+        heroLine("b5", "책상을 나란히, 쓰레기는 쓰레기통에! 하나씩 치워 보자.") +
+        palsHTML() +
+      "</div>";
+
+    $$(".mess", stage).forEach(function (btn) {
+      btn.addEventListener("click", function () { clean5(btn); });
+    });
+  }
+
+  function clean5(btn) {
+    if (P.done) return;
+    var id = btn.getAttribute("data-id");
+    if (P.cleaned.indexOf(id) >= 0) return;
+    P.cleaned.push(id);
+    btn.classList.add("gone");
+    btn.disabled = true;
+    sfxPop();
+    var n = P.cleaned.length;
+    var g = document.getElementById("g5");
+    if (g) g.textContent = n + " / 6";
+    var fill = $("#cleanFill", stage);
+    if (fill) fill.style.width = (n / 6 * 100) + "%";
+    var num = $("#cleanNum", stage);
+    if (num) num.textContent = n + " / 6";
+    if (n < 6) {
+      setBubble("b5", ["깔끔해졌다!", "여기도 치우자!", "잘하고 있어!"][n % 3]);
+    } else {
+      finish5();
+    }
+  }
+
+  function finish5() {
+    P.done = true;
+    addStat("diligence", 30);
+    addStat("friends", 14);
+    sfxChime();
+    setBubble("b5", "딩동댕동~ 하교 종소리다! 오늘 하루 정말 잘했어.");
+    showBell();
+    setTimeout(function () {
+      hideBell();
+      if (S.phase === "p5") renderEnd();
+    }, 1750);
+  }
+
+  function showBell() {
+    hideBell();
+    var div = document.createElement("div");
+    div.className = "bellBanner";
+    div.id = "bellBanner";
+    div.innerHTML =
+      '<div class="bellCard" role="status">' +
+        '<span aria-hidden="true">🔔</span>' +
+        "<b>딩동댕동~</b>" +
+        "<p>하교 종소리가 울렸어요!</p>" +
+      "</div>";
+    document.body.appendChild(div);
+  }
+  function hideBell() {
+    var b = document.getElementById("bellBanner");
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+  }
+
+  /* ==========================================================
+     13. 하루 마무리 · 상장
+     ========================================================== */
+  function renderEnd() {
+    stopLoop();
+    hideBell();
+    S.phase = "end";
+
+    var bonus = 0;
+    if (S.perfect.p1) bonus++;
+    if (S.perfect.p2) bonus++;
+    if (S.perfect.p3) bonus++;
+    if (S.perfect.p4) bonus++;
+    var dayStamps = 5 + bonus;
+
+    if (!END_DONE) {
+      END_DONE = true;
+      S.stamps += dayStamps;
+      S.days += 1;
+      if (bonus === 4) {
+        S.stats.fun = Math.min(100, S.stats.fun + 8);
+        S.stats.friends = Math.min(100, S.stats.friends + 8);
+        S.stats.power = Math.min(100, S.stats.power + 8);
+        S.stats.diligence = Math.min(100, S.stats.diligence + 8);
+      }
+      ["fun", "friends", "power", "diligence"].forEach(function (k) {
+        S.best[k] = Math.max(S.best[k] || 0, Math.round(S.stats[k]));
+      });
+      save();
+      sfxFanfare();
+      confetti(76);
+    }
+
+    var h = hero();
+    var keys = [["fun", "😊", "즐거움"], ["friends", "🤝", "우정"], ["power", "💪", "체력"], ["diligence", "✏️", "성실"]];
+    var st = "";
+    for (var i = 0; i < keys.length; i++) {
+      var v = Math.round(S.stats[keys[i][0]] || 0);
+      st += '<div class="certStat"><i aria-hidden="true">' + keys[i][1] + "</i>" +
+        '<span class="t">' + keys[i][2] + "</span>" +
+        '<span class="track"><b style="width:' + v + '%"></b></span>' +
+        '<span class="v">' + v + "</span></div>";
+    }
+    var dots = "";
+    for (var d = 0; d < Math.min(dayStamps, 10); d++) dots += "⭐";
+
+    var today = new Date();
+    var dateText = today.getFullYear() + "년 " + (today.getMonth() + 1) + "월 " + today.getDate() + "일";
+
+    stage.innerHTML =
+      '<section class="certWrap" aria-label="오늘의 상장">' +
+        '<div class="cert">' +
+          '<span class="ribbon">몽글 학교</span>' +
+          "<h2>참 잘했어요 상장</h2>" +
+          '<p class="certLine">다섯 교시를 모두 해낸 어린이</p>' +
+          '<div class="certBody">' +
+            '<img src="' + h.img + '" alt="' + h.name + ' 캐릭터" data-heroimg>' +
+            '<div class="who"><b data-heroname>' + h.name + "</b>" +
+              "<span>가방도 잘 챙기고, 수업도 열심히 듣고,<br>급식도 골고루 먹고, 줄넘기도 척척!<br>교실 정리까지 멋지게 해냈어요.</span></div>" +
+          "</div>" +
+          '<div class="certStats">' + st + "</div>" +
+          '<div class="certStamps"><span class="dots" aria-hidden="true">' + dots + "</span> 오늘 도장 +" + dayStamps + " · 모두 " + S.stamps + "개</div>" +
+          '<p class="certDate">' + dateText + " · 몽글 학교 선생님 드림</p>" +
+        "</div>" +
+        '<div class="certBtns">' +
+          '<button class="bigBtn" id="againBtn" type="button">↺ 하루 더 놀기</button>' +
+          '<a class="tg" href="./">놀이터 메인으로</a>' +
+        "</div>" +
+      "</section>";
+
+    var again = $("#againBtn", stage);
+    if (again) again.addEventListener("click", function () { sfxChime(); beginDay(); });
+    paintHud();
+    try { if (mainEl) mainEl.scrollTop = 0; } catch (e) {}
+  }
+
+  function confetti(n) {
+    var wrap = document.createElement("div");
+    wrap.className = "confetti";
+    var colors = ["#ffd782", "#ff9fbe", "#9fd8ff", "#b9efcb", "#e2c8ff", "#ffe6a1"];
+    var html = "";
+    for (var i = 0; i < n; i++) {
+      var left = (Math.random() * 100).toFixed(2);
+      var delay = (Math.random() * 1.1).toFixed(2);
+      var dur = (1.7 + Math.random() * 1.5).toFixed(2);
+      html += '<i style="left:' + left + "%;animation-duration:" + dur + "s;animation-delay:" + delay + "s;background:" + colors[i % colors.length] + '"></i>';
+    }
+    wrap.innerHTML = html;
+    document.body.appendChild(wrap);
+    setTimeout(function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }, 4600);
+  }
+
+  /* ==========================================================
+     14. 상단 버튼
+     ========================================================== */
+  function applyHeroImages() {
+    var h = hero();
+    $$("img[data-heroimg]").forEach(function (im) {
+      im.src = h.img;
+      im.alt = h.name;
+    });
+    $$("[data-heroname]").forEach(function (n) { n.textContent = h.name; });
+    var hi = document.getElementById("heroImg");
+    if (hi) { hi.src = h.img; hi.alt = h.name; }
+  }
+
+  function bindTop() {
+    var heroBtn = document.getElementById("heroBtn");
+    if (heroBtn) heroBtn.addEventListener("click", function () {
+      S.hero = (S.hero + 1) % HEROES.length;
+      save();
+      sfxPick();
+      applyHeroImages();
+      if (S.phase === "start") {
+        renderStart();
+      } else if (S.phase === "end") {
+        renderEnd();
+      } else {
+        var i = S.period;
+        renderPeriod(i);
+        toast("주인공을 " + hero().name + "로 바꿨어요. 이 교시를 다시 시작해요!");
+      }
+    });
+
+    var soundBtn = document.getElementById("soundBtn");
+    if (soundBtn) {
+      var paintSound = function () {
+        soundBtn.textContent = S.sound ? "🔊" : "🔇";
+        soundBtn.setAttribute("aria-pressed", S.sound ? "true" : "false");
+        soundBtn.setAttribute("aria-label", S.sound ? "소리 끄기" : "소리 켜기");
+      };
+      paintSound();
+      soundBtn.addEventListener("click", function () {
+        S.sound = !S.sound;
+        save();
+        paintSound();
+        sfxPop();
+      });
+    }
+
+    var restartBtn = document.getElementById("restartBtn");
+    if (restartBtn) restartBtn.addEventListener("click", function () {
+      if (S.phase === "start") { toast("아직 학교에 가기 전이에요!"); return; }
+      if (S.phase === "end") { sfxChime(); beginDay(); toast("새로운 하루를 시작해요!"); return; }
+      var i = S.period;
+      renderPeriod(i);
+      toast("이 교시를 다시 시작해요!");
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (S.phase !== "p4") return;
+      if (ev.key === " " || ev.key === "Spacebar" || ev.key === "Enter") {
+        ev.preventDefault();
+        jump4();
+      }
+    });
+  }
+
+  /* ==========================================================
+     15. 시작
+     ========================================================== */
+  function boot() {
+    stage = document.getElementById("stage");
+    periodsEl = document.getElementById("periods");
+    statsEl = document.getElementById("stats");
+    mainEl = document.getElementById("main");
+    load();
+    bindTop();
+    var hi = document.getElementById("heroImg");
+    if (hi) hi.src = hero().img;
+    renderStart();
+  }
+
+  window.__schoolTest = {
+    ready: true,
+    KEY: KEY,
+    HEROES: HEROES,
+    PERIODS: PERIODS,
+    ITEMS1: ITEMS1,
+    QUIZ: QUIZ,
+    FOODS3: FOODS3,
+    MESS: MESS,
+    state: S,
+    phase: function () { return S.phase; },
+    startDay: beginDay,
+    renderStart: renderStart,
+    goPeriod: renderPeriod,
+    pick1: function (id) {
+      var btn = $('.itemBtn[data-id="' + id + '"]', stage);
+      if (btn) pick1(btn);
+      return P.picked ? P.picked.length : -1;
+    },
+    q2: function () { return P.i; },
+    answer2: function (k) {
+      var btn = $('.choice[data-a="' + k + '"]', stage);
+      if (btn) answer2(k);
+    },
+    p2state: function () { return { i: P.i, first: P.first, tries: P.tries, done: !!P.done }; },
+    pick3: function (id) {
+      var btn = $('.foodBtn[data-id="' + id + '"]', stage);
+      if (btn) pick3(btn);
+      return P.filled ? P.filled.filter(function (x) { return !!x; }).length : -1;
+    },
+    eat3: eat3,
+    p3state: function () { return { filled: P.filled ? P.filled.map(function (f) { return f ? f.id : null; }) : null, wrong: P.wrong, eating: P.eating, done: !!P.done }; },
+    meter4: function () {
+      return { pos: P.pos, zoneA: P.zoneA, zoneB: P.zoneB, hits: P.hits, target: P.target, missed: P.missed, period: P.period };
+    },
+    jumpAt4: jumpAt4,
+    jump4: jump4,
+    clean5: function (id) {
+      var btn = $('.mess[data-id="' + id + '"]', stage);
+      if (btn) clean5(btn);
+      return P.cleaned ? P.cleaned.length : -1;
+    },
+    p5state: function () { return { cleaned: P.cleaned ? P.cleaned.slice() : [], done: !!P.done }; },
+    stats: function () {
+      return { fun: S.stats.fun, friends: S.stats.friends, power: S.stats.power, diligence: S.stats.diligence };
+    },
+    perfect: function () { return S.perfect; },
+    save: save,
+    load: load,
+    stored: function () {
+      try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
+    }
+  };
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

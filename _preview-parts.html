@@ -21,6 +21,7 @@
 <div id="out"></div>
 <script>
   var f = document.getElementById('g');
+f.src = './cow-push.html?v=' + Date.now();
   f.addEventListener('load', function(){
     var CP = f.contentWindow.CowPush;
     var types = ["hero","cow","calf","bull","hay","crate","tractor","cart"];

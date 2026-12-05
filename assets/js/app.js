@@ -6,6 +6,7 @@
 
   var PLAY_URL = "./monggeul.html";
   var COW_URL = "./cow-escape.html";
+  var COW_PUSH_URL = "./cow-push.html";
 
   var PEOPLE = {
     eunwoo: {
@@ -95,30 +96,6 @@
       cta: "▶ 바로 플레이"
     },
     {
-      id: "color",
-      kind: "game",
-      title: "몽글 색칠 놀이",
-      emoji: ["🎨", "🖍️"],
-      badge: "SOON",
-      desc: "좋아하는 몽글을 골라 알록달록 색을 칠하는 놀이를 준비하고 있어요.",
-      chips: ["준비 중"],
-      soon: true,
-      status: "다음 놀이 준비 중",
-      role: "준비 중인 게임",
-      panelTag: "좋아하는 몽글을 골라 색을 칠하고, 내가 만든 몽글을 도감에 저장하는 놀이예요. 지금 열심히 만들고 있어요.",
-      stats: [
-        ["단계", "준비 중"],
-        ["조작", "탭 / 클릭"],
-        ["이용료", "무료 예정"],
-        ["공개", "곧"]
-      ],
-      items: [
-        ["🖍️", "몽글 10종을 골라 자유롭게 색칠해요."],
-        ["💾", "내가 칠한 몽글을 도감에 저장해요."],
-        ["🎁", "완성하면 놀이터에 전시돼요."]
-      ]
-    },
-    {
       id: "cow",
       kind: "game",
       title: "소 탈출 대작전",
@@ -144,6 +121,56 @@
       ],
       cta: "▶ 바로 플레이"
     }
+    {
+      id: "cowpush",
+      kind: "game",
+      title: "소 밀어내기 퍼즐",
+      emoji: ["🐄", "🌾", "🚜"],
+      badge: "PLAY",
+      desc: "소·건초·트랙터를 밀어 길을 열고 주인공 소를 목장 출구로 탈출시켜요. 열 개의 목장을 풀어 보세요.",
+      chips: ["목장 10개", "밀기 퍼즐", "무료"],
+      href: COW_PUSH_URL,
+      status: "지금 바로 플레이",
+      role: "지금 놀 수 있는 게임",
+      panelTag:
+        "소를 밀어 길을 열면 주인공 소가 목장 출구로 나가는 밀기 퍼즐이에요. 위아래 소는 위아래로, 옆으로 긴 소는 옆으로만 움직이고, 막히면 힌트가 다음 수를 알려 줘요.",
+      stats: [
+        ["목장", "10개"],
+        ["조작", "끌기 / 화살표"],
+        ["힌트", "있음"],
+        ["이용료", "무료"]
+      ],
+      items: [
+        ["1", "소나 건초를 끌거나 화살표를 눌러 밀어요."],
+        ["2", "출구까지 길이 트이면 주인공 소가 나가요."],
+        ["3", "적은 이동으로 별 세 개를 모아요."]
+      ],
+      cta: "▶ 바로 플레이"
+    },
+    {
+      id: "color",
+      kind: "game",
+      title: "몽글 색칠 놀이",
+      emoji: ["🎨", "🖍️"],
+      badge: "SOON",
+      desc: "좋아하는 몽글을 골라 알록달록 색을 칠하는 놀이를 준비하고 있어요.",
+      chips: ["준비 중"],
+      soon: true,
+      status: "다음 놀이 준비 중",
+      role: "준비 중인 게임",
+      panelTag: "좋아하는 몽글을 골라 색을 칠하고, 내가 만든 몽글을 도감에 저장하는 놀이예요. 지금 열심히 만들고 있어요.",
+      stats: [
+        ["단계", "준비 중"],
+        ["조작", "탭 / 클릭"],
+        ["이용료", "무료 예정"],
+        ["공개", "곧"]
+      ],
+      items: [
+        ["🖍️", "몽글 10종을 골라 자유롭게 색칠해요."],
+        ["💾", "내가 칠한 몽글을 도감에 저장해요."],
+        ["🎁", "완성하면 놀이터에 전시돼요."]
+      ]
+    },
   ];
 
   var BOOTHS = [
@@ -160,6 +187,13 @@
       label: "소 탈출 대작전",
       status: "지금 바로 입장",
       link: COW_URL
+    },
+    {
+      id: "cowpush",
+      icon: "🐄",
+      label: "소 밀어내기 퍼즐",
+      status: "지금 바로 입장",
+      link: COW_PUSH_URL
     },
     {
       id: "soon",
@@ -494,7 +528,7 @@
       );
 
       var stats2 = h("div", "panel__stats");
-      [["지금 플레이", "2개"], ["준비 중", soonGame.length + "개"], ["업데이트", "곧"], ["이용료", "무료"]].forEach(function (s) {
+      [["지금 플레이", GAMES.filter(function (g) { return !g.soon; }).length + "개"], ["준비 중", soonGame.length + "개"], ["업데이트", "곧"], ["이용료", "무료"]].forEach(function (s) {
         var box = h("div", "panel__stat");
         box.appendChild(h("span", null, s[0]));
         box.appendChild(h("strong", null, s[1]));

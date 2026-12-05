@@ -458,27 +458,27 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
   /* 6단계 */
   var STAGES = [
     { n: 1, name: "연습장", full: "몽글 연습장", emoji: "🌱",
-      sub: "가까운 과녁에 살살", dist: 0.50, r: 0.118,
+      sub: "가까운 과녁에 살살", dist: 0.52, r: 0.105,
       bob: 0, bobSpd: 1.0, move: 0, moveSpd: 1.0, wind: 0, balloons: 0,
       tips: "가까운 과녁부터 차근차근" },
     { n: 2, name: "바람개비 언덕", full: "바람개비 언덕", emoji: "🎈",
-      sub: "멀리 과녁 + 풍선", dist: 0.66, r: 0.104,
+      sub: "멀리 과녁 + 풍선", dist: 0.66, r: 0.096,
       bob: 0, bobSpd: 1.0, move: 0, moveSpd: 1.0, wind: 0, balloons: 1,
       tips: "풍선을 터뜨리면 +5점!" },
     { n: 3, name: "살랑살랑 숲", full: "살랑살랑 숲", emoji: "🍃",
-      sub: "위아래로 움직여요", dist: 0.70, r: 0.094,
+      sub: "위아래로 움직여요", dist: 0.70, r: 0.089,
       bob: 0.055, bobSpd: 1.1, move: 0, moveSpd: 1.0, wind: 0, balloons: 0,
       tips: "과녁이 오르내려요. 내려올 때를 노려요" },
     { n: 4, name: "솔솔바람 들판", full: "솔솔바람 들판", emoji: "🌬️",
-      sub: "바람을 읽어요", dist: 0.77, r: 0.088,
+      sub: "바람을 읽어요", dist: 0.77, r: 0.085,
       bob: 0.022, bobSpd: 0.8, move: 0, moveSpd: 1.0, wind: 1, balloons: 0,
       tips: "깃발이 가리키는 쪽으로 화살이 밀려요" },
     { n: 5, name: "반짝 별똥별", full: "반짝 별똥별", emoji: "✨",
-      sub: "움직이는 과녁 + 별풍선", dist: 0.74, r: 0.082,
+      sub: "움직이는 과녁 + 별풍선", dist: 0.74, r: 0.081,
       bob: 0.02, bobSpd: 1.0, move: 0.072, moveSpd: 1.15, wind: 0, balloons: 2, star: true,
       tips: "과녁이 좌우로 움직여요" },
     { n: 6, name: "몽글 결승전", full: "몽글 양궁 결승전", emoji: "🏆",
-      sub: "움직임 + 바람 + 금빛 과녁", dist: 0.80, r: 0.076,
+      sub: "움직임 + 바람 + 금빛 과녁", dist: 0.80, r: 0.077,
       bob: 0.026, bobSpd: 1.3, move: 0.074, moveSpd: 1.4, wind: 1, balloons: 1, golden: true,
       tips: "마지막! 금빛 정중앙을 노려요" }
   ];
@@ -701,9 +701,10 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     L.groundY = Math.round(h * 0.86);
     L.charH = Math.round(clamp(h * 0.26, 76, 148));
     L.charW = Math.round(L.charH * 0.68);
-    L.bow.x = Math.round(Math.max(w * 0.19, L.charW * 0.9 + 2));
-    L.bow.y = Math.round(L.groundY - L.charH * 0.60);
-    L.rib = Math.round(clamp(L.charH * 0.40, 30, 74));
+    L.charX = Math.round(w * 0.03);
+    L.rib = Math.round(clamp(L.charH * 0.30, 24, 52));
+    L.bow.x = Math.round(L.charX + L.charW + L.rib * 0.5);
+    L.bow.y = Math.round(L.groundY - L.charH * 0.52);
     L.arrowLen = Math.round(L.rib * 1.55);
     L.maxPull = Math.round(clamp(Math.min(w, h) * 0.42, 70, 190));
 
@@ -711,10 +712,10 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     var useW = Math.max(60, w - L.bow.x - marginR);
     L.target.baseX = Math.round(L.bow.x + useW * clamp(st.dist, 0.3, 0.92));
     /* 과녁은 활을 든 손보다 살짝 위 — 너무 높으면 화살이 닿지 않아요 */
-    var rise = clamp(h * 0.06, 12, 40);
+    var rise = clamp(h * 0.04, 8, 30);
     L.target.baseY = Math.round(L.bow.y - rise);
     L.target.toTheLeft = L.target.baseX - L.bow.x;
-    L.target.r = Math.round(clamp(w * st.r, 24, 96));
+    L.target.r = Math.round(clamp(w * st.r, 24, 78));
     L.target.phase = 0;
     L.moveAmp = Math.round(clamp(w * (st.move || 0), 0, L.target.toTheLeft * 0.42));
 
@@ -722,7 +723,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     var dx = Math.max(60, L.target.toTheLeft);
     var dy = clamp(L.bow.y - L.target.baseY, 0, dx * 0.45);
     var vHit = Math.sqrt(GRAV * dx * dx / Math.max(30, dx - dy));
-    L.speedMax = clamp(vHit * 1.55, 300, 2800);
+    L.speedMax = clamp(vHit * 1.62, 300, 2800);
     L.vHit = vHit;
 
     S.windDir = st.wind ? (S.windDir || 1) : 0;
@@ -986,8 +987,8 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     ctx.restore();
 
     var rings = golden
-      ? [["#ffe9a8", 1], ["#ffcf5c", 0.68], ["#ffb02e", 0.40], ["#ffe07a", 0.16]]
-      : [["#ffdbe4", 1], ["#ffb3ca", 0.68], ["#ff8fb0", 0.40], ["#ff6d97", 0.16]];
+      ? [["#fff4d0", 1], ["#ffd470", 0.68], ["#ffb02e", 0.40], ["#ffe98a", 0.16]]
+      : [["#fff5e9", 1], ["#ffc9d8", 0.68], ["#ff92b4", 0.40], ["#ff5f8e", 0.16]];
     for (var i = 0; i < rings.length; i++) {
       ctx.fillStyle = rings[i][0];
       ctx.beginPath();
@@ -1086,7 +1087,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     var h = L.charH;
     var w = h * 0.66;
     if (img && img.naturalWidth && img.naturalHeight) w = h * (img.naturalWidth / img.naturalHeight);
-    var x = L.bow.x + Math.round(h * 0.10) - w;
+    var x = L.charX;
     var y = L.groundY - h + Math.sin(S.t * 1.8) * 1.2;
 
     ctx.save();
@@ -1286,8 +1287,9 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     ctx.setLineDash([]);
     ctx.restore();
 
-    /* 힘 고리 */
-    var bx = L.bow.x, by = L.bow.y, R = L.rib * 1.28;
+    /* 힘 고리 — 끌어당기는 동안에만 */
+    if (!(S.aim.dragging || S.charge.on)) return;
+    var bx = L.bow.x, by = L.bow.y, R = L.rib * 1.55;
     var a0 = -Math.PI / 2 - 0.9, a1 = -Math.PI / 2 + 0.9;
     ctx.save();
     ctx.lineCap = "round";
@@ -1537,6 +1539,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
         b.type = "button";
         b.className = "stageCard" + (open ? "" : " locked") + (i === S.stageIdx && S.screen === "play" ? " on" : "") + (starsOf(st.n) === 3 ? " best" : "");
         b.setAttribute("data-idx", String(i));
+        b.setAttribute("aria-label", st.n + "단계 " + st.name + " · " + st.sub + " · 별 " + starsOf(st.n) + "개" + (open ? "" : " · 잠김"));
         if (!open) b.setAttribute("aria-disabled", "true");
 
         var no = document.createElement("span");

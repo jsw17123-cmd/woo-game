@@ -239,7 +239,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 /* toy */
 .toy{
   position:absolute;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;padding:0;
-  display:grid;place-items:center;z-index:7;background:none;
+  display:grid;place-items:center;z-index:14;background:none;
   transition:left .26s cubic-bezier(.3,1.6,.5,1),top .26s cubic-bezier(.3,1.6,.5,1),transform .12s;
   animation:toyGlow 1.8s ease-in-out infinite;
 }
@@ -1050,8 +1050,9 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function hopToy() {
     var toy = $("#toy");
     if (!toy) return;
-    toy.style.left = rnd(16, 72).toFixed(1) + "%";
-    toy.style.top = rnd(20, 56).toFixed(1) + "%";
+    var band = Math.random() < 0.5 ? rnd(10, 29) : rnd(67, 84);
+    toy.style.left = band.toFixed(1) + "%";
+    toy.style.top = rnd(16, 54).toFixed(1) + "%";
   }
 
   function startPlay() {

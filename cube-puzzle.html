@@ -1270,11 +1270,11 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
     Engine.turn(S.cube, face, prime);
     if (kind === "undo") {
       if (S.hist.length) S.hist.pop();
+      S.moves++;
     } else {
       Engine.pushMove(S.hist, { f: face, p: prime });
       if (kind === "user" || kind === "hint") S.moves++;
     }
-    if (S.hist.length === 0 && S.moves === 0 && S.t0) S.t0 = nowMs();
     paintHud();
     checkProgress();
   }

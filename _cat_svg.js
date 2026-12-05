@@ -5,11 +5,11 @@ var CAT_STAGES = [
   { name: "호기심 냥이",   need: 50,  s: 0.74, hy: 106, hrx: 59, hry: 52, bt: 150, bw: 47, ear: 1.20, cheek: 7,  ruff: 6,  crest: 0, tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
   { name: "씩씩 발바닥",   need: 90,  s: 0.82, hy: 102, hrx: 57, hry: 51, bt: 145, bw: 51, ear: 1.14, cheek: 8,  ruff: 8,  crest: 0, tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
   { name: "반짝 눈망울",   need: 140, s: 0.90, hy: 99,  hrx: 55, hry: 49, bt: 140, bw: 54, ear: 1.08, cheek: 10, ruff: 12, crest: 4, tail: "up",    stripe: 2, eye: "bright", pose: "sit",  acc: ["bell", "scarf"] },
-  { name: "은빛 수염",     need: 200, s: 0.97, hy: 96,  hrx: 53, hry: 48, bt: 134, bw: 56, ear: 1.04, cheek: 12, ruff: 16, crest: 6, tail: "up",    stripe: 3, eye: "bright", pose: "tall", acc: ["scarf"] },
-  { name: "달빛 사냥꾼",   need: 270, s: 1.04, hy: 93,  hrx: 52, hry: 47, bt: 128, bw: 58, ear: 1.22, cheek: 14, ruff: 20, crest: 9, tail: "up",    stripe: 3, eye: "hunter", pose: "tall", acc: ["scarf", "moon"] },
-  { name: "별빛 털복숭이", need: 350, s: 1.10, hy: 90,  hrx: 51, hry: 46, bt: 123, bw: 60, ear: 1.16, cheek: 16, ruff: 24, crest: 11, tail: "plume", stripe: 3, eye: "bright", pose: "tall", acc: ["cape", "moon"] },
-  { name: "은하 왕관냥",   need: 440, s: 1.15, hy: 88,  hrx: 50, hry: 45, bt: 119, bw: 62, ear: 1.24, cheek: 18, ruff: 28, crest: 13, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "crown"], aura: true },
-  { name: "전설의 대장냥", need: 540, s: 1.20, hy: 86,  hrx: 49, hry: 44, bt: 115, bw: 64, ear: 1.30, cheek: 20, ruff: 32, crest: 15, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "crown", "wings", "halo"], aura: true }
+  { name: "은빛 수염",     need: 200, s: 0.97, hy: 96,  hrx: 53, hry: 48, bt: 134, bw: 60, ear: 1.04, cheek: 12, ruff: 16, crest: 6, tail: "up",    stripe: 3, eye: "bright", pose: "tall", acc: ["scarf"] },
+  { name: "달빛 사냥꾼",   need: 270, s: 1.04, hy: 93,  hrx: 52, hry: 47, bt: 128, bw: 64, ear: 1.22, cheek: 14, ruff: 20, crest: 9, tail: "up",    stripe: 3, eye: "hunter", pose: "tall", acc: ["scarf", "moon"] },
+  { name: "별빛 털복숭이", need: 350, s: 1.10, hy: 90,  hrx: 51, hry: 46, bt: 123, bw: 68, ear: 1.16, cheek: 16, ruff: 24, crest: 11, tail: "plume", stripe: 3, eye: "bright", pose: "tall", acc: ["cape", "moon"] },
+  { name: "은하 왕관냥",   need: 440, s: 1.15, hy: 88,  hrx: 50, hry: 45, bt: 119, bw: 71, ear: 1.24, cheek: 18, ruff: 28, crest: 13, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "crown"], aura: true },
+  { name: "전설의 대장냥", need: 540, s: 1.20, hy: 86,  hrx: 49, hry: 44, bt: 115, bw: 74, ear: 1.30, cheek: 20, ruff: 32, crest: 15, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "crown", "wings", "halo"], aura: true }
 ];
 
 function catSVG(idx) {
@@ -27,6 +27,7 @@ function catSVG(idx) {
   out.push(body(c, u));
   out.push(stripesBody(c, u));
   out.push(legs(c, u));
+  out.push(tailFront(c, u));
   if (c.ruff) out.push(ruff(c, u));
   if (c.crest) out.push(crest(c, u));
   out.push(ears(c, u));
@@ -143,7 +144,7 @@ function bodyPath(c) {
 function body(c, u) {
   var bw = c.bw, bt = c.bt, gy = 222, bh = gy - bt;
   return '<path d="' + bodyPath(c) + '" fill="url(#' + u + 'body)" stroke="#4a414b" stroke-width="3" stroke-linejoin="round"/>' +
-    '<ellipse cx="120" cy="' + (bt + bh * 0.40) + '" rx="' + (bw * 0.58) + '" ry="' + (bh * 0.32) + '" fill="#fffdfa" opacity=".58"/>' +
+    '<ellipse cx="120" cy="' + (bt + bh * 0.40) + '" rx="' + (bw * 0.58) + '" ry="' + (bh * 0.32) + '" fill="#fffdfa" opacity=".42"/>' +
     '<ellipse cx="' + (120 + bw * 0.58) + '" cy="' + (bt + bh * 0.70) + '" rx="' + (bw * 0.28) + '" ry="' + (bh * 0.18) + '" fill="#c2b8af" opacity=".35"/>' +
     '<ellipse cx="120" cy="' + (gy - 3) + '" rx="' + (bw * 0.92) + '" ry="7" fill="#b3a89f" opacity=".28"/>';
 }
@@ -178,8 +179,8 @@ function legs(c, u) {
       var x = 120 + d * bw * 0.30;
       out += '<path d="M ' + (x - bw * 0.15) + ' ' + (bt + bh * 0.46) + ' Q ' + (x - bw * 0.19) + ' ' + (gy - 22) + ' ' + (x - bw * 0.12) + ' ' + (gy - 10) +
         ' L ' + (x + bw * 0.12) + ' ' + (gy - 10) + ' Q ' + (x + bw * 0.19) + ' ' + (gy - 22) + ' ' + (x + bw * 0.15) + ' ' + (bt + bh * 0.46) + ' Z"' +
-        ' fill="#fbf8f5" stroke="#4a414b" stroke-width="2.6" stroke-linejoin="round"/>';
-      out += '<ellipse cx="' + x + '" cy="' + (gy - 8) + '" rx="' + (bw * 0.21) + '" ry="9" fill="#fdfbf8" stroke="#4a414b" stroke-width="2.4"/>';
+        ' fill="#efe9e2" stroke="#4a414b" stroke-width="2.6" stroke-linejoin="round"/>';
+      out += '<ellipse cx="' + x + '" cy="' + (gy - 8) + '" rx="' + (bw * 0.21) + '" ry="9" fill="#f7f2ec" stroke="#4a414b" stroke-width="2.4"/>';
       out += '<path d="M ' + (x - 3.6) + ' ' + (gy - 14) + ' v4.5 M ' + (x + 3.6) + ' ' + (gy - 14) + ' v4.5" stroke="#cabfb7" stroke-width="1.5" stroke-linecap="round"/>';
     });
   } else {
@@ -190,6 +191,17 @@ function legs(c, u) {
     });
   }
   return out;
+}
+
+function tailFront(c, u) {
+  if (c.tail !== "wrap") return "";
+  var bw = c.bw, gy = 222;
+  var d = "M " + (120 + bw * 0.60) + " " + (gy - 18) + " C " + (120 + bw * 0.30) + " " + (gy + 8) + " " + (120 - bw * 0.42) + " " + (gy + 12) + " " + (120 - bw * 0.80) + " " + (gy - 12);
+  return '<g class="catTailFront">' +
+    '<path d="' + d + '" fill="none" stroke="#4a414b" stroke-width="16" stroke-linecap="round"/>' +
+    '<path d="' + d + '" fill="none" stroke="url(#' + u + 'body)" stroke-width="10" stroke-linecap="round"/>' +
+    '<path d="' + d + '" fill="none" stroke="#5b5460" stroke-width="10" stroke-linecap="butt" stroke-dasharray="4 10" opacity=".7"/>' +
+    '</g>';
 }
 
 function ruff(c, u) {
@@ -221,23 +233,24 @@ function crest(c, u) {
 function ears(c, u) {
   var hy = c.hy, hrx = c.hrx, hry = c.hry, ear = c.ear;
   function one(d) {
-    var ix = 120 + d * hrx * 0.26, iy = hy - hry * 0.76;
-    var tx = 120 + d * hrx * (0.60 + (ear - 1) * 0.08);
-    var ty = hy - hry * 1.02 - hry * ear * 0.40;
-    var ox = 120 + d * hrx * 1.02, oy = hy - hry * 0.22;
+    var ix = 120 + d * hrx * 0.18, iy = hy - hry * 0.70;
+    var tx = 120 + d * hrx * (0.60 + (ear - 1) * 0.10);
+    var ty = hy - hry * (1.12 + ear * 0.36);
+    var ox = 120 + d * hrx * 1.03, oy = hy - hry * 0.14;
     var g = '<g class="catEar ' + (d < 0 ? "earL" : "earR") + '">';
-    g += '<path d="M ' + ix + ' ' + iy + ' Q ' + (tx - d * 10) + ' ' + (ty + 8) + ' ' + tx + ' ' + ty +
-      ' Q ' + (tx + d * 16) + ' ' + (ty + 10) + ' ' + ox + ' ' + oy +
-      ' Q ' + (120 + d * hrx * 0.70) + ' ' + (hy - hry * 0.58) + ' ' + ix + ' ' + iy + ' Z"' +
+    g += '<path d="M ' + ix + ' ' + iy + ' Q ' + (tx - d * 16) + ' ' + (ty + 22) + ' ' + tx + ' ' + ty +
+      ' Q ' + (tx + d * 24) + ' ' + (ty + 12) + ' ' + ox + ' ' + oy +
+      ' Q ' + (120 + d * hrx * 0.68) + ' ' + (hy - hry * 0.48) + ' ' + ix + ' ' + iy + ' Z"' +
       ' fill="url(#' + u + 'fur)" stroke="#4a414b" stroke-width="3.1" stroke-linejoin="round"/>';
-    g += '<path d="M ' + (120 + d * hrx * 0.38) + ' ' + (hy - hry * 0.80) +
-      ' Q ' + (tx - d * 2) + ' ' + (ty + 20) + ' ' + (tx + d * 4) + ' ' + (ty + 15) +
-      ' Q ' + (tx + d * 12) + ' ' + (ty + 27) + ' ' + (120 + d * hrx * 0.88) + ' ' + (hy - hry * 0.34) +
-      ' Q ' + (120 + d * hrx * 0.60) + ' ' + (hy - hry * 0.56) + ' ' + (120 + d * hrx * 0.38) + ' ' + (hy - hry * 0.80) + ' Z"' +
+    g += '<path d="M ' + (120 + d * hrx * 0.32) + ' ' + (hy - hry * 0.76) +
+      ' Q ' + (tx - d * 4) + ' ' + (ty + 30) + ' ' + (tx + d * 4) + ' ' + (ty + 24) +
+      ' Q ' + (tx + d * 16) + ' ' + (ty + 36) + ' ' + (120 + d * hrx * 0.86) + ' ' + (hy - hry * 0.26) +
+      ' Q ' + (120 + d * hrx * 0.58) + ' ' + (hy - hry * 0.50) + ' ' + (120 + d * hrx * 0.32) + ' ' + (hy - hry * 0.76) + ' Z"' +
       ' fill="#ffc4d1" opacity=".95"/>';
+    g += '<path d="M ' + (120 + d * hrx * 0.30) + ' ' + (hy - hry * 0.70) + ' Q ' + (tx - d * 6) + ' ' + (ty + 34) + ' ' + (tx + d * 6) + ' ' + (ty + 28)" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>';
     if (ear >= 1.1) {
-      g += '<path d="M ' + tx + ' ' + ty + ' l ' + (d * 2) + ' -10 M ' + (tx + d * 7) + ' ' + (ty + 7) + ' l ' + (d * 6) + ' -9 M ' + (tx - d * 6) + ' ' + (ty + 5) + ' l ' + (-d * 3) + ' -8"' +
-        ' stroke="#fdf9f5" stroke-width="2.3" stroke-linecap="round"/>';
+      g += '<path d="M ' + tx + ' ' + ty + ' l ' + (d * 2) + ' -11 M ' + (tx + d * 8) + ' ' + (ty + 9) + ' l ' + (d * 7) + ' -10 M ' + (tx - d * 7) + ' ' + (ty + 7) + ' l ' + (-d * 4) + ' -9"' +
+        ' stroke="#fdf9f5" stroke-width="2.4" stroke-linecap="round"/>';
     }
     g += '</g>';
     return g;
@@ -388,8 +401,9 @@ function moon(c, u) {
 }
 
 function crown(c, u) {
-  var y = c.hy - c.hry * 0.96;
-  return '<g class="catCrown" transform="translate(120 ' + y + ')">' +
+  var y = c.hy - c.hry * 0.94;
+  var k = (c.hrx / 50).toFixed(2);
+  return '<g class="catCrown" transform="translate(120 ' + y + ') scale(' + k + ')">' +
     '<path d="M-25 4 L-29 -17 L-13 -6 L0 -23 L13 -6 L29 -17 L25 4 Z" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2.6" stroke-linejoin="round"/>' +
     '<rect x="-25" y="2" width="50" height="7" rx="3.4" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2"/>' +
     '<circle cx="0" cy="-13" r="3.4" fill="#ff8fb0"/><circle cx="-16" cy="-5" r="2.5" fill="#8fd8ff"/><circle cx="16" cy="-5" r="2.5" fill="#8fd8ff"/>' +
@@ -399,7 +413,7 @@ function crown(c, u) {
 function halo(c) {
   var y = c.hy - c.hry * 0.96 - 20;
   return '<g class="catHalo"><ellipse cx="120" cy="' + y + '" rx="33" ry="8.5" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="2 7" opacity=".95"/>' +
-    '<ellipse cx="120" cy="' + y + '" rx="33" ry="8.5" fill="none" stroke="#fff8d0" stroke-width="6" opacity=".25"/></g>';
+    '<ellipse cx="120" cy="0" rx="33" ry="8.5" fill="none" stroke="#fff8d0" stroke-width="6" opacity=".25"/></g>';
 }
 
 function sparkleFx(c) {

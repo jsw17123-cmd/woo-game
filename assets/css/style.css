@@ -1368,7 +1368,14 @@ html[data-theme="dark"] .toast {
 
 @media (max-width: 760px) {
   .booths {
-    gap: 6px;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 5px;
+  }
+
+  .booth {
+    flex: 0 0 calc(20% - 4px);
   }
 
   .booth__status {
@@ -1376,12 +1383,12 @@ html[data-theme="dark"] .toast {
   }
 
   .booth__main {
-    padding: 8px 5px 4px;
+    padding: 7px 3px 3px;
   }
 
   .booth__label {
-    font-size: 9.5px;
-    line-height: 1.3;
+    font-size: 9px;
+    line-height: 1.25;
   }
 
   .booth__icon {
@@ -1389,8 +1396,9 @@ html[data-theme="dark"] .toast {
   }
 
   .booth__go {
-    padding: 3px 8px;
-    font-size: 10px;
+    padding: 3px 7px;
+    font-size: 9.5px;
+    margin-bottom: 6px;
   }
 }
 

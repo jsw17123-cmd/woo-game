@@ -116,20 +116,34 @@ main{
 }
 .deco{position:absolute;font-size:13px;line-height:1;pointer-events:none;opacity:.55;transform:translate(-50%,-50%)}
 
+/* path to the gate */
+.pathrow{
+  position:absolute;left:0;right:0;top:calc(100%*2/6);height:calc(100%/6);pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,252,232,0) 0%,rgba(255,250,225,.42) 58%,rgba(255,240,182,.9) 100%);
+  border-radius:0 10px 10px 0;
+}
+
 /* fence */
 .fence{position:absolute;pointer-events:none;border-radius:5px;
-  background:repeating-linear-gradient(90deg,#f2d6ab 0 6px,#fbe8ca 6px 12px);
-  box-shadow:0 3px 8px -6px rgba(90,60,20,.9), inset 0 1px 0 rgba(255,255,255,.75);
+  background:repeating-linear-gradient(90deg,#fbe7c8 0 9px,#edd2a9 9px 11px);
+  box-shadow:0 3px 9px -6px rgba(90,60,20,.95), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(198,158,105,.35);
   z-index:6;
 }
-.fence--t{left:-7px;right:-7px;top:-8px;height:9px}
-.fence--b{left:-7px;right:-7px;bottom:-8px;height:9px}
-.fence--l{top:-7px;bottom:-7px;left:-7px;width:9px;
-  background:repeating-linear-gradient(180deg,#f2d6ab 0 6px,#fbe8ca 6px 12px)}
-.fence--r1{right:-7px;width:9px;top:-7px;height:calc(100%*2/6 + 8px);
-  background:repeating-linear-gradient(180deg,#f2d6ab 0 6px,#fbe8ca 6px 12px)}
-.fence--r2{right:-7px;width:9px;bottom:-7px;height:calc(100%*3/6 + 8px);
-  background:repeating-linear-gradient(180deg,#f2d6ab 0 6px,#fbe8ca 6px 12px)}
+.fence--t{left:-8px;right:-8px;top:-9px;height:10px}
+.fence--b{left:-8px;right:-8px;bottom:-9px;height:10px}
+.fence--l{top:-8px;bottom:-8px;left:-8px;width:10px;
+  background:repeating-linear-gradient(180deg,#fbe7c8 0 9px,#edd2a9 9px 11px)}
+.fence--r1{right:-8px;width:10px;top:-8px;height:calc(100%*2/6 + 9px);
+  background:repeating-linear-gradient(180deg,#fbe7c8 0 9px,#edd2a9 9px 11px)}
+.fence--r2{right:-8px;width:10px;bottom:-8px;height:calc(100%*3/6 + 9px);
+  background:repeating-linear-gradient(180deg,#fbe7c8 0 9px,#edd2a9 9px 11px)}
+.fence--t::before,.fence--b::before,.fence--l::before,.fence--r1::before,.fence--r2::before{
+  content:"";position:absolute;inset:0;border-radius:5px;
+  background:repeating-linear-gradient(90deg,rgba(190,148,92,.28) 0 2px,transparent 2px 26px);
+}
+.fence--l::before,.fence--r1::before,.fence--r2::before{
+  background:repeating-linear-gradient(180deg,rgba(190,148,92,.28) 0 2px,transparent 2px 26px);
+}
 
 /* gate */
 .gate{
@@ -224,7 +238,7 @@ main{
 
 /* toast */
 .toast{
-  position:absolute;left:50%;top:8px;transform:translate(-50%,-16px);z-index:40;
+  position:absolute;left:50%;top:6px;transform:translate(-50%,-16px);z-index:40;
   padding:7px 14px;border-radius:999px;font-size:12px;font-weight:850;color:#3d4a2c;
   background:rgba(255,252,232,.97);border:1px solid #ffe3a3;box-shadow:0 10px 22px -16px rgba(120,90,20,.9);
   opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;max-width:94%;
@@ -354,6 +368,7 @@ main{
     <div class="boardwrap" id="boardwrap">
       <div class="board" id="board" aria-label="소 밀어내기 놀이판">
         <div id="decos"></div>
+        <div class="pathrow"></div>
         <div class="gate" aria-hidden="true">
           <span class="gate__glow"></span>
           <span class="gate__sign">출구</span>
@@ -371,6 +386,7 @@ main{
         <img id="cheerImg" src="./char_jeju.png" alt="응원 친구">
         <span class="cheer__name" id="cheerName">은우</span>
       </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
   </section>
 
@@ -380,8 +396,6 @@ main{
     <button class="ctl" id="resetBtn" type="button" title="이번 단계 처음부터">↺ 다시</button>
     <button class="ctl ctl--stages" id="stagesBtn" type="button" title="단계 고르기">🗺 단계</button>
   </nav>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 
 <!-- 시작 -->
@@ -393,8 +407,7 @@ main{
     <div class="pick" id="pickStart" role="group" aria-label="응원 친구 고르기">
       <button class="pickBtn" type="button" data-char="seongwoo"><img src="./char_boy2.png" alt="성우"><span>성우</span></button>
       <button class="pickBtn on" type="button" data-char="eunwoo"><img src="./char_jeju.png" alt="은우"><span>은우</span></button>
-      <button class="pickBtn" type="button" data-char="ari"><img src="./char_cat_new.png" alt="아리"><span>아리</span></button>
-    </div>
+      <button class="pickBtn" type="button" data-char="ari"><img src="./char_cat_new.png" alt="아리"><span>아리</span></button>    </div>
     <button class="btn primary big" id="startBtn" type="button">놀이 시작하기</button>
     <p class="tiny">밀고 싶은 소를 끌거나 눌러서 화살표를 눌러요</p>
     <p class="tiny" id="startProgress"></p>
@@ -722,8 +735,7 @@ function cowArt(len, pal, opt){
 
 function hayArt(len){
   var s = shadow(len);
-  s += '<rect x="0.06" y="0.20" width="'+(len-0.12)+'" height="0.64" rx="0.18" fill="#F6D37A" stroke="#DDB14E" stroke-width="0.035"/>';
-  s += '<ellipse cx="'+(len*0.34)+'" cy="0.32" rx="'+(len*0.24)+'" ry="0.08" fill="#FFE9A8" opacity="0.75"/>';
+  s += '<rect x="0.06" y="0.20" width="'+(len-0.12)+'" height="0.64" rx="0.18" fill="#F6D37A" stroke="#DDB14E" stroke-width="0.035"/>';  s += '<ellipse cx="'+(len*0.34)+'" cy="0.32" rx="'+(len*0.24)+'" ry="0.08" fill="#FFE9A8" opacity="0.75"/>';
   for(var i=0;i<3;i++){
     var y = 0.34 + i*0.16;
     s += '<path d="M0.16 '+y+' q0.16 -0.05 0.32 0 t0.32 0 t0.32 0 t0.32 0" stroke="#E4B852" stroke-width="0.028" fill="none" opacity="0.85"/>';
@@ -789,6 +801,95 @@ function tractorArt(len, who){
   return s;
 }
 
+/* ── 세로 조각: 정면 모습 ── */
+function shadowV(len){
+  return '<ellipse cx="0.5" cy="'+(len-0.06)+'" rx="0.34" ry="0.055" fill="#2f6b34" opacity="0.16"/>';
+}
+
+function cowFront(len, pal, opt){
+  opt = opt || {};
+  var s = shadowV(len);
+  var bodyH = len - 0.52;
+  var bodyY = 0.10;
+  var headR = opt.small ? 0.24 : 0.27;
+  var cy = len - 0.31;
+  // body
+  s += '<rect x="0.17" y="'+bodyY+'" width="0.66" height="'+bodyH+'" rx="'+(bodyH>0.7?0.30:0.20)+'" fill="'+pal.body+'" stroke="'+pal.line+'" stroke-width="0.035"/>';
+  // patches
+  var py = bodyY + bodyH*0.35;
+  s += '<ellipse cx="0.46" cy="'+py+'" rx="0.15" ry="0.11" fill="'+pal.patch+'" opacity="0.9" transform="rotate(-14 0.46 '+py+')"/>';
+  if(bodyH > 0.9){
+    var py2 = bodyY + bodyH*0.68;
+    s += '<ellipse cx="0.58" cy="'+py2+'" rx="0.11" ry="0.085" fill="'+pal.patch+'" opacity="0.82"/>';
+  }
+  // ears
+  s += '<ellipse cx="'+(0.5-headR-0.03)+'" cy="'+(cy-0.03)+'" rx="0.10" ry="0.062" fill="'+pal.ear+'" stroke="'+pal.line+'" stroke-width="0.022" transform="rotate(-30 '+(0.5-headR-0.03)+' '+(cy-0.03)+')"/>';
+  s += '<ellipse cx="'+(0.5+headR+0.03)+'" cy="'+(cy-0.03)+'" rx="0.10" ry="0.062" fill="'+pal.ear+'" stroke="'+pal.line+'" stroke-width="0.022" transform="rotate(30 '+(0.5+headR+0.03)+' '+(cy-0.03)+')"/>';
+  // horns
+  if(opt.small){
+    s += '<circle cx="'+(0.5-0.12)+'" cy="'+(cy-headR+0.03)+'" r="0.033" fill="'+pal.horn+'"/>';
+    s += '<circle cx="'+(0.5+0.12)+'" cy="'+(cy-headR+0.03)+'" r="0.03" fill="'+pal.horn+'"/>';
+  } else {
+    s += '<path d="M'+(0.5-0.19)+' '+(cy-headR+0.04)+' q0.02 -0.10 0.08 -0.12 q0.01 0.06 0.03 0.09z" fill="'+pal.horn+'" stroke="'+pal.line+'" stroke-width="0.016"/>';
+    s += '<path d="M'+(0.5+0.19)+' '+(cy-headR+0.04)+' q-0.02 -0.10 -0.08 -0.12 q-0.01 0.06 -0.03 0.09z" fill="'+pal.horn+'" stroke="'+pal.line+'" stroke-width="0.016"/>';
+  }
+  // head
+  s += '<circle cx="0.5" cy="'+cy+'" r="'+headR+'" fill="'+pal.body+'" stroke="'+pal.line+'" stroke-width="0.035"/>';
+  // eyes
+  s += '<circle cx="'+(0.5-0.105)+'" cy="'+(cy-0.02)+'" r="0.042" fill="#2E2A33"/>';
+  s += '<circle cx="'+(0.5+0.105)+'" cy="'+(cy-0.02)+'" r="0.042" fill="#2E2A33"/>';
+  s += '<circle cx="'+(0.5-0.118)+'" cy="'+(cy-0.035)+'" r="0.015" fill="#fff"/>';
+  s += '<circle cx="'+(0.5+0.092)+'" cy="'+(cy-0.035)+'" r="0.015" fill="#fff"/>';
+  // snout
+  s += '<ellipse cx="0.5" cy="'+(cy+0.155)+'" rx="0.155" ry="0.105" fill="'+pal.snout+'" stroke="'+pal.snoutD+'" stroke-width="0.016"/>';
+  s += '<ellipse cx="'+(0.5-0.048)+'" cy="'+(cy+0.155)+'" rx="0.021" ry="0.028" fill="'+pal.snoutD+'"/>';
+  s += '<ellipse cx="'+(0.5+0.048)+'" cy="'+(cy+0.155)+'" rx="0.021" ry="0.028" fill="'+pal.snoutD+'"/>';
+  // blush
+  s += '<ellipse cx="'+(0.5-0.205)+'" cy="'+(cy+0.09)+'" rx="0.052" ry="0.032" fill="'+pal.blush+'" opacity="0.7"/>';
+  s += '<ellipse cx="'+(0.5+0.205)+'" cy="'+(cy+0.09)+'" rx="0.052" ry="0.032" fill="'+pal.blush+'" opacity="0.7"/>';
+  if(opt.hero){
+    s += '<g transform="translate(0.5,'+(cy-headR-0.01)+')">'+
+         '<ellipse cx="-0.07" cy="0" rx="0.075" ry="0.05" fill="#FF8FA8" transform="rotate(-20 -0.07 0)"/>'+
+         '<ellipse cx="0.07" cy="0" rx="0.075" ry="0.05" fill="#FF8FA8" transform="rotate(20 0.07 0)"/>'+
+         '<circle cx="0" cy="0" r="0.035" fill="#FF6F91"/></g>';
+    s += '<path d="'+starPath(0.5, bodyY+bodyH*0.42, 0.10)+'" fill="#FFC94A" stroke="#E8A93B" stroke-width="0.02"/>';
+    s += '<path d="'+starPath(0.30, bodyY+0.12, 0.045)+'" fill="#FFF0B8" opacity="0.95"/>';
+  }
+  return s;
+}
+
+function hayStack(len){
+  var s = shadowV(len);
+  for(var i=0;i<len;i++){
+    var y = i + 0.06;
+    s += '<rect x="0.10" y="'+y+'" width="0.80" height="0.86" rx="0.17" fill="'+(i%2?"#F8DA88":"#F3CE71")+'" stroke="#DDB14E" stroke-width="0.03"/>';
+    s += '<path d="M0.18 '+(y+0.24)+' q0.16 -0.05 0.32 0 t0.32 0" stroke="#E4B852" stroke-width="0.028" fill="none" opacity="0.8"/>';
+    s += '<path d="M0.18 '+(y+0.52)+' q0.16 -0.05 0.32 0 t0.32 0" stroke="#E4B852" stroke-width="0.028" fill="none" opacity="0.8"/>';
+    s += '<rect x="0.10" y="'+(y+0.36)+'" width="0.80" height="0.06" fill="#C9903F" opacity="0.75"/>';
+    s += '<rect x="0.44" y="'+(y+0.32)+'" width="0.12" height="0.14" rx="0.03" fill="#A9722B"/>';
+  }
+  s += '<ellipse cx="0.62" cy="0.06" rx="0.05" ry="0.03" fill="#8FD06B" transform="rotate(-18 0.62 0.06)"/>';
+  return s;
+}
+
+function crateStack(len){
+  var s = shadowV(len);
+  for(var i=0;i<len;i++){
+    var y = i + 0.08;
+    s += '<rect x="0.12" y="'+y+'" width="0.76" height="0.84" rx="0.10" fill="#EBC28F" stroke="#C08E4E" stroke-width="0.032"/>';
+    s += '<path d="M0.16 '+(y+0.12)+' L0.84 '+(y+0.74)+'" stroke="#C99A5E" stroke-width="0.03" opacity="0.5"/>';
+    s += '<path d="M0.84 '+(y+0.12)+' L0.16 '+(y+0.74)+'" stroke="#C99A5E" stroke-width="0.03" opacity="0.5"/>';
+    s += '<rect x="0.12" y="'+(y+0.40)+'" width="0.76" height="0.05" fill="#D6A263" opacity="0.65"/>';
+    if(i === 0){
+      s += '<path d="M0.44 '+(y-0.02)+' l0.08 -0.11 l0.06 0.13z" fill="#F29057"/>';
+      s += '<path d="M0.45 '+(y-0.13)+' q0.02 -0.05 0.06 -0.06" stroke="#6FBF57" stroke-width="0.024" fill="none"/>';
+      s += '<path d="M0.60 '+(y-0.02)+' l0.08 -0.11 l0.06 0.13z" fill="#F29057"/>';
+      s += '<path d="M0.61 '+(y-0.13)+' q0.02 -0.05 0.06 -0.06" stroke="#6FBF57" stroke-width="0.024" fill="none"/>';
+    }
+  }
+  return s;
+}
+
 function cartArt(len, who){
   var s = shadow(len);
   var rad = 0.15;
@@ -812,24 +913,29 @@ function cartArt(len, who){
 }
 
 function pieceSVG(p, idx){
-  var len = p.len, art = "", pal;
-  if(p.t === "hero") art = cowArt(len, PAL.hero, {hero:true});
-  else if(p.t === "cow") art = cowArt(len, PAL.cow, {});
-  else if(p.t === "calf") art = cowArt(len, PAL.calf, {small:true});
-  else if(p.t === "bull") art = cowArt(len, PAL.bull, {});
-  else if(p.t === "hay") art = hayArt(len);
-  else if(p.t === "crate") art = crateArt(len);
-  else if(p.t === "tractor") art = tractorArt(len, p.who);
-  else if(p.t === "cart") art = cartArt(len, p.who);
-  else art = cowArt(len, PAL.cow, {});
-
+  var len = p.len, art = "";
   if(p.ax === "h"){
+    if(p.t === "hero") art = cowArt(len, PAL.hero, {hero:true});
+    else if(p.t === "cow") art = cowArt(len, PAL.cow, {});
+    else if(p.t === "calf") art = cowArt(len, PAL.calf, {small:true});
+    else if(p.t === "bull") art = cowArt(len, PAL.bull, {});
+    else if(p.t === "hay") art = hayArt(len);
+    else if(p.t === "crate") art = crateArt(len);
+    else if(p.t === "tractor") art = tractorArt(len, p.who);
+    else if(p.t === "cart") art = cartArt(len, p.who);
+    else art = cowArt(len, PAL.cow, {});
     return '<svg viewBox="0 0 '+len+' 1" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+art+'</svg>';
   }
+  if(p.t === "hero") art = cowFront(len, PAL.hero, {hero:true});
+  else if(p.t === "cow") art = cowFront(len, PAL.cow, {});
+  else if(p.t === "calf") art = cowFront(len, PAL.calf, {small:true});
+  else if(p.t === "bull") art = cowFront(len, PAL.bull, {});
+  else if(p.t === "hay") art = hayStack(len);
+  else if(p.t === "crate") art = crateStack(len);
+  else art = cowFront(len, PAL.cow, {});
   var up = (idx % 2 === 0);
-  var tr = up ? ('translate(0 '+len+') rotate(-90)') : ('translate(1 0) rotate(90)');
-  return '<svg viewBox="0 0 1 '+len+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
-         '<g transform="'+tr+'">'+art+'</g></svg>';
+  var g = up ? ('<g transform="translate(0,'+len+') scale(1,-1)">'+art+'</g>') : art;
+  return '<svg viewBox="0 0 1 '+len+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+g+'</svg>';
 }
 
 /* ───────────── 놀이판 ───────────── */
@@ -1073,7 +1179,7 @@ function escape(){
       els.cheerImg.style.animation = "";
       finishStage();
     }, 560);
-  }, 60);
+  }, 240);
 }
 
 function finishStage(){
@@ -1133,14 +1239,14 @@ function solveFrom(pos, maxStates){
   while(head < queue.length){
     var cur = queue[head++];
     var cp = cur[0], cfirst = cur[1];
-    // occupancy
-    var occ = new Array(36);
-    for(var k=0;k<36;k++) occ[k] = false;
+    // occupancy: which piece owns each cell (-1 = free)
+    var owner = new Array(36);
+    for(var k=0;k<36;k++) owner[k] = -1;
     for(var i=0;i<n;i++){
       var p = pieces[i], q = cp[i];
       for(var t=0;t<p.len;t++){
         var x = q.x + (p.ax==="h"?t:0), y = q.y + (p.ax==="v"?t:0);
-        occ[y*6+x] = true;
+        owner[y*6+x] = i;
       }
     }
     for(var i2=0;i2<n;i2++){
@@ -1156,7 +1262,8 @@ function solveFrom(pos, maxStates){
           for(var t2=0;t2<p2.len;t2++){
             var bx = nxp + (p2.ax==="h"?t2:0), by = nyp + (p2.ax==="v"?t2:0);
             if(bx<0||bx>=6||by<0||by>=6){ ok=false; break; }
-            if(occ[by*6+bx]){ ok=false; break; }
+            var ow = owner[by*6+bx];
+            if(ow !== -1 && ow !== i2){ ok=false; break; }
           }
           if(!ok) break;
           var np = cp.slice();
@@ -1380,7 +1487,7 @@ function fitBoard(){
   if(!scene) return;
   var availW = scene.clientWidth - 54;
   var availH = scene.clientHeight;
-  var size = Math.min(availW, availH, 520);
+  var size = Math.min(availW, availH, 640);
   size = Math.max(210, size);
   var wrap = $("#boardwrap");
   wrap.style.setProperty("--bw", size + "px");

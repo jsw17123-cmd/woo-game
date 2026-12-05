@@ -822,20 +822,22 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-
   }
 
   function unitExtent(view) {
-    var m = 0.0001;
+    var ex = 0.0001, ey = 0.0001;
     for (var i = 0; i < 8; i++) {
       var x = (i & 1) ? 1 : -1, y = (i & 2) ? 1 : -1, z = (i & 4) ? 1 : -1;
       var r = view.rot(x, y, z);
       var d = cam.dist - r[2];
       if (d < 1.4) d = 1.4;
       var k = cam.focal / d;
-      m = Math.max(m, Math.abs(r[0] * k), Math.abs(r[1] * k));
+      ex = Math.max(ex, Math.abs(r[0] * k));
+      ey = Math.max(ey, Math.abs(r[1] * k));
     }
-    return m;
+    return { x: ex, y: ey };
   }
 
   function autoBase(view) {
-    var target = (Math.min(VW, VH) * 0.415) / unitExtent(view);
+    var u = unitExtent(view);
+    var target = Math.min((VW * 0.455) / u.x, (VH * 0.435) / u.y);
     if (!baseReady) { base = target; baseReady = true; }
     else base = base + (target - base) * 0.22;
     return base;

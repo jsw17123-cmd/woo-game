@@ -256,7 +256,7 @@ function ears(c, u) {
       ' Q ' + (tx + d * 16) + ' ' + (ty + 36) + ' ' + (120 + d * hrx * 0.86) + ' ' + (hy - hry * 0.26) +
       ' Q ' + (120 + d * hrx * 0.58) + ' ' + (hy - hry * 0.50) + ' ' + (120 + d * hrx * 0.32) + ' ' + (hy - hry * 0.76) + ' Z"' +
       ' fill="#ffc4d1" opacity=".95"/>';
-    g += '<path d="M ' + (120 + d * hrx * 0.30) + ' ' + (hy - hry * 0.70) + ' Q ' + (tx - d * 6) + ' ' + (ty + 34) + ' ' + (tx + d * 6) + ' ' + (ty + 28)" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>';
+    g += '<path d="M ' + (120 + d * hrx * 0.30) + ' ' + (hy - hry * 0.70) + ' Q ' + (tx - d * 6) + ' ' + (ty + 34) + ' ' + (tx + d * 6) + ' ' + (ty + 28) + '" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>';
     if (ear >= 1.1) {
       g += '<path d="M ' + tx + ' ' + ty + ' l ' + (d * 2) + ' -11 M ' + (tx + d * 8) + ' ' + (ty + 9) + ' l ' + (d * 7) + ' -10 M ' + (tx - d * 7) + ' ' + (ty + 7) + ' l ' + (-d * 4) + ' -9"' +
         ' stroke="#fdf9f5" stroke-width="2.4" stroke-linecap="round"/>';

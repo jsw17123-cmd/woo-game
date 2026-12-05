@@ -87,9 +87,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
   padding:10px 12px calc(12px + var(--safe));
   overflow-y:auto; overscroll-behavior:contain;
 }
-.screen.play{overflow:hidden}
-.screen.play > .hud{margin-top:auto}
-.screen.play > .choices{margin-bottom:auto}
+.screen.play{overflow:hidden; justify-content:center}
 .screen.start > .heroCard{margin-top:auto}
 .screen.start > .tip{margin-bottom:auto}
 
@@ -195,7 +193,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
 .timerBar.is-low #timerFill{background:linear-gradient(90deg,#ffc2a8,#ff93a9)}
 
 .meadow{
-  position:relative; flex:0 0 auto; height:clamp(136px,26vh,250px);
+  position:relative; flex:1 1 auto; height:auto; min-height:132px; max-height:300px;
   border-radius:20px; overflow:hidden;
   background:
     radial-gradient(60% 40% at 20% 100%, #c9f0c0 0%, transparent 70%),

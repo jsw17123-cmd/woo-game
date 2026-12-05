@@ -925,14 +925,14 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
   /* ==========================================================
      8. 인형 무리 (물리)
      ========================================================== */
-  function baseR() { return clamp(M.w * 0.078, 22, 42); }
+  function baseR() { return clamp(M.w * 0.074, 21, 40); }
 
   function fillPile() {
     if (held) return;
     plushies = [];
     var ids = TYPES.map(function (t) { return t.id; });
-    // 12종 + 6개 더 = 18개
-    ["rabbit", "chick", "bear", "star", "cow", "penguin"].forEach(function (id) { ids.push(id); });
+    // 12종 + 10개 더 = 22개
+    ["rabbit", "chick", "bear", "star", "cow", "penguin", "shiba", "dino", "cake", "ari"].forEach(function (id) { ids.push(id); });
     // 섞기
     for (var i = ids.length - 1; i > 0; i--) {
       var j = Math.floor(rnd() * (i + 1));

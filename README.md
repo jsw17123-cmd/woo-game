@@ -17,6 +17,7 @@
 | `archery.html` | 🏹 몽글 양궁 대작전 (실제 게임) |
 | `feed-animals.html` | 🥕 냠냠 먹이 던지기 (실제 게임) |
 | `school-life.html` | 🏫 몽글 학교 하루 (실제 게임) |
+| `cube-puzzle.html` | 🧊 몽글 큐브 맞추기 (실제 게임) |
 | `assets/img/char-eunwoo.webp` | 은우 3등신 캐릭터 |
 | `assets/img/char-seongwoo.webp` | 성우 3등신 캐릭터 |
 | `assets/img/char-cat-mascot.webp` | 아리 (은빛 태비 마스코트) |
@@ -238,8 +239,31 @@
 - 체육 시간에는 `Space` 또는 `Enter` 키로도 줄넘기를 할 수 있어요.
 - 오른쪽 위 `↺` 는 이번 교시를 처음부터 다시, `🔊` 는 소리를 끄고 켜요.
 
+## 🧊 몽글 큐브 맞추기
+
+성우·은우·아리와 함께하는 어린이 입체 큐브 퍼즐이에요.
+파스텔 색 스티커가 붙은 큐브를 손으로 돌려 여섯 면을 각각 같은 색으로 맞추면
+색종이가 터지고 팡파레가 울려요.
+
+### 큐브와 섞기
+- 🌱 **2×2 꼬마 큐브**와 🌟 **3×3 클래식 큐브** 중에 골라요.
+- 섞기 강도는 **살짝(3~4수) · 보통(8수) · 가득(16수)** 세 가지예요. 살짝 섞으면 바로 맞출 수 있어요.
+
+### 조작
+- 큐브나 배경을 **끌면** 보는 방향이 돌아가요. `앞면 · 위 · 뒷면 · 원래대로` 버튼으로 바로 볼 수도 있어요.
+- 아래 면 카드의 `↺`(시계 반대) `↻`(시계) 버튼으로 면을 한 칸씩 돌려요. 키보드 `F` `U` `R` `L` `D` `B`(Shift 를 같이 누르면 반대 방향)도 됩니다.
+- `↩️ 되돌리기` 는 바로 앞 수를 되돌리고, `💡 한 수 힌트` 는 섞은 기록과 내가 둔 수를 비교해 다음 수를 버튼에 반짝여 알려 줘요. 한 번 더 누르면 대신 돌려 줍니다.
+
+### 기록
+- 여섯 면이 모두 같은 색이 되면 시간과 수를 재어 브라우저(`localStorage` 키 `woo-cube-v1`)에 최고 기록으로 저장해요.
+- 고른 주인공, 큐브 종류, 섞기 강도, 소리 설정도 함께 저장됩니다.
+
+### 주인공
+- 🧒 성우 (`char_boy2.png`), 🧒 은우 (`char_jeju.png`), 🐱 아리 (`char_cat_new.png`)
+- 오른쪽 위 얼굴(⇄)을 눌러 바꿀 수 있어요. 한 면을 다 맞출 때마다 말풍선으로 응원해 줘요.
+
 ## 실행
 
 빌드 도구 없이 HTML·CSS·JS·이미지 파일만으로 동작해요. 외부 라이브러리·글꼴·CDN은 쓰지 않습니다.
-`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cow-escape.html` · `cow-push.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `archery.html` · `feed-animals.html` · `school-life.html` 을 열면 해당 게임이 바로 시작됩니다.
+`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cow-escape.html` · `cow-push.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `archery.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` 을 열면 해당 게임이 바로 시작됩니다.
 GitHub Pages: <https://jsw17123-cmd.github.io/woo-game/>

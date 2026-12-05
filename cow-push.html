@@ -836,10 +836,15 @@ function cowFront(len, pal, opt){
     s += '<ellipse cx="0.58" cy="'+py2+'" rx="0.11" ry="0.085" fill="'+pal.patch+'" opacity="0.82"/>';
   }
   if(len > 2.4){
-    // saddle blanket breaks up a long body
-    var by = bodyY + bodyH*0.22;
-    s += '<rect x="0.15" y="'+by+'" width="0.70" height="'+(bodyH*0.20)+'" rx="0.05" fill="'+pal.blanket+'" opacity="0.9"/>';
-    s += '<path d="M0.18 '+(by+bodyH*0.05)+' h0.64" stroke="#ffffff" stroke-width="0.02" opacity="0.55" stroke-dasharray="0.05 0.05"/>';
+    // blanket draped over the shoulders, with a fringe hanging off both sides
+    var by = bodyY + bodyH*0.24;
+    var bh = bodyH*0.26;
+    s += '<rect x="0.09" y="'+by+'" width="0.82" height="'+bh+'" rx="0.05" fill="'+pal.blanket+'" stroke="#ffffff" stroke-width="0.02" opacity="0.97"/>';
+    for(var f=0; f<5; f++){
+      var fx = 0.11 + f*0.19;
+      s += '<path d="M'+fx+' '+(by+bh)+' l0.03 0.07 l0.04 -0.07z" fill="'+pal.blanket+'"/>';
+    }
+    s += '<path d="M0.14 '+(by+bh*0.45)+' h0.72" stroke="#ffffff" stroke-width="0.016" stroke-dasharray="0.05 0.05" opacity="0.7"/>';
   }
   // front hooves peeking beside the head
   s += '<rect x="0.13" y="'+(cy+0.14)+'" width="0.11" height="0.16" rx="0.05" fill="'+pal.hoof+'"/>';

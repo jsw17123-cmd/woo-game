@@ -837,6 +837,30 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
       b.ellipse(cx + 24 * s, cy + 3 * s, 24 * s, 12 * s, 0, 0, Math.PI * 2);
       b.fill();
     });
+    // 천장 깃발
+    (function () {
+      var top = 46 * U, sag = 8 * U, i, n = 9;
+      b.strokeStyle = "rgba(190,175,215,.7)";
+      b.lineWidth = 1.4 * U;
+      b.beginPath();
+      b.moveTo(-4, top);
+      b.quadraticCurveTo(M.w / 2, top + sag * 2, M.w + 4, top);
+      b.stroke();
+      var cols = ["#ffc3dd", "#ffe28f", "#b6e8d2", "#bcdcff", "#dcc9ff"];
+      for (i = 0; i < n; i++) {
+        var t = (i + 0.5) / n;
+        var px = (1 - t) * (1 - t) * (-4) + 2 * (1 - t) * t * (M.w / 2) + t * t * (M.w + 4);
+        var py = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + sag * 2) + t * t * top;
+        var wdt = 11 * U, hgt = 15 * U;
+        b.beginPath();
+        b.moveTo(px - wdt / 2, py);
+        b.lineTo(px + wdt / 2, py);
+        b.lineTo(px, py + hgt);
+        b.closePath();
+        b.fillStyle = cols[i % cols.length];
+        b.fill();
+      }
+    })();
     // 뒤판 테두리(쿠션 벽)
     b.strokeStyle = "rgba(255,255,255,.9)";
     b.lineWidth = 6 * U;
@@ -1364,13 +1388,13 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
     hg.addColorStop(0.55, "#eaf3ff");
     hg.addColorStop(1, "#bcd6f0");
     ctx.fillStyle = hg;
-    roundRect(ctx, cx - 15 * u, hy - 5 * u, 30 * u, 17 * u, 7 * u);
+    roundRect(ctx, cx - 17 * u, hy - 6 * u, 34 * u, 19 * u, 8 * u);
     ctx.fill();
     ctx.strokeStyle = "#9db9d8";
     ctx.lineWidth = 1.6 * u;
     ctx.stroke();
     // 램프
-    circ(ctx, cx, hy + 5 * u, 3.2 * u, "#ffe57a", "#e8c748", 1 * u);
+    circ(ctx, cx, hy + 5 * u, 3.6 * u, "#ffe57a", "#e8c748", 1 * u);
 
     // 집게 발
     var openA = (0.14 + claw.open * 0.62);

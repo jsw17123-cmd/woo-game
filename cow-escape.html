@@ -1491,6 +1491,41 @@ function drawHay(g, h){
   g.restore();
 }
 
+function drawHedge(g, f){
+  var horiz = f.w >= f.h;
+  var len = Math.max(f.w, f.h);
+  var thick = Math.min(f.w, f.h);
+  var count = Math.max(3, Math.round(len / (16 * unit)));
+  g.save();
+  g.globalAlpha = 0.15;
+  g.fillStyle = "#2f4a2c";
+  rr(g, f.x + 2*unit, f.y + 3*unit, f.w, f.h, 8*unit); g.fill();
+  g.globalAlpha = 1;
+  g.lineWidth = Math.max(0.8, 1 * unit);
+  for(var i=0; i<count; i++){
+    var t = (i + 0.5) / count;
+    var cx = horiz ? f.x + f.w * t : f.x + f.w / 2;
+    var cy = horiz ? f.y + f.h / 2 : f.y + f.h * t;
+    var r = thick * 0.72 + Math.sin(i * 2.1) * 1.4 * unit;
+    g.beginPath(); g.arc(cx, cy, r, 0, TAU);
+    g.fillStyle = (i % 2) ? "#7cc06a" : "#8ccf79";
+    g.fill();
+    g.strokeStyle = "rgba(66,118,58,.35)";
+    g.stroke();
+  }
+  // 잎 하이라이트
+  for(var j=0; j<count; j++){
+    var t2 = (j + 0.5) / count;
+    var hx = horiz ? f.x + f.w * t2 : f.x + f.w / 2;
+    var hy = horiz ? f.y + f.h / 2 : f.y + f.h * t2;
+    g.globalAlpha = 0.5;
+    g.fillStyle = "#a8dd94";
+    g.beginPath(); g.arc(hx - 2*unit, hy - 3*unit, thick * 0.24, 0, TAU); g.fill();
+    g.globalAlpha = 1;
+  }
+  g.restore();
+}
+
 function drawCow(g, c){
   var T = COW_TYPES[c.type];
   var size = cowSize(c);
@@ -1522,16 +1557,16 @@ function drawCow(g, c){
   var lw = 2.2;
 
   // 꼬리
-  var wag = Math.sin(game.t * 4 + c.t * 2) * 5;
+  var wag = Math.sin(game.t * 4 + c.t * 2) * 4;
   g.strokeStyle = T.body2;
-  g.lineWidth = 6;
+  g.lineWidth = 7;
   g.beginPath();
-  g.moveTo(24, -42);
-  g.quadraticCurveTo(36 + wag * 0.4, -34, 35 + wag, -18);
+  g.moveTo(22, -44);
+  g.quadraticCurveTo(32 + wag * 0.3, -36, 31 + wag, -26);
   g.stroke();
   g.fillStyle = T.patch || "#8a6d52";
   g.globalAlpha = 0.9;
-  g.beginPath(); g.ellipse(35 + wag, -16, 4.6, 6.2, 0.4, 0, TAU); g.fill();
+  g.beginPath(); g.ellipse(31 + wag, -23, 4.6, 6, 0.3, 0, TAU); g.fill();
   g.globalAlpha = 1;
 
   // 다리
@@ -1992,7 +2027,9 @@ function render(){
 
   var list = [];
   game.hays.forEach(function(h){ list.push({ y: h.y + h.rb*unit*0.4, d: function(){ drawHay(g, h); } }); });
-  game.fences.forEach(function(f){ list.push({ y: f.y + f.h, d: function(){ drawFence(g, f); } }); });
+  game.fences.forEach(function(f){
+    list.push({ y: f.y + f.h, d: function(){ if(f.h > f.w * 1.5) drawHedge(g, f); else drawFence(g, f); } });
+  });
   game.cows.forEach(function(c){
     if(c.state === "gone") return;
     list.push({ y: c.by, d: function(){ drawCow(g, c); } });

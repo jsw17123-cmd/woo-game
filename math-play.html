@@ -894,26 +894,24 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
   function decStr(t) { return (t / 10).toFixed(1); }
 
   function fracChoices(n, d, extras) {
-    var ansKey = n + "/" + d, seen = {}, pool = [];
+    function g(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+    function red(nn, dd) { var k = g(nn, dd); return (nn / k) + "/" + (dd / k); }
+    var ansRed = red(n, d), seen = {}, same = [], other = [];
     function add(nn, dd) {
       if (typeof nn !== "number" || typeof dd !== "number") return;
-      if (dd < 2 || dd > 18) return;
+      if (dd < 2 || dd > 12) return;
       if (nn < 1 || nn >= dd) return;
-      if (nn * d === n * dd) return;            /* 값이 같은 분수는 보기에서 뺀다 */
-      var k = nn + "/" + dd;
-      if (k === ansKey || seen[k]) return;
+      var k = red(nn, dd);
+      if (k === ansRed || seen[k]) return;      /* 값이 같은 분수는 보기에서 뺀다 */
       seen[k] = 1;
-      pool.push(k);
+      (dd === d ? same : other).push(nn + "/" + dd);
     }
     (extras || []).forEach(function (o) { if (o) add(o.n, o.d); });
     [1, 2, 3].forEach(function (o) { add(n + o, d); add(n - o, d); });
-    var guard = 0;
-    while (pool.length < 3 && guard < 90) {
-      var dd = 3 + rnd(7);
-      add(1 + rnd(dd - 1), dd);
-      guard++;
-    }
-    return shuffle([ansKey].concat(shuffle(pool).slice(0, 3)));
+    [d + 1, d - 1].forEach(function (dd) { for (var k = 1; k < dd; k++) add(k, dd); });
+    var chosen = shuffle(same).slice(0, 2);
+    if (chosen.length < 3) chosen = chosen.concat(shuffle(other).slice(0, 3 - chosen.length));
+    return shuffle([n + "/" + d].concat(chosen));
   }
 
   function makeFrac(i) {

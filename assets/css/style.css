@@ -1378,6 +1378,10 @@ html[data-theme="dark"] .toast {
     flex: 0 0 calc(20% - 4px);
   }
 
+  .booths .booth {
+    flex: 0 0 calc(20% - 4px);
+  }
+
   .booth__status {
     display: none;
   }

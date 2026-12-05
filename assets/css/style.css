@@ -531,6 +531,37 @@ main {
   opacity: 0.94;
 }
 
+/* 부스가 열 개가 되면 한 줄에 조금 더 촘촘하게 */
+.booths--dense .booth {
+  overflow: hidden;
+}
+
+@media (min-width: 761px) {
+  .booths--dense .booth__main {
+    padding: 9px 7px 4px;
+  }
+
+  .booths--dense .booth__icon {
+    font-size: 18px;
+  }
+
+  .booths--dense .booth__label {
+    font-size: 10.5px;
+    line-height: 1.28;
+  }
+
+  .booths--dense .booth__status {
+    display: none;
+  }
+
+  .booths--dense .booth__go {
+    margin-bottom: 7px;
+    padding: 4px 9px;
+    font-size: 10px;
+    max-width: calc(100% - 6px);
+  }
+}
+
 /* figures */
 .figures {
   position: absolute;

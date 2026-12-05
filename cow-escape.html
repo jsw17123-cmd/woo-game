@@ -501,7 +501,7 @@ function applyRadii(){
 }
 
 function startPoint(){
-  return { x: FIELD.x0 + FIELD.w/2, y: FIELD.y1 - game.player.r - 5*unit };
+  return { x: FIELD.x0 + FIELD.w/2, y: FIELD.y1 - game.player.r - 26*unit };
 }
 
 function rescale(oldW, oldH){
@@ -1131,6 +1131,8 @@ function resolveCollisions(p){
 function cowSize(c){ return COW_TYPES[c.type].size * 46 * unit; }
 function cowR(c){ return cowSize(c) * 0.31; }
 
+function heroH(){ return heroOf().h * 76 * unit; }
+
 function moveHerd(dt){
   var p = game.player;
   var nodes = game.herd.slice();
@@ -1140,7 +1142,7 @@ function moveHerd(dt){
     var node = nodes[n];
     var nr = cowR(node);
     node.r = nr;
-    var gap = prevR + nr + 4*unit;
+    var gap = (n === 0) ? (heroH() * 0.85 + nr) : (prevR + nr + 5*unit);
     var dx = prevX - node.x, dy = prevY - node.y;
     var d = Math.sqrt(dx*dx + dy*dy) || 0.001;
     var ux = dx/d, uy = dy/d;
@@ -1152,9 +1154,11 @@ function moveHerd(dt){
     node.y += (ty - node.y) * k;
     node.spd = dist(node.x, node.y, ox, oy) / Math.max(dt, 0.001);
     node.phase = (node.phase || 0) + dt * (5 + node.spd / (30 * unit));
-    var sway = Math.sin(game.t * 8 + n * 1.7) * Math.min(2.6*unit, node.spd * 0.02);
-    node.bx = node.x - uy * sway;
-    node.by = node.y + ux * sway;
+    var sideOff = ((n % 2 === 0) ? 1 : -1) * (nr * 1.15);
+    var sway = Math.sin(game.t * 8 + n * 1.7) * Math.min(2.2*unit, node.spd * 0.02);
+    var off = sideOff + sway;
+    node.bx = node.x - uy * off;
+    node.by = node.y + ux * off;
     prevX = node.x; prevY = node.y; prevR = nr;
   }
 
@@ -1508,9 +1512,9 @@ function drawHedge(g, f){
     var cy = horiz ? f.y + f.h / 2 : f.y + f.h * t;
     var r = thick * 0.72 + Math.sin(i * 2.1) * 1.4 * unit;
     g.beginPath(); g.arc(cx, cy, r, 0, TAU);
-    g.fillStyle = (i % 2) ? "#7cc06a" : "#8ccf79";
+    g.fillStyle = (i % 2) ? "#5fae55" : "#71bd60";
     g.fill();
-    g.strokeStyle = "rgba(66,118,58,.35)";
+    g.strokeStyle = "rgba(52,102,46,.4)";
     g.stroke();
   }
   // 잎 하이라이트
@@ -1518,8 +1522,8 @@ function drawHedge(g, f){
     var t2 = (j + 0.5) / count;
     var hx = horiz ? f.x + f.w * t2 : f.x + f.w / 2;
     var hy = horiz ? f.y + f.h / 2 : f.y + f.h * t2;
-    g.globalAlpha = 0.5;
-    g.fillStyle = "#a8dd94";
+    g.globalAlpha = 0.45;
+    g.fillStyle = "#9ed98a";
     g.beginPath(); g.arc(hx - 2*unit, hy - 3*unit, thick * 0.24, 0, TAU); g.fill();
     g.globalAlpha = 1;
   }
@@ -1680,7 +1684,7 @@ function drawCow(g, c){
 function drawHeroState(g){
   var p = game.player;
   var hero = heroOf();
-  var hh = hero.h * 88 * unit;
+  var hh = hero.h * 76 * unit;
   var bob = Math.abs(Math.sin(p.phase)) * 2.6 * unit * Math.min(1, p.spd / (90*unit));
   var tilt = clamp(p.vx / (700*unit), -1, 1) * 0.1;
 

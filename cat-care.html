@@ -133,9 +133,19 @@ main{
   background:linear-gradient(180deg,rgba(185,145,105,.22),rgba(185,145,105,0));
 }
 .rug{
-  position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);width:66%;height:13%;border-radius:50%;z-index:1;
-  background:radial-gradient(ellipse at 50% 32%,#ffeada,#ffd9c2 62%,#f6c6a9);
-  box-shadow:inset 0 0 0 6px rgba(255,255,255,.5),inset 0 0 0 10px rgba(247,190,160,.48),0 10px 18px -14px rgba(150,90,60,.65);
+  position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);width:56%;height:10.5%;border-radius:50%;z-index:1;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 9px,rgba(255,255,255,0) 9px 21px),
+    radial-gradient(ellipse at 50% 30%,#ffe5d4,#ffcdb0 72%);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.45),0 8px 14px -12px rgba(150,90,60,.55);
+}
+
+/* wall picture */
+.pic{
+  position:absolute;right:26%;top:10%;width:11%;max-width:74px;aspect-ratio:4/3;border-radius:8px;z-index:2;
+  background:linear-gradient(160deg,#fffdf8,#fff0df);border:3px solid #fff;
+  box-shadow:0 8px 16px -12px rgba(120,80,50,.85),inset 0 0 0 1px #f0dfcb;
+  display:grid;place-items:center;font-size:clamp(11px,2.4vw,17px);opacity:.95;
 }
 
 /* window */
@@ -173,6 +183,10 @@ body.mode-night .lamp__glow{opacity:1}
 
 /* pet */
 .petwrap{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);width:min(52%,236px);display:flex;flex-direction:column;align-items:center;z-index:12}
+.petwrap::after{
+  content:"";position:absolute;left:50%;bottom:-1.5%;width:72%;height:14px;border-radius:50%;z-index:-2;
+  background:radial-gradient(ellipse at 50% 50%,rgba(140,95,75,.30),rgba(140,95,75,0) 72%);
+}
 .cushion{
   position:absolute;left:50%;bottom:-3%;width:128%;height:28px;border-radius:50%;
   background:radial-gradient(ellipse at 50% 28%,#ffe0ea,#ffb9d1);
@@ -419,6 +433,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
         <span class="window__bar window__bar--h"></span>
       </div>
       <div class="lamp" id="lamp" aria-hidden="true"><span class="lamp__glow"></span><span>💡</span></div>
+      <div class="pic" aria-hidden="true">🐾</div>
       <div class="deco deco--bow" id="deco-bow" aria-hidden="true">🎀</div>
       <div class="deco deco--tower" id="deco-tower" aria-hidden="true">
         <div class="tower">

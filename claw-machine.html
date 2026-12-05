@@ -243,12 +243,11 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
 }
 .shelfItem__art{position:relative; width:100%; aspect-ratio:1/1; display:grid; place-items:center}
 .shelfItem__art img{width:82%; height:82%; object-fit:contain; filter:drop-shadow(0 4px 5px rgba(120,60,110,.14))}
-.shelfItem__q{display:none}
-.shelfItem.is-locked .shelfItem__art::after{
-  content:"?"; position:absolute; right:2px; bottom:0;
+.shelfItem__q{
+  position:absolute; right:2px; bottom:2px; display:none;
   width:17px; height:17px; border-radius:50%;
   background:#efe6f7; color:#b9a5cb; font-size:10px; font-weight:900;
-  display:grid; place-items:center;
+  place-items:center;
 }
 .shelfItem__name{font-size:10.5px; font-weight:900; color:#6f5c7b; letter-spacing:-.02em; line-height:1.15}
 .shelfItem__cnt{font-size:10px; font-weight:900; color:#c07ba0; font-variant-numeric:tabular-nums}
@@ -260,6 +259,7 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
 }
 .shelfItem.is-locked{background:linear-gradient(180deg,#fbf9fd,#f6f2fa); border-color:#efe8f4}
 .shelfItem.is-locked img{filter:grayscale(1) brightness(1.35) opacity(.55)}
+.shelfItem.is-locked .shelfItem__q{display:grid}
 
 .shelfItem.is-locked .shelfItem__cnt{visibility:hidden}
 .shelfItem.is-new{border-color:#ffc2da; background:linear-gradient(180deg,#fff,#fff0f7)}

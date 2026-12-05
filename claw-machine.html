@@ -697,12 +697,12 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
 
   function drawCharPlush(c, type) {
     plushBase(c, type.tint, type.edge);
-    circ(c, 0, 0, 26.5, "rgba(255,255,255,.9)");
+    circ(c, 0, 0, 28, "rgba(255,255,255,.92)");
     var img = images[type.id];
     if (img && img.complete && img.naturalWidth) {
       c.save();
-      c.beginPath(); c.arc(0, 0, 26.5, 0, Math.PI * 2); c.clip();
-      var s = Math.min(50 / img.naturalWidth, 50 / img.naturalHeight);
+      c.beginPath(); c.arc(0, 0, 28, 0, Math.PI * 2); c.clip();
+      var s = Math.min(54 / img.naturalWidth, 54 / img.naturalHeight);
       var w = img.naturalWidth * s, h = img.naturalHeight * s;
       c.drawImage(img, -w / 2, -h / 2 + 1, w, h);
       c.restore();
@@ -898,21 +898,21 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
   /* ==========================================================
      8. 인형 무리 (물리)
      ========================================================== */
-  function baseR() { return clamp(M.w * 0.068, 20, 34); }
+  function baseR() { return clamp(M.w * 0.078, 22, 42); }
 
   function fillPile() {
     if (held) return;
     plushies = [];
     var ids = TYPES.map(function (t) { return t.id; });
-    // 12종 + 4개 더 = 16개
-    ["rabbit", "chick", "bear", "star"].forEach(function (id) { ids.push(id); });
+    // 12종 + 6개 더 = 18개
+    ["rabbit", "chick", "bear", "star", "cow", "penguin"].forEach(function (id) { ids.push(id); });
     // 섞기
     for (var i = ids.length - 1; i > 0; i--) {
       var j = Math.floor(rnd() * (i + 1));
       var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
     }
     var r = baseR();
-    var x0 = M.chuteX1 + r * 1.1;
+    var x0 = M.chuteX1 + r * 1.05;
     var x1 = M.w - r - 2;
     var perRow = Math.max(2, Math.floor((x1 - x0) / (r * 1.92)));
     var idx = 0;
@@ -1380,21 +1380,21 @@ main{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:colum
       ctx.rotate(-side * openA);
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(side * 7 * u, 9 * u, side * 3.4 * u, 19 * u);
+      ctx.quadraticCurveTo(side * 8 * u, 10 * u, side * 3.6 * u, 22 * u);
       ctx.lineCap = "round";
-      ctx.lineWidth = 5.2 * u;
-      ctx.strokeStyle = "#b9c6dc";
+      ctx.lineWidth = 6.4 * u;
+      ctx.strokeStyle = "#8fa3c0";
       ctx.stroke();
-      ctx.lineWidth = 3.2 * u;
-      ctx.strokeStyle = "#f6f9ff";
+      ctx.lineWidth = 4.2 * u;
+      ctx.strokeStyle = "#eef4ff";
       ctx.stroke();
       // 발끝 고무
       ctx.beginPath();
-      ctx.arc(side * 3.4 * u, 19 * u, 2.6 * u, 0, Math.PI * 2);
+      ctx.arc(side * 3.6 * u, 22 * u, 3 * u, 0, Math.PI * 2);
       ctx.fillStyle = "#ff9cc0";
       ctx.fill();
-      ctx.strokeStyle = "#e77ba5";
-      ctx.lineWidth = 1 * u;
+      ctx.strokeStyle = "#d9648f";
+      ctx.lineWidth = 1.2 * u;
       ctx.stroke();
       ctx.restore();
     });

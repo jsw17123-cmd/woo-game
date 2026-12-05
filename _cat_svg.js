@@ -1,15 +1,15 @@
 /* ===== 아리 10단계 성장 SVG (cat-care.html 전용) ===== */
 var CAT_STAGES = [
-  { name: "꼬마 아기 냥이", need: 0,   s: 0.58, hy: 114, hrx: 62, hry: 54, bt: 160, bw: 36, ear: 1.42, cheek: 0,  ruff: 0,  crest: 0, tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: [] },
-  { name: "몽글 솜뭉치",   need: 20,  s: 0.66, hy: 110, hrx: 61, hry: 53, bt: 155, bw: 42, ear: 1.32, cheek: 4,  ruff: 0,  crest: 0, tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: ["bow"] },
+  { name: "꼬마 아기 냥이", need: 0,   s: 0.54, hy: 116, hrx: 64, hry: 56, bt: 170, bw: 40, ear: 1.44, cheek: 0,  ruff: 0,  crest: 0, tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: [] },
+  { name: "몽글 솜뭉치",   need: 20,  s: 0.62, hy: 112, hrx: 62, hry: 54, bt: 164, bw: 45, ear: 1.34, cheek: 4,  ruff: 0,  crest: 0, tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: ["bow"] },
   { name: "호기심 냥이",   need: 50,  s: 0.74, hy: 106, hrx: 59, hry: 52, bt: 150, bw: 47, ear: 1.20, cheek: 7,  ruff: 6,  crest: 0, tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
   { name: "씩씩 발바닥",   need: 90,  s: 0.82, hy: 102, hrx: 57, hry: 51, bt: 145, bw: 51, ear: 1.14, cheek: 8,  ruff: 8,  crest: 0, tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
   { name: "반짝 눈망울",   need: 140, s: 0.90, hy: 99,  hrx: 55, hry: 49, bt: 140, bw: 54, ear: 1.08, cheek: 10, ruff: 12, crest: 4, tail: "up",    stripe: 2, eye: "bright", pose: "sit",  acc: ["bell", "scarf"] },
   { name: "은빛 수염",     need: 200, s: 0.97, hy: 96,  hrx: 53, hry: 48, bt: 134, bw: 60, ear: 1.04, cheek: 12, ruff: 16, crest: 6, tail: "up",    stripe: 3, eye: "bright", pose: "tall", acc: ["scarf"] },
   { name: "달빛 사냥꾼",   need: 270, s: 1.04, hy: 93,  hrx: 52, hry: 47, bt: 128, bw: 64, ear: 1.22, cheek: 14, ruff: 20, crest: 9, tail: "up",    stripe: 3, eye: "hunter", pose: "tall", acc: ["scarf", "moon"] },
   { name: "별빛 털복숭이", need: 350, s: 1.10, hy: 90,  hrx: 51, hry: 46, bt: 123, bw: 68, ear: 1.16, cheek: 16, ruff: 24, crest: 11, tail: "plume", stripe: 3, eye: "bright", pose: "tall", acc: ["cape", "moon"] },
-  { name: "은하 왕관냥",   need: 440, s: 1.15, hy: 88,  hrx: 50, hry: 45, bt: 119, bw: 71, ear: 1.24, cheek: 18, ruff: 28, crest: 13, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "crown"], aura: true },
-  { name: "전설의 대장냥", need: 540, s: 1.20, hy: 86,  hrx: 49, hry: 44, bt: 115, bw: 74, ear: 1.30, cheek: 20, ruff: 32, crest: 15, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "crown", "wings", "halo"], aura: true }
+  { name: "은하 왕관냥",   need: 440, s: 1.20, hy: 88,  hrx: 50, hry: 45, bt: 119, bw: 71, ear: 1.24, cheek: 18, ruff: 28, crest: 13, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "crown"], aura: true },
+  { name: "전설의 대장냥", need: 540, s: 1.24, hy: 86,  hrx: 49, hry: 44, bt: 115, bw: 74, ear: 1.30, cheek: 20, ruff: 32, crest: 15, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "crown", "wings", "halo"], aura: true }
 ];
 
 function catSVG(idx) {
@@ -17,7 +17,7 @@ function catSVG(idx) {
   var c = CAT_STAGES[idx];
   var u = "c" + idx + "-";
   var out = [];
-  out.push('<svg class="pet__img" id="petImg" viewBox="-10 -34 260 274" role="img" aria-label="' + c.name + ' 아리" xmlns="http://www.w3.org/2000/svg">');
+  out.push('<svg class="pet__img" id="petImg" viewBox="-14 -42 270 282" role="img" aria-label="' + c.name + ' 아리" xmlns="http://www.w3.org/2000/svg">');
   out.push(catDefs(u, c));
   out.push('<g transform="translate(120 222) scale(' + c.s + ') translate(-120 -222)">');
   if (c.aura) out.push(aura(c, u));
@@ -103,13 +103,14 @@ function wings(c, u) {
 
 function cape(c, u) {
   var bw = c.bw, bt = c.bt, gy = 222;
-  return '<path d="M ' + (120 - bw * 0.90) + ' ' + (bt + 6) +
-    ' C ' + (120 - bw * 1.42) + ' ' + (bt + 46) + ' ' + (120 - bw * 1.54) + ' ' + (gy - 44) + ' ' + (120 - bw * 1.36) + ' ' + (gy + 2) +
-    ' Q 120 ' + (gy + 18) + ' ' + (120 + bw * 1.36) + ' ' + (gy + 2) +
-    ' C ' + (120 + bw * 1.54) + ' ' + (gy - 44) + ' ' + (120 + bw * 1.42) + ' ' + (bt + 46) + ' ' + (120 + bw * 0.90) + ' ' + (bt + 6) + ' Z"' +
+  return '<path d="M ' + (120 - bw * 0.92) + ' ' + (bt + 4) +
+    ' C ' + (120 - bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 - bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 - bw * 1.42) + ' ' + (gy + 4) +
+    ' Q 120 ' + (gy + 22) + ' ' + (120 + bw * 1.42) + ' ' + (gy + 4) +
+    ' C ' + (120 + bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 + bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 + bw * 0.92) + ' ' + (bt + 4) + ' Z"' +
     ' fill="url(#' + u + 'cape)" stroke="#8f85c9" stroke-width="2.6" stroke-linejoin="round"/>' +
-    '<path d="M ' + (120 - bw * 1.30) + ' ' + (gy - 12) + ' Q 120 ' + (gy + 4) + ' ' + (120 + bw * 1.30) + ' ' + (gy - 12) + '" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>' +
-    '<path d="M ' + (120 - bw * 0.95) + ' ' + (bt + 36) + ' l 4 4 -4 4 -4 -4 Z M ' + (120 + bw * 0.95) + ' ' + (bt + 36) + ' l 4 4 -4 4 -4 -4 Z" fill="#fff" opacity=".9"/>';
+    '<path d="M ' + (120 - bw * 1.34) + ' ' + (gy - 10) + ' Q 120 ' + (gy + 8) + ' ' + (120 + bw * 1.34) + ' ' + (gy - 10) + '" fill="none" stroke="#fff" stroke-width="3.4" opacity=".9"/>' +
+    '<path d="M ' + (120 - bw * 1.02) + ' ' + (bt + 34) + ' l 4.4 4.4 -4.4 4.4 -4.4 -4.4 Z M ' + (120 + bw * 1.02) + ' ' + (bt + 34) + ' l 4.4 4.4 -4.4 4.4 -4.4 -4.4 Z" fill="#fff" opacity=".95"/>' +
+    '<circle cx="120" cy="' + (bt + 16) + '" r="5" fill="url(#' + u + 'gold)" stroke="#b17a12" stroke-width="1.6"/>';
 }
 
 function tail(c, u) {
@@ -124,7 +125,7 @@ function tail(c, u) {
   var out = '<g class="catTail">';
   out += '<path d="' + t.d + '" fill="none" stroke="#4a414b" stroke-width="' + t.w + '" stroke-linecap="round"/>';
   out += '<path d="' + t.d + '" fill="none" stroke="url(#' + u + 'body)" stroke-width="' + (t.w - 6) + '" stroke-linecap="round"/>';
-  if (c.stripe >= 2) out += '<path d="' + t.d + '" fill="none" stroke="#5b5460" stroke-width="' + (t.w - 6) + '" stroke-linecap="butt" stroke-dasharray="5 12" opacity=".82"/>';
+  if (c.stripe >= 2) out += '<path d="' + t.d + '" fill="none" stroke="#5b5460" stroke-width="' + (t.w - 6) + '" stroke-linecap="butt" stroke-dasharray="6 9" opacity=".92"/>';
   out += '<path d="' + t.d + '" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".38" transform="translate(-2.5,-3)"/>';
   out += '</g>';
   return out;
@@ -170,6 +171,14 @@ function stripesBody(c, u) {
 function legs(c, u) {
   var bw = c.bw, gy = 222, bt = c.bt, bh = gy - bt;
   var out = "";
+  if (c.pose === "baby") {
+    [-1, 1].forEach(function (d) {
+      var x = 120 + d * bw * 0.30;
+      out += '<ellipse cx="' + x + '" cy="' + (gy - 7) + '" rx="' + (bw * 0.24) + '" ry="' + (bw * 0.18) + '" fill="#fdfbf8" stroke="#4a414b" stroke-width="2.4"/>';
+      out += '<path d="M ' + (x - 3) + ' ' + (gy - 12) + ' v4 M ' + (x + 3) + ' ' + (gy - 12) + ' v4" stroke="#cabfb7" stroke-width="1.4" stroke-linecap="round"/>';
+    });
+    return out;
+  }
   [-1, 1].forEach(function (d) {
     out += '<ellipse cx="' + (120 + d * bw * 0.68) + '" cy="' + (gy - 5) + '" rx="' + (bw * 0.36) + '" ry="11.5" fill="url(#' + u + 'body)" stroke="#4a414b" stroke-width="2.8"/>';
     out += '<path d="M ' + (120 + d * bw * 0.62) + ' ' + (gy - 10) + ' h ' + (d * bw * 0.11) + ' M ' + (120 + d * bw * 0.70) + ' ' + (gy - 10) + ' h ' + (d * bw * 0.10) + '" stroke="#c5bab1" stroke-width="1.5" stroke-linecap="round"/>';

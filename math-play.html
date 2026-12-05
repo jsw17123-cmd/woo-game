@@ -88,6 +88,10 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
   overflow-y:auto; overscroll-behavior:contain;
 }
 .screen.play{overflow:hidden}
+.screen.play > .hud{margin-top:auto}
+.screen.play > .choices{margin-bottom:auto}
+.screen.start > .heroCard{margin-top:auto}
+.screen.start > .tip{margin-bottom:auto}
 
 /* ── start screen ── */
 .heroCard{
@@ -138,7 +142,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
 .stage__score{font-size:10px; font-weight:800; color:#a08caf; font-variant-numeric:tabular-nums}
 .stage.is-on{border-color:var(--c,#ffb2cc); background:linear-gradient(120deg,#fff,var(--tint,#fff0f6))}
 .stage.is-on::after{
-  content:"선택"; position:absolute; right:-6px; top:-7px; background:var(--c,#ffb2cc); color:#fff;
+  content:"선택"; position:absolute; left:10px; top:-7px; background:var(--c,#ffb2cc); color:#fff;
   font-size:9px; font-weight:900; border-radius:999px; padding:2px 7px; box-shadow:0 4px 10px -6px rgba(90,50,90,.8)
 }
 .stage.is-clear .ico{box-shadow:inset 0 0 0 2px #ffe7a3}
@@ -1089,6 +1093,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto; di
       el.nextBtn.removeAttribute("data-next");
     }
     el.againBtn.textContent = stars >= 1 ? "🔁 이 단계 다시 하기" : "🔁 다시 도전!";
+    el.againBtn.className = next ? "btn ghost" : "btn primary";
     showScreen("end");
     if (stars >= 2) { sfxWin(); confetti(stars === 3 ? 70 : 34); }
   }

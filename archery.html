@@ -703,7 +703,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     L.charW = Math.round(L.charH * 0.68);
     L.charX = Math.round(w * 0.03);
     L.rib = Math.round(clamp(L.charH * 0.30, 24, 52));
-    L.bow.x = Math.round(L.charX + L.charW + L.rib * 0.5);
+    L.bow.x = Math.round(L.charX + L.charW + L.rib * 0.34);
     L.bow.y = Math.round(L.groundY - L.charH * 0.52);
     L.arrowLen = Math.round(L.rib * 1.55);
     L.maxPull = Math.round(clamp(Math.min(w, h) * 0.42, 70, 190));
@@ -823,7 +823,9 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     ctx.clearRect(0, 0, w, h);
     drawSky(w, h);
     drawHills(w, h);
+    drawTrees(w, h);
     drawGround(w, h);
+    drawBunting(w, h);
     if (S.windAccel) drawWindFlag();
     drawBalloons();
     drawTarget();
@@ -928,6 +930,59 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     }
   }
 
+  function drawTrees(w, h) {
+    var gy = L.groundY;
+    var base = gy - h * 0.045;
+    var spots = [[0.33, 0.9], [0.47, 0.62], [0.93, 0.78]];
+    for (var i = 0; i < spots.length; i++) {
+      var x = w * spots[i][0];
+      var s = clamp(h * 0.075 * spots[i][1], 16, 66);
+      ctx.fillStyle = "#b7e2c4";
+      ctx.fillRect(x - s * 0.09, base + s * 0.25, s * 0.18, s * 0.8);
+      ctx.fillStyle = "#a6dcb6";
+      ctx.beginPath();
+      ctx.arc(x, base, s * 0.52, 0, TAU);
+      ctx.arc(x - s * 0.42, base + s * 0.26, s * 0.36, 0, TAU);
+      ctx.arc(x + s * 0.42, base + s * 0.22, s * 0.34, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function drawBunting(w, h) {
+    var y0 = h * 0.055, sag = h * 0.03;
+    var n = Math.max(7, Math.min(14, Math.round(w / 62)));
+    var cols = ["#ffb2cc", "#ffd46e", "#8fe3c6", "#9fd4ff", "#c9b4ff"];
+    ctx.save();
+    ctx.strokeStyle = "rgba(176,150,164,.45)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (var i = 0; i <= 24; i++) {
+      var t = i / 24;
+      var x = t * w;
+      var y = y0 + Math.sin(Math.PI * t) * sag;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (var k = 0; k < n; k++) {
+      var tk = (k + 0.5) / n;
+      var fx = tk * w;
+      var fy = y0 + Math.sin(Math.PI * tk) * sag;
+      var fw = clamp(w * 0.026, 9, 18);
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(Math.sin(S.t * 1.5 + k * 0.8) * 0.06);
+      ctx.fillStyle = cols[k % cols.length];
+      ctx.beginPath();
+      ctx.moveTo(-fw / 2, 0);
+      ctx.lineTo(fw / 2, 0);
+      ctx.lineTo(0, fw * 1.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function drawWindFlag() {
     var x = L.windFlagX, y = L.groundY;
     var poleH = Math.round(clamp(L.H * 0.12, 44, 96));
@@ -987,8 +1042,8 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto; di
     ctx.restore();
 
     var rings = golden
-      ? [["#fff4d0", 1], ["#ffd470", 0.68], ["#ffb02e", 0.40], ["#ffe98a", 0.16]]
-      : [["#fff5e9", 1], ["#ffc9d8", 0.68], ["#ff92b4", 0.40], ["#ff5f8e", 0.16]];
+      ? [["#ffeec2", 1], ["#ffd470", 0.68], ["#ffb02e", 0.40], ["#ffe98a", 0.16]]
+      : [["#ffdde7", 1], ["#ffbfd2", 0.68], ["#ff8db0", 0.40], ["#ff5f8e", 0.16]];
     for (var i = 0; i < rings.length; i++) {
       ctx.fillStyle = rings[i][0];
       ctx.beginPath();

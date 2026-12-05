@@ -1797,12 +1797,6 @@ function sparkleFx(c) {
   function boot() {
     load();
     applyDecay();
-    var _q = null;
-    try { _q = new URLSearchParams(location.search); } catch (e) {}
-    if (_q && _q.has("stage")) {
-      var _n = clamp(parseInt(_q.get("stage"), 10) || 1, 1, CAT_STAGES.length);
-      state.xp = CAT_STAGES[_n - 1].need;
-    }
     lastStage = stageIndex();
     render();
     renderShop();

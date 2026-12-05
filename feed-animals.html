@@ -181,7 +181,7 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
   transition:transform .1s, border-color .15s, background .15s;
 }
 .food:active{transform:scale(.94)}
-.food .em{font-size:22px; line-height:1.05}
+.food .em{display:block; width:26px; height:26px; object-fit:contain}
 .food .nm{font-size:9.5px; font-weight:850; color:#7a6b7d; letter-spacing:-.02em}
 .food.is-on{
   border-color:#ffc44d; background:linear-gradient(165deg,#fffaf0,#ffefc9);
@@ -347,12 +347,42 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
   ];
 
   var FOODS = [
-    { id: "carrot", emoji: "🥕", name: "당근" },
-    { id: "fish", emoji: "🐟", name: "생선" },
-    { id: "bone", emoji: "🦴", name: "뼈다귀" },
-    { id: "banana", emoji: "🍌", name: "바나나" },
-    { id: "bamboo", emoji: "🎋", name: "대나무" },
-    { id: "honey", emoji: "🍯", name: "꿀단지" }
+    { id: "carrot", emoji: "🥕", name: "당근", art: svg(
+      '<path d="M26 16 C34 18 42 26 34 50 C32 56 28 56 26 50 C18 26 20 18 26 16Z" fill="#ffb066" stroke="#f09a45" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M25 28 l8 3 M24 36 l7 3 M25 44 l6 2" stroke="#f09a45" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M26 16 C22 8 15 5 10 8 C15 15 20 17 26 16Z" fill="#9ede78" stroke="#79c157" stroke-width="1.6"/>' +
+      '<path d="M26 16 C31 7 39 5 45 8 C40 15 33 17 26 16Z" fill="#b0e78e" stroke="#79c157" stroke-width="1.6"/>'
+    ) },
+    { id: "fish", emoji: "🐟", name: "생선", art: svg(
+      '<path d="M12 30 C18 17 36 15 44 23 C47 26 47 34 44 37 C36 45 18 43 12 30Z" fill="#b3e0ff" stroke="#7cc0ea" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M44 30 L58 20 L55 30 L58 40 Z" fill="#95cef0" stroke="#7cc0ea" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="23" cy="27" r="2.6" fill="#42606f"/>' +
+      '<path d="M30 34 q6 3 11 -1" stroke="#6fa9d8" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    ) },
+    { id: "bone", emoji: "🦴", name: "뼈다귀", art: svg(
+      '<rect x="15" y="26" width="30" height="9" rx="4.5" fill="#fffaf0" stroke="#e3d3bd" stroke-width="2"/>' +
+      '<circle cx="17" cy="24" r="5.4" fill="#fffaf0" stroke="#e3d3bd" stroke-width="2"/>' +
+      '<circle cx="17" cy="37" r="5.4" fill="#fffaf0" stroke="#e3d3bd" stroke-width="2"/>' +
+      '<circle cx="43" cy="24" r="5.4" fill="#fffaf0" stroke="#e3d3bd" stroke-width="2"/>' +
+      '<circle cx="43" cy="37" r="5.4" fill="#fffaf0" stroke="#e3d3bd" stroke-width="2"/>'
+    ) },
+    { id: "banana", emoji: "🍌", name: "바나나", art: svg(
+      '<path d="M14 16 C12 36 24 50 44 48 C49 47 51 43 48 41 C30 43 23 32 25 16 C25 11 15 11 14 16Z" fill="#ffe27a" stroke="#efc53c" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M15 17 q5 4 10 0" stroke="#dfb32c" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M45 45 q4 -1 4 -4" stroke="#dfb32c" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    ) },
+    { id: "bamboo", emoji: "🎋", name: "대나무", art: svg(
+      '<rect x="21" y="15" width="8" height="40" rx="4" fill="#b0e78e" stroke="#84c46a" stroke-width="2"/>' +
+      '<rect x="33" y="21" width="7" height="34" rx="3.5" fill="#c6efae" stroke="#84c46a" stroke-width="2"/>' +
+      '<path d="M21 26 h8 M21 36 h8 M21 46 h8 M33 31 h7 M33 41 h7" stroke="#84c46a" stroke-width="2"/>' +
+      '<path d="M25 15 q-2 -9 -10 -10 q1 9 10 10z" fill="#9ede78" stroke="#84c46a" stroke-width="1.5"/>' +
+      '<path d="M36 21 q2 -8 10 -9 q-1 9 -10 9z" fill="#9ede78" stroke="#84c46a" stroke-width="1.5"/>'
+    ) },
+    { id: "honey", emoji: "🍯", name: "꿀단지", art: svg(
+      '<path d="M18 26 h24 v20 a7 7 0 0 1 -7 7 h-10 a7 7 0 0 1 -7 -7 z" fill="#ffd98a" stroke="#e8b35c" stroke-width="2"/>' +
+      '<rect x="15" y="18" width="30" height="9" rx="4.5" fill="#f7c96b" stroke="#e8b35c" stroke-width="2"/>' +
+      '<path d="M24 40 q6 5 12 0" stroke="#e0a445" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    ) }
   ];
 
   function svg(inner) {
@@ -894,14 +924,19 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     g.quadraticCurveTo(x, y, x + r, y);
     g.closePath();
   }
-  var EMOJI_FONT = '600 %spx "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji",sans-serif';
-  function emoji(g, ch, x, y, size, rot) {
+  function heartPath(g, size, color) {
+    var k = size / 22;
     g.save();
-    g.translate(x, y);
-    if (rot) g.rotate(rot);
-    g.font = EMOJI_FONT.replace("%s", String(size));
-    g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(ch, 0, 0);
+    g.scale(k, k);
+    g.beginPath();
+    g.moveTo(0, 9);
+    g.bezierCurveTo(-11, -2, -13, -13, -5.5, -13);
+    g.bezierCurveTo(-2.5, -13, 0, -10, 0, -8);
+    g.bezierCurveTo(0, -10, 2.5, -13, 5.5, -13);
+    g.bezierCurveTo(13, -13, 11, -2, 0, 9);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
     g.restore();
   }
   function label(g, text, x, y, size, color, weight) {
@@ -981,8 +1016,11 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     ctx.fill();
     ctx.strokeStyle = "rgba(255,196,90,.85)"; ctx.lineWidth = 2.4; ctx.stroke();
     ctx.restore();
-    var foodEmoji = foodEmojiOf(a.def.food);
-    emoji(ctx, foodEmoji, a.x, by, s * 0.22);
+    var fa = IMG["food-" + a.def.food];
+    if (fa && fa.complete && fa.naturalWidth) {
+      var fsz = s * 0.27;
+      ctx.drawImage(fa, a.x - fsz / 2, by - fsz / 2, fsz, fsz);
+    }
 
     // 이름표
     ctx.save();
@@ -1052,8 +1090,9 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     ctx.beginPath(); ctx.moveTo(-16, 2); ctx.lineTo(-8, 18); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(2, 2); ctx.lineTo(6, 18); ctx.stroke();
     ctx.restore();
-    emoji(ctx, "🥕", b.x - 4, b.y + 6, 16, -0.3);
-    emoji(ctx, "🐟", b.x + 12, b.y + 6, 15, 0.2);
+    var ci = IMG["food-carrot"], fi = IMG["food-fish"];
+    if (ci && ci.complete && ci.naturalWidth) ctx.drawImage(ci, b.x - 12, b.y - 2, 15, 15);
+    if (fi && fi.complete && fi.naturalWidth) ctx.drawImage(fi, b.x + 4, b.y - 3, 15, 15);
 
     if (R.heroSay > 0 && R.heroText) {
       var size = 19;
@@ -1083,7 +1122,13 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
     ctx.beginPath();
     ctx.ellipse(f.x, gh, 13 * h, 4.5 * h, 0, 0, Math.PI * 2);
     ctx.fill();
-    emoji(ctx, fo.emoji, f.x, f.y, f.size || 34, f.rot);
+    var fimg = IMG["food-" + fo.id];
+    var fsz2 = f.size || 34;
+    if (fimg && fimg.complete && fimg.naturalWidth) {
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.drawImage(fimg, -fsz2 / 2, -fsz2 / 2, fsz2, fsz2);
+    }
     ctx.restore();
   }
 
@@ -1114,7 +1159,11 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
       var p = R.parts[i];
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.maxLife));
-      if (p.kind === "heart") emoji(ctx, p.ch, p.x, p.y, p.size, p.rot);
+      if (p.kind === "heart") {
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        heartPath(ctx, p.size, p.color || "#ff8fb4");
+      }
       else if (p.kind === "petal") {
         ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.fillStyle = p.color;
@@ -1138,10 +1187,10 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
      ========================================================== */
   function addHeart(x, y) {
     R.parts.push({
-      kind: "heart", ch: ["💕", "💗", "💖"][Math.floor(Math.random() * 3)],
+      kind: "heart", color: ["#ff8fb4", "#ff9fc4", "#ffb3d1"][Math.floor(Math.random() * 3)],
       x: x + (Math.random() - 0.5) * 40, y: y,
       vx: (Math.random() - 0.5) * 40, vy: -70 - Math.random() * 50,
-      life: 1.1, maxLife: 1.1, size: 20 + Math.random() * 10, rot: 0
+      life: 1.1, maxLife: 1.1, size: 18 + Math.random() * 12, rot: (Math.random() - 0.5) * 0.5
     });
   }
   function addPetal(x, y, n) {
@@ -1174,8 +1223,8 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
      13. 게임 진행
      ========================================================== */
   function foodEmojiOf(id) {
-    for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i].emoji;
-    return "🍚";
+    for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i].art;
+    return "";
   }
   function foodNameOf(id) {
     for (var i = 0; i < FOODS.length; i++) if (FOODS[i].id === id) return FOODS[i].name;
@@ -1245,8 +1294,9 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
         b.setAttribute("aria-pressed", S.food === idx ? "true" : "false");
         b.setAttribute("aria-label", FOODS[idx].name + " 고르기");
         b.setAttribute("data-i", String(idx));
-        var em = document.createElement("span");
-        em.className = "em"; em.textContent = FOODS[idx].emoji; em.setAttribute("aria-hidden", "true");
+        var em = document.createElement("img");
+        em.className = "em"; em.src = FOODS[idx].art; em.alt = ""; em.setAttribute("aria-hidden", "true");
+        em.width = 26; em.height = 26;
         var nm = document.createElement("span");
         nm.className = "nm"; nm.textContent = FOODS[idx].name;
         b.appendChild(em); b.appendChild(nm);
@@ -1612,6 +1662,10 @@ main{flex:1 1 auto; min-height:0; width:100%; max-width:820px; margin:0 auto; di
   function preloadImages() {
     var k;
     for (k in ART) { if (!IMG[k]) { IMG[k] = new Image(); IMG[k].src = ART[k]; } }
+    for (k = 0; k < FOODS.length; k++) {
+      var fk = "food-" + FOODS[k].id;
+      if (!IMG[fk]) { IMG[fk] = new Image(); IMG[fk].src = FOODS[k].art; }
+    }
     for (k = 0; k < HEROES.length; k++) {
       var id = HEROES[k].id;
       if (!IMG[id]) { IMG[id] = new Image(); IMG[id].src = HEROES[k].img; }

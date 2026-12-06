@@ -536,39 +536,15 @@ main {
   overflow: hidden;
 }
 
-/* 부스가 아홉 개면 좁은 데스크톱에서 여섯씩 두 줄로 나누어 겹치지 않게 */
-@media (min-width: 761px) and (max-width: 1150px) {
-  .booths--nine {
+/* 부스가 열 개면 다섯씩 두 줄로 나누어 겹치지 않게 */
+@media (min-width: 761px) {
+  .booths--dense {
     flex-wrap: wrap;
-    row-gap: 7px;
+    row-gap: 8px;
   }
 
-  .booths--nine .booth {
-    flex: 0 0 calc((100% - 45px) / 6);
-  }
-
-  .booths--nine .booth__main {
-    padding: 9px 7px 4px;
-  }
-
-  .booths--nine .booth__icon {
-    font-size: 18px;
-  }
-
-  .booths--nine .booth__label {
-    font-size: 10.5px;
-    line-height: 1.28;
-  }
-
-  .booths--nine .booth__status {
-    display: none;
-  }
-
-  .booths--nine .booth__go {
-    margin-bottom: 7px;
-    padding: 4px 9px;
-    font-size: 10px;
-    max-width: calc(100% - 6px);
+  .booths--dense .booth {
+    flex: 0 0 calc((100% - 36px) / 5);
   }
 }
 

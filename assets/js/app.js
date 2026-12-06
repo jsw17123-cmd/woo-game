@@ -13,6 +13,7 @@
   var SCHOOL_URL = "./school-life.html";
   var CUBE_URL = "./cube-puzzle.html";
   var RACE_URL = "./racing.html";
+  var CHEF_URL = "./chef.html";
 
   var PEOPLE = {
     eunwoo: {
@@ -308,6 +309,32 @@
         ["3", "별 코인과 ⚡ 부스터를 모아 결승선까지 달려요."]
       ],
       cta: "▶ 바로 플레이"
+    },
+    {
+      id: "chef",
+      kind: "game",
+      title: "몽글 요리사",
+      emoji: ["🍳", "🍔", "🍰"],
+      badge: "PLAY",
+      desc: "손님이 부른 순서대로 재료를 차곡차곡 쌓아 몽글 버거와 생크림 케이크를 만들어요. 다섯 단계를 지나 요리사 대회까지, 틀려도 벌 없이 다시 쌓으면 돼요.",
+      chips: ["단계 5개", "메뉴 2가지", "무료"],
+      href: CHEF_URL,
+      status: "지금 바로 플레이",
+      role: "새로 열린 게임",
+      panelTag:
+        "토끼·곰돌이·펭귄과 성우·은우·아리 친구가 찾아와 주문을 불러요. 주문 말풍선을 보고 아랫층부터 재료를 눌러 접시에 쌓은 뒤 🔔 서빙하기를 누르면 돼요. 틀리면 어느 층이 다른지 알려 주고, ↩️ 빼기로 한 층씩 되돌릴 수 있어요.",
+      stats: [
+        ["단계", "5개"],
+        ["메뉴", "버거 · 케이크"],
+        ["층수", "3~6층"],
+        ["이용료", "무료"]
+      ],
+      items: [
+        ["1", "손님의 주문 말풍선을 아래부터 확인해요."],
+        ["2", "재료 트레이를 눌러 접시에 한 층씩 쌓아요."],
+        ["3", "🔔 서빙하기로 똑같이 만들면 코인과 콤보를 받아요."]
+      ],
+      cta: "▶ 바로 플레이"
     }
   ];
 
@@ -374,6 +401,13 @@
       label: "몽글 카트 레이싱",
       status: "지금 바로 입장",
       link: RACE_URL
+    },
+    {
+      id: "chef",
+      icon: "🍳",
+      label: "몽글 요리사",
+      status: "지금 바로 입장",
+      link: CHEF_URL
     }
   ];
 
@@ -469,7 +503,6 @@
     host.textContent = "";
     host.classList.toggle("booths--dense", BOOTHS.length >= 10);
     host.classList.toggle("booths--wide", BOOTHS.length > 10);
-    host.classList.toggle("booths--nine", BOOTHS.length === 9);
     var scene = $(".scene");
     if (scene) scene.classList.toggle("scene--tall", BOOTHS.length > 10);
     BOOTHS.forEach(function (b) {

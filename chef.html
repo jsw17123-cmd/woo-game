@@ -230,7 +230,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 
 /* 접시 · 요리사 */
 .counter{
-  position:relative; height:214px; margin:4px -11px 0; overflow:hidden;
+  position:relative; height:clamp(206px, 29dvh, 292px); margin:4px -11px 0; overflow:hidden;
 }
 .counter::before{
   content:""; position:absolute; inset:0;
@@ -345,7 +345,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 }
 .ing:active{transform:translateY(2px) scale(.97)}
 .ing__prev{width:34px; height:16px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:1px}
-.ing__prev .layer{animation:none; height:5px !important; width:92% !important; border-radius:3px; box-shadow:none}
+.ing__prev .layer{animation:none; height:5px !important; width:92% !important; border-radius:3px; box-shadow:0 0 0 1px rgba(150,120,140,.16)}
 .ing__name{font-size:10.5px; font-weight:850; color:#6f5b68; letter-spacing:-.03em; white-space:nowrap}
 .ing__key{display:none}
 
@@ -409,7 +409,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   .act--go{font-size:12.5px}
 }
 @media (min-width:761px){
-  .counter{height:232px}
+  .counter{height:clamp(232px, 27dvh, 300px)}
   .diner{min-height:104px}
   .customer{width:86px}
   .customer__face{width:72px; height:72px}

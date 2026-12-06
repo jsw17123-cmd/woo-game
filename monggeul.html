@@ -819,15 +819,20 @@ function artBack(g, r, lv, t){
     g.globalAlpha = 1;
     // 황금 날개 (깃털 세장)
     for (var w2=-1; w2<=1; w2+=2){
-      var feather = [[0.95,-0.3,0.3,0.15,-0.7],[1.02,-0.04,0.33,0.16,-0.12],[0.92,0.2,0.27,0.14,0.42]];
+      var feather = [[0.86,-0.3,0.15,0.3,-0.42],[0.98,-0.02,0.14,0.31,-0.1],[0.9,0.26,0.13,0.26,0.34]];
       for (var f4=0; f4<feather.length; f4++){
         var fw = feather[f4];
-        var wg = g.createLinearGradient(w2*r*fw[0], -r*0.6, w2*r*fw[0], r*0.5);
-        wg.addColorStop(0, 'rgba(255,255,255,.96)');
-        wg.addColorStop(1, 'rgba(255,226,150,.92)');
+        var wg = g.createLinearGradient(0, -r*0.6, 0, r*0.6);
+        wg.addColorStop(0, 'rgba(255,255,255,.98)');
+        wg.addColorStop(1, 'rgba(255,222,140,.95)');
         g.fillStyle = wg;
-        g.strokeStyle = 'rgba(220,176,80,.6)'; g.lineWidth = Math.max(1, r*0.022);
+        g.strokeStyle = 'rgba(214,168,70,.65)'; g.lineWidth = Math.max(1, r*0.022);
         ell(g, w2*r*fw[0], r*fw[1], r*fw[2], r*fw[3], w2*fw[4]); g.fill(); g.stroke();
+        g.strokeStyle = 'rgba(214,168,70,.4)'; g.lineWidth = Math.max(0.8, r*0.016);
+        g.beginPath();
+        g.moveTo(w2*r*(fw[0] - 0.04), r*(fw[1] + fw[3]*0.5));
+        g.quadraticCurveTo(w2*r*fw[0], r*fw[1], w2*r*(fw[0] + 0.03), r*(fw[1] - fw[3]*0.55));
+        g.stroke();
       }
     }
   }
@@ -969,11 +974,15 @@ function artFront(g, r, lv, t){
     }
     g.fillStyle = 'rgba(255,255,255,.75)';
     circ(g, r*0.06, -r*0.94, r*0.08); g.fill();
-    // 볼 무지개 점
-    var dots = [[-0.42,0.62,'#ffb0c8'],[0,0.72,'#ffd873'],[0.42,0.62,'#9fd0ff']];
-    for (var d2=0; d2<dots.length; d2++){
-      g.fillStyle = dots[d2][2];
-      circ(g, dots[d2][0]*r, dots[d2][1]*r, r*0.055); g.fill();
+    // 볼 무지개 리본
+    var rb = ['#ff9fbd','#ffd166','#8ed4a0','#8fc6ff'];
+    g.lineCap = 'round';
+    for (var r2=0; r2<rb.length; r2++){
+      g.strokeStyle = rb[r2]; g.lineWidth = Math.max(2, r*0.055);
+      g.beginPath();
+      g.moveTo(-r*0.5, r*(0.5 + r2*0.08));
+      g.quadraticCurveTo(0, r*(0.7 + r2*0.08), r*0.5, r*(0.5 + r2*0.08));
+      g.stroke();
     }
   } else if (lv === 11){
     // 별빛 왕관 (다섯 뾰족 + 금테)
@@ -1023,6 +1032,23 @@ function artFront(g, r, lv, t){
       g.closePath(); g.fill(); g.stroke();
       g.fillStyle = '#ffc6dd';
       ell(g, e3*r*0.52, -r*0.85, r*0.055, r*0.1, e3*0.42); g.fill();
+    }
+    // 앞으로 흐르는 오로라 갈기
+    for (var s6=-1; s6<=1; s6+=2){
+      g.globalAlpha = 0.95; g.lineCap = 'round';
+      g.strokeStyle = s6 < 0 ? '#7fedd8' : '#ffc2dc';
+      g.lineWidth = Math.max(2, r*0.14);
+      g.beginPath();
+      g.moveTo(s6*r*0.62, -r*0.64);
+      g.quadraticCurveTo(s6*r*1.0, -r*0.4, s6*r*0.96, r*0.04);
+      g.stroke();
+      g.strokeStyle = '#c6c2ff';
+      g.lineWidth = Math.max(1.6, r*0.1);
+      g.beginPath();
+      g.moveTo(s6*r*0.6, -r*0.46);
+      g.quadraticCurveTo(s6*r*1.0, -r*0.14, s6*r*1.02, r*0.3);
+      g.stroke();
+      g.globalAlpha = 1;
     }
     // 뿔끝 별
     g.fillStyle = '#fff8cc';

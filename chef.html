@@ -204,7 +204,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 @keyframes hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-7px) rotate(-4deg)}70%{transform:translateY(-2px) rotate(3deg)}}
 
 .bubble{
-  position:relative; flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px;
+  position:relative; flex:1 1 auto; min-width:0; max-width:430px; display:flex; align-items:center; gap:8px;
   background:#fff; border:1.5px solid #ffe1ea; border-radius:16px; padding:6px 8px 6px 10px;
   box-shadow:0 10px 20px -18px rgba(120,70,100,.9);
 }
@@ -224,23 +224,30 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 
 /* 접시 · 요리사 */
 .counter{
-  position:relative; height:186px; margin:2px -11px 0; overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,0) 0 56%, #f8dfc9 56%, #f0cfb5 100%);
+  position:relative; height:206px; margin:4px -11px 0; overflow:hidden;
 }
 .counter::before{
-  content:""; position:absolute; left:0; right:0; bottom:0; height:34%;
-  background:linear-gradient(180deg,#f6d9c1,#eec5a8 70%,#e6b795);
-  border-top:3px solid #fff6ee;
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,#fffaf3 0%,#fff1f2 62%,#fdeade 100%);
 }
-.chefBox{position:absolute; left:8px; bottom:calc(34% - 6px); width:clamp(88px,24vw,132px); z-index:2}
-.chefBox img{width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 10px 12px rgba(120,70,80,.22))}
-.hat{position:absolute; left:50%; top:-9%; transform:translateX(-50%); width:58%; height:auto; aspect-ratio:1.7; pointer-events:none}
-.hat i{position:absolute; bottom:32%; width:44%; height:68%; border-radius:50%; background:radial-gradient(circle at 40% 34%,#fff 0 58%,#ece3ec 100%); box-shadow:0 2px 5px rgba(110,60,80,.14)}
+.counter__face{
+  position:absolute; left:0; right:0; bottom:0; height:36%; z-index:2;
+  background:linear-gradient(180deg,#f9e0ca,#efcbae 58%,#e6b593);
+  border-top:3px solid #fffaf3;
+  box-shadow:0 -6px 14px -10px rgba(150,90,60,.4), inset 0 8px 14px -10px rgba(255,255,255,.95);
+}
+.chefBox{position:absolute; left:5%; bottom:14%; width:clamp(84px,22vw,112px); z-index:1}
+.chefBox img{width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 8px 10px rgba(120,70,80,.18))}
+.hat{position:absolute; left:50%; top:-2%; transform:translateX(-50%); width:70%; aspect-ratio:1.55; pointer-events:none; z-index:2}
+.hat i{position:absolute; bottom:30%; width:42%; height:66%; border-radius:50%; background:radial-gradient(circle at 40% 34%,#fff 0 58%,#ece3ec 100%); box-shadow:0 2px 5px rgba(110,60,80,.16)}
 .hat i:nth-child(1){left:0}
-.hat i:nth-child(2){left:28%; bottom:40%; width:46%; height:76%}
+.hat i:nth-child(2){left:29%; bottom:38%; width:44%; height:74%}
 .hat i:nth-child(3){right:0}
-.hat span{position:absolute; left:8%; right:8%; bottom:6%; height:32%; border-radius:6px; background:linear-gradient(180deg,#fff,#f4eef4); box-shadow:inset 0 -2px 0 #e4dbe5}
-.plateBox{position:absolute; right:8px; bottom:calc(34% - 2px); width:min(58%,235px); display:flex; flex-direction:column; align-items:center; z-index:3}
+.hat span{position:absolute; left:6%; right:6%; bottom:4%; height:34%; border-radius:7px; background:linear-gradient(180deg,#fff,#f2ecf3); box-shadow:inset 0 -2px 0 #e2d8e4}
+.plateBox{
+  position:absolute; right:5%; bottom:calc(36% + 4px); width:min(62%,250px);
+  display:flex; flex-direction:column; align-items:center; z-index:3;
+}
 .stack{width:100%; display:flex; flex-direction:column-reverse; align-items:center; gap:1px; min-height:6px; padding-bottom:1px}
 .plate{
   width:104%; height:15px; border-radius:50%;
@@ -383,13 +390,13 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   .startTxt h2{font-size:19px}
   .startTxt p{font-size:11.5px}
   .heroPick img{height:46px}
-  .counter{height:176px}
+  .counter{height:198px}
   .ing__name{font-size:10px}
   .act{font-size:11.5px; padding:9px 4px}
   .act--go{font-size:12.5px}
 }
 @media (min-width:761px){
-  .counter{height:200px}
+  .counter{height:214px}
   .diner{min-height:104px}
   .customer{width:86px}
   .customer__face{width:72px; height:72px}
@@ -401,6 +408,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   .acts{gap:7px}
   .act{padding:12px 8px; font-size:13.5px}
   .act--go{font-size:15px}
+  .plateBox{width:min(56%,270px)}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -503,6 +511,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
               <div class="stack" id="stack"></div>
               <div class="plate"></div>
             </div>
+            <div class="counter__face" aria-hidden="true"></div>
           </div>
         </div>
 

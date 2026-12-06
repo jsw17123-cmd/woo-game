@@ -1291,7 +1291,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
   function drawRainbow(hz) {
     var colors = ["#ffb2cc", "#ffcf8f", "#ffe98d", "#a9e6a0", "#a7d8ff", "#b9b6ff", "#e0b6ff"];
-    var cx0 = W * 0.5 - S.playerX * 14, cy0 = hz + H * 0.14, r0 = W * 0.52;
+    var r0 = Math.min(W * 0.52, H * 0.58);
+    var cx0 = W * 0.5 - S.playerX * 14, cy0 = hz + H * 0.18;
     g.lineWidth = Math.max(2, W * 0.016);
     for (var i = 0; i < colors.length; i++) {
       g.strokeStyle = colors[i];

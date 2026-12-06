@@ -537,6 +537,8 @@
     host.textContent = "";
     host.classList.toggle("booths--dense", BOOTHS.length >= 10);
     host.classList.toggle("booths--wide", BOOTHS.length > 10);
+    var scene = $(".scene");
+    if (scene) scene.classList.toggle("scene--tall", BOOTHS.length > 10);
     BOOTHS.forEach(function (b) {
       var wrap = h("div", "booth" + (b.link ? "" : " booth--soon"));
       wrap.dataset.id = b.id;

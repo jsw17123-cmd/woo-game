@@ -1413,6 +1413,10 @@ html[data-theme="dark"] .toast {
     height: 520px;
   }
 
+  .scene--tall {
+    height: 600px;
+  }
+
   .booths {
     top: 88px;
     gap: 5px;
@@ -1430,29 +1434,29 @@ html[data-theme="dark"] .toast {
   }
 
   .booths--wide .booth {
-    flex: 0 0 calc(16.666% - 4.2px);
+    flex: 0 0 calc(25% - 4px);
   }
 
   .booths--wide .booths .booth {
-    flex: 0 0 calc(16.666% - 4.2px);
+    flex: 0 0 calc(25% - 4px);
   }
 
   .booths--wide .booth__main {
-    padding: 6px 2px 3px;
+    padding: 7px 4px 3px;
   }
 
   .booths--wide .booth__icon {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .booths--wide .booth__label {
-    font-size: 8.5px;
-    line-height: 1.22;
+    font-size: 9.5px;
+    line-height: 1.28;
   }
 
   .booths--wide .booth__go {
-    padding: 3px 5px;
-    font-size: 9px;
+    padding: 3px 7px;
+    font-size: 9.5px;
   }
 
   .booth__status {

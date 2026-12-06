@@ -185,7 +185,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 .tip b{color:#b8506f}
 
 /* ── 놀이 화면 ── */
-.play{display:flex; flex-direction:column; gap:7px; padding-top:2px}
+.play{display:flex; flex-direction:column; gap:7px; padding-top:2px; width:100%; max-width:620px; margin:0 auto}
 .kitchen{
   position:relative; overflow:hidden; border-radius:24px; border:2px solid #fff;
   box-shadow:var(--shadow); padding:9px 11px 0;
@@ -224,34 +224,34 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 .bubble__count{font-size:9.5px; font-weight:850; color:#b8506f; background:#ffeef4; border-radius:99px; padding:1px 6px}
 .bubble__hint{font-size:9px; font-weight:700; color:#b09aa6; margin-top:2px; line-height:1.25}
 .miniOrder{
-  flex:0 0 auto; width:66px; display:flex; flex-direction:column-reverse; align-items:center; gap:1px;
+  flex:0 0 auto; width:84px; display:flex; flex-direction:column-reverse; align-items:center; gap:1px;
   padding:3px 2px; border-radius:10px; background:#fffafb; border:1px dashed #ffdbe7;
 }
 
 /* 접시 · 요리사 */
 .counter{
-  position:relative; height:206px; margin:4px -11px 0; overflow:hidden;
+  position:relative; height:214px; margin:4px -11px 0; overflow:hidden;
 }
 .counter::before{
   content:""; position:absolute; inset:0;
   background:linear-gradient(180deg,#fffaf3 0%,#fff1f2 62%,#fdeade 100%);
 }
 .counter__face{
-  position:absolute; left:0; right:0; bottom:0; height:36%; z-index:2;
-  background:linear-gradient(180deg,#f9e0ca,#efcbae 58%,#e6b593);
+  position:absolute; left:0; right:0; bottom:0; height:32%; z-index:2;
+  background:linear-gradient(180deg,#f9dfc8,#efcbae 58%,#e6b593);
   border-top:3px solid #fffaf3;
   box-shadow:0 -6px 14px -10px rgba(150,90,60,.4), inset 0 8px 14px -10px rgba(255,255,255,.95);
 }
-.chefBox{position:absolute; left:5%; bottom:14%; width:clamp(84px,22vw,112px); z-index:1}
+.chefBox{position:absolute; left:4%; bottom:12%; width:clamp(92px,24vw,132px); z-index:1}
 .chefBox img{width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 8px 10px rgba(120,70,80,.18))}
-.hat{position:absolute; left:50%; top:-2%; transform:translateX(-50%); width:70%; aspect-ratio:1.55; pointer-events:none; z-index:2}
+.hat{position:absolute; left:50%; top:0; transform:translateX(-50%); width:64%; aspect-ratio:1.6; pointer-events:none; z-index:2}
 .hat i{position:absolute; bottom:30%; width:42%; height:66%; border-radius:50%; background:radial-gradient(circle at 40% 34%,#fff 0 58%,#ece3ec 100%); box-shadow:0 2px 5px rgba(110,60,80,.16)}
 .hat i:nth-child(1){left:0}
 .hat i:nth-child(2){left:29%; bottom:38%; width:44%; height:74%}
 .hat i:nth-child(3){right:0}
 .hat span{position:absolute; left:6%; right:6%; bottom:4%; height:34%; border-radius:7px; background:linear-gradient(180deg,#fff,#f2ecf3); box-shadow:inset 0 -2px 0 #e2d8e4}
 .plateBox{
-  position:absolute; right:5%; bottom:calc(36% - 1px); width:min(54%,210px);
+  position:absolute; right:4%; bottom:calc(32% - 1px); width:min(58%,240px);
   display:flex; flex-direction:column; align-items:center; z-index:3;
 }
 .stack{width:100%; display:flex; flex-direction:column-reverse; align-items:center; gap:1px; min-height:6px; padding-bottom:1px}
@@ -272,7 +272,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 @keyframes drop{0%{transform:translateY(-16px) scaleX(1.06);opacity:.2}70%{transform:translateY(2px) scaleX(.99)}100%{transform:translateY(0) scaleX(1);opacity:1}}
 .layer.is-diff{animation:wob .5s ease 2; outline:2px dashed #ff6f93; outline-offset:1px; box-shadow:0 0 0 3px rgba(255,140,170,.5), 0 0 12px rgba(255,120,160,.55)}
 @keyframes wob{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.miniOrder .layer{height:6px !important; border-radius:4px; box-shadow:none; animation:none}
+.miniOrder .layer{height:7px !important; border-radius:4px; box-shadow:none; animation:none}
 
 .l-bunBottom{width:74%; height:17px; border-radius:5px 5px 14px 14px; background:linear-gradient(180deg,#fbe7c0,#eec281)}
 .l-bunTop{width:84%; height:23px; border-radius:24px 24px 7px 7px;
@@ -397,25 +397,25 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   .startTxt h2{font-size:19px}
   .startTxt p{font-size:11.5px}
   .heroPick img{height:46px}
-  .counter{height:198px}
+  .counter{height:206px}
+  .plateBox{width:min(56%,215px)}
   .ing__name{font-size:10px}
   .act{font-size:11.5px; padding:9px 4px}
   .act--go{font-size:12.5px}
 }
 @media (min-width:761px){
-  .counter{height:214px}
+  .counter{height:232px}
   .diner{min-height:104px}
   .customer{width:86px}
   .customer__face{width:72px; height:72px}
   .customer__face .emoji{font-size:40px}
-  .miniOrder{width:78px}
   .tray{gap:7px}
   .ing{padding:8px 4px 7px}
   .ing__name{font-size:11.5px}
   .acts{gap:7px}
   .act{padding:12px 8px; font-size:13.5px}
   .act--go{font-size:15px}
-  .plateBox{width:min(48%,232px)}
+  .plateBox{width:min(56%,290px)}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}

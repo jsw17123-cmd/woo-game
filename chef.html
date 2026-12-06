@@ -270,7 +270,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   transform-origin:center bottom;
 }
 @keyframes drop{0%{transform:translateY(-16px) scaleX(1.06);opacity:.2}70%{transform:translateY(2px) scaleX(.99)}100%{transform:translateY(0) scaleX(1);opacity:1}}
-.layer.is-diff{animation:wob .5s ease 2; outline:2px dashed #ff8fa8; outline-offset:1px}
+.layer.is-diff{animation:wob .5s ease 2; outline:2px dashed #ff6f93; outline-offset:1px; box-shadow:0 0 0 3px rgba(255,140,170,.5), 0 0 12px rgba(255,120,160,.55)}
 @keyframes wob{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .miniOrder .layer{height:6px !important; border-radius:4px; box-shadow:none; animation:none}
 
@@ -1259,7 +1259,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
     if (ti) ti.textContent = st.n + "단계 완료!";
     if (ss) ss.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
     if (tx) {
-      tx.textContent = st.title + " 주문을 모두 만들었어요! 이번 판 코인 " + S.coins +
+      tx.textContent = "주문 " + S.done + "접시를 모두 만들었어요! 이번 판 코인 " + S.coins +
         "개 · 최고 기록 " + S.best + "개 · 모은 별 " + total + " / " + (STAGES.length * 3) +
         (stars === 3 ? " · 한 층도 틀리지 않았어요!" : " · 느긋하게 한 단계 더 해 볼까요?");
     }
@@ -1305,9 +1305,18 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   /* ==========================================================
      7. 이벤트
      ========================================================== */
+  function setSoundBtn() {
+    var soundBtn = $("soundBtn");
+    if (!soundBtn) return;
+    soundBtn.textContent = S.sound ? "🔊" : "🔇";
+    soundBtn.setAttribute("aria-pressed", S.sound ? "true" : "false");
+    soundBtn.setAttribute("aria-label", S.sound ? "소리 끄기" : "소리 켜기");
+  }
+
   function bind() {
     load();
     setHero(S.hero);
+    setSoundBtn();
     renderStageGrid();
     renderMode();
     renderHud();
@@ -1323,9 +1332,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
     var soundBtn = $("soundBtn");
     if (soundBtn) soundBtn.addEventListener("click", function () {
       S.sound = !S.sound;
-      soundBtn.textContent = S.sound ? "🔊" : "🔇";
-      soundBtn.setAttribute("aria-pressed", S.sound ? "true" : "false");
-      soundBtn.setAttribute("aria-label", S.sound ? "소리 끄기" : "소리 켜기");
+      setSoundBtn();
       save();
       if (S.sound) sfxTap();
     });

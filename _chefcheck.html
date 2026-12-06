@@ -22,7 +22,8 @@
   var mode = q.get("mode") || "comfy";
   var box = document.getElementById("box");
   var f = document.getElementById("f");
-  f.src = "./chef.html?v=" + Date.now();
+  var srcUrl = q.get("src") || "./chef.html";
+  f.src = srcUrl + (srcUrl.indexOf("?") >= 0 ? "&" : "?") + "v=" + Date.now();
   box.style.width = w + "px"; box.style.height = h + "px";
   f.style.width = w + "px"; f.style.height = h + "px";
   f.addEventListener("load", function(){

@@ -49,10 +49,19 @@
     } else if (act === "serve") {
       for (i = 0; i < ord.length; i++) T.place(ord[i]);
       T.serve();
-    } else if (act === "tall") {
-      var tall = T.makeOrder("burger", 6, Math.random, null);
+    } else if (act === "tall") {      var tall = T.makeOrder("burger", 6, Math.random, null);
       s.order = tall; s.stack = [];
       for (i = 0; i < tall.layers.length; i++) T.place(tall.layers[i]);
+    } else if (act === "clear") {
+      for (var n = 0; n < 8 && s.running; n++) {
+        var ord2 = T.getOrder().layers.slice();
+        if (s.pending) T.advance();
+        if (!s.running) break;
+        for (i = 0; i < ord2.length; i++) T.place(ord2[i]);
+        T.serve();
+        if (s.pending) T.advance();
+      }
+      if (s.pending) T.advance();
     }
     document.title = "ready:" + act + ":" + T.getOrder().menu + ":" + T.getOrder().layers.join(">");
   });

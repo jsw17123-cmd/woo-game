@@ -96,7 +96,7 @@ main{
   border-radius:14px;padding:5px 9px;flex:0 0 auto;box-shadow:var(--shadow)
 }
 .lv{font-size:9.5px;font-weight:900;color:#fff;background:linear-gradient(140deg,#ffb37a,#ff8fb3);border-radius:999px;padding:2px 7px;white-space:nowrap}
-.growth__name{font-size:12.5px;font-weight:900;white-space:nowrap;letter-spacing:-.02em}
+.growth__name{font-size:12.5px;font-weight:900;white-space:nowrap;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .xpbar{flex:1 1 auto;height:7px;border-radius:99px;background:#f4e7e2;overflow:hidden;min-width:26px}
 #xpFill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd36e,#ff9ad5);transition:width .45s cubic-bezier(.3,1.2,.4,1)}
 .stars{
@@ -104,6 +104,11 @@ main{
   font-size:11px;font-weight:900;color:#a37100;cursor:pointer;white-space:nowrap;flex:0 0 auto
 }
 .stars:active{transform:scale(.96)}
+.doc{
+  border:1px solid #dbc9f2;background:linear-gradient(140deg,#f7f2ff,#e7dcff);border-radius:999px;padding:3px 8px;
+  font-size:10.5px;font-weight:900;color:#6b5aa8;cursor:pointer;white-space:nowrap;flex:0 0 auto
+}
+.doc:active{transform:scale(.96)}
 
 /* ── room ── */
 .scene{position:relative;flex:1 1 auto;min-height:0}
@@ -182,7 +187,7 @@ body.mode-night .lamp__glow{opacity:1}
 .tower__top{position:absolute;left:-4%;right:-4%;bottom:74%;height:26%;border-radius:9px;background:linear-gradient(160deg,#dff3e6,#bbe6d1);box-shadow:inset 0 2px 0 rgba(255,255,255,.75)}
 
 /* pet */
-.petwrap{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(52%,268px);display:flex;flex-direction:column;align-items:center;z-index:12}
+.petwrap{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(58%,296px);display:flex;flex-direction:column;align-items:center;z-index:12}
 .petwrap::after{
   content:"";position:absolute;left:50%;bottom:-1.5%;width:72%;height:14px;border-radius:50%;z-index:-2;
   background:radial-gradient(ellipse at 50% 50%,rgba(140,95,75,.30),rgba(140,95,75,0) 72%);
@@ -221,6 +226,9 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 .pet .catHalo{transform-box:fill-box;transform-origin:center;animation:catHaloSpin 9s linear infinite}
 .pet .catStars{animation:catTwinkle 2.8s ease-in-out infinite}
 .pet .catScarf{transform-box:fill-box;transform-origin:50% 0;animation:catScarfWave 5.4s ease-in-out infinite}
+.pet .catMane{transform-box:fill-box;transform-origin:50% 12%;animation:catManeSway 6.2s ease-in-out infinite}
+.pet .catCloud{transform-box:fill-box;transform-origin:center;animation:catCloudBob 4.6s ease-in-out infinite}
+.pet .catRings{transform-box:fill-box;transform-origin:center;animation:catRingsGlow 5.4s ease-in-out infinite}
 @keyframes catBlink{0%,91%,100%{transform:scaleY(1)}93.5%,95.5%{transform:scaleY(.07)}97.5%{transform:scaleY(1)}}
 @keyframes catEarL{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-7deg)}92%{transform:rotate(2deg)}95.5%{transform:rotate(0)}}
 @keyframes catEarR{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(7deg)}94%{transform:rotate(-2deg)}96.5%{transform:rotate(0)}}
@@ -229,6 +237,9 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 @keyframes catHaloSpin{to{transform:rotate(360deg)}}
 @keyframes catTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes catScarfWave{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+@keyframes catManeSway{0%,100%{transform:rotate(-1.6deg) scaleX(1)}50%{transform:rotate(1.8deg) scaleX(1.02)}}
+@keyframes catCloudBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes catRingsGlow{0%,100%{opacity:.55}50%{opacity:1}}
 .petwrap.evolve::before{content:"";position:absolute;left:50%;bottom:6%;width:150%;aspect-ratio:1/1;transform:translateX(-50%) scale(.6);border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,rgba(255,246,190,.95),rgba(255,222,120,.5) 46%,rgba(255,210,120,0) 70%);
   animation:evolveBurst 1.9s ease-out forwards}
@@ -357,6 +368,35 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 .sitem__buy:active{transform:scale(.96)}
 .sitem__buy[disabled]{background:#f1eae4;color:#a99a92;cursor:default}
 
+/* ── 진화 도감 ── */
+.dexgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+@media (min-width:520px){.dexgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.dcard{
+  position:relative;border:1.5px solid var(--line);background:linear-gradient(170deg,#fffdf9,#fff5ef);
+  border-radius:14px;padding:9px 4px 6px;cursor:pointer;min-width:0;text-align:center;
+  transition:transform .08s,border-color .15s,background .15s;
+}
+.dcard:active{transform:scale(.97)}
+.dcard__num{position:absolute;left:6px;top:4px;font-size:9px;font-weight:900;color:#cbb6be}
+.dcard__art{width:100%;aspect-ratio:1/1;display:grid;place-items:center;margin-bottom:2px}
+.dcard__art svg{width:100%;height:100%;display:block;animation:none!important}
+.dcard__art svg *{animation:none!important}
+.dcard b{display:block;font-size:10.5px;font-weight:900;line-height:1.25;color:#5c4a55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dcard small{display:block;font-size:8.5px;font-weight:800;color:#b3a0a8;margin-top:1px}
+.dcard.is-locked .dcard__art svg{filter:grayscale(.5) opacity(.5)}
+.dcard.is-locked b{color:#b8a5ac}
+.dcard.is-done{border-color:#ffe0a3;background:linear-gradient(170deg,#fffdf4,#fff5e4)}
+.dcard.is-now{border-color:#ffb07a;box-shadow:0 10px 20px -18px rgba(255,150,80,1);background:linear-gradient(170deg,#fffdf3,#ffeccd)}
+.dcard.is-now b{color:#94551a}
+.dcard__now{position:absolute;right:5px;top:4px;font-size:8px;font-weight:900;color:#fff;background:linear-gradient(140deg,#ffb37a,#ff8fb3);border-radius:999px;padding:1px 5px}
+.dexview__card{max-width:310px;text-align:center}
+.dexview__art{width:200px;max-width:62vw;margin:0 auto 2px}
+.dexview__art svg{width:100%;height:auto;display:block}
+.dexview__art svg *{animation:none!important}
+.dexview__art.is-locked svg{filter:grayscale(.45) opacity(.55)}
+.dexview__card>b{display:block;font-size:14px;font-weight:900}
+.dexview__card p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--mute);font-weight:700}
+
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px;background:rgba(45,32,42,.42);animation:fadeIn .18s}
 .modal__card{width:100%;max-width:330px;background:#fffdf8;border-radius:20px;padding:16px;box-shadow:0 24px 50px -26px rgba(50,30,40,.9);animation:popIn .22s cubic-bezier(.2,1.4,.4,1)}
 .modal__card>b{display:block;font-size:14.5px;font-weight:900;margin-bottom:6px}
@@ -389,7 +429,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 
 @media (prefers-reduced-motion: reduce){
   .pet__img,.helper img,.toy{animation:none!important}
-  .pet .catEye,.pet .catEar,.pet .catTail,.pet .catTailFront,.pet .catWings,.pet .catHalo,.pet .catStars,.pet .catScarf{animation:none!important}
+  .pet .catEye,.pet .catEar,.pet .catTail,.pet .catTailFront,.pet .catWings,.pet .catHalo,.pet .catStars,.pet .catScarf,.pet .catMane,.pet .catCloud,.pet .catRings{animation:none!important}
   .pet.act-joy,.pet.act-eat,.pet.act-bath,.pet.act-pet{animation-duration:.01s!important}
 }
 @media (max-width:380px){
@@ -406,7 +446,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
     <div class="bi" aria-hidden="true">🐱</div>
     <div class="bt">
       <h1>아리 고양이 키우기</h1>
-      <p id="stageName">1단계 · 아기 냥이</p>
+      <p id="stageName">1단계 · 꼬마 아기 냥이</p>
     </div>
   </div>
   <div class="tools">
@@ -443,9 +483,10 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 
   <section class="growth" aria-label="성장 단계">
     <span class="lv" id="lvBadge">Lv.1</span>
-    <b class="growth__name" id="lvName">아기 냥이</b>
+    <b class="growth__name" id="lvName">꼬마 아기 냥이</b>
     <span class="xpbar" aria-hidden="true"><i id="xpFill"></i></span>
     <button class="stars" id="shopBtn" type="button" aria-label="냥별로 방 꾸미기 상점 열기">⭐ <b id="starCount">0</b></button>
+    <button class="doc" id="docBtn" type="button" aria-label="15단계 진화 도감 열기" title="15단계 진화 도감">📖 <b id="docCount">1/15</b></button>
   </section>
 
   <section class="scene">
@@ -544,6 +585,30 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   </div>
 </div>
 
+<div class="sheet" id="dexSheet" hidden>
+  <div class="sheet__back" id="dexBack"></div>
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-label="아리 15단계 진화 도감">
+    <div class="sheet__head">
+      <b>📖 15단계 진화 도감</b>
+      <span class="sheet__stars" id="dexCount">1 / 15</span>
+      <button id="dexClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet__hint" id="dexHint">돌보기로 경험치를 모으면 아리가 한 단계씩 자라요.</p>
+    <div class="dexgrid" id="dexGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="dexView" hidden>
+  <div class="modal__card dexview__card" role="dialog" aria-modal="true" aria-labelledby="dexViewName">
+    <div class="dexview__art" id="dexViewArt"></div>
+    <b id="dexViewName">1단계 · 꼬마 아기 냥이</b>
+    <p id="dexViewTip">갓 태어난 작은 솜뭉치예요.</p>
+    <div class="modal__row">
+      <button type="button" class="btn" id="dexViewClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="resetModal" hidden>
   <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
     <b id="resetTitle">아리를 처음부터 다시 키울까요?</b>
@@ -571,42 +636,51 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
-/* ===== 아리 10단계 성장 SVG (cat-care.html 전용) ===== */
+/* ===== 아리 15단계 성장 SVG (cat-care.html 전용) ===== */
 var CAT_STAGES = [
-  { name: "꼬마 아기 냥이", need: 0,   s: 0.78, hy: 116, hrx: 64, hry: 56, bt: 170, bw: 40, ear: 1.44, cheek: 0,  ruff: 0,  crest: 0, tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: [] },
-  { name: "몽글 솜뭉치",   need: 20,  s: 0.83, hy: 112, hrx: 62, hry: 54, bt: 164, bw: 45, ear: 1.34, cheek: 4,  ruff: 0,  crest: 0, tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: ["bow"] },
-  { name: "호기심 냥이",   need: 50,  s: 0.88, hy: 106, hrx: 59, hry: 52, bt: 150, bw: 47, ear: 1.20, cheek: 7,  ruff: 6,  crest: 0, tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
-  { name: "씩씩 발바닥",   need: 90,  s: 0.93, hy: 102, hrx: 57, hry: 51, bt: 145, bw: 51, ear: 1.14, cheek: 8,  ruff: 8,  crest: 0, tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
-  { name: "반짝 눈망울",   need: 140, s: 0.98, hy: 99,  hrx: 55, hry: 49, bt: 140, bw: 54, ear: 1.08, cheek: 10, ruff: 12, crest: 4, tail: "up",    stripe: 2, eye: "bright", pose: "sit",  acc: ["bell", "scarf"] },
-  { name: "은빛 수염",     need: 200, s: 1.03, hy: 96,  hrx: 53, hry: 48, bt: 134, bw: 60, ear: 1.04, cheek: 12, ruff: 16, crest: 6, tail: "up",    stripe: 3, eye: "bright", pose: "tall", acc: ["scarf"] },
-  { name: "달빛 사냥꾼",   need: 270, s: 1.08, hy: 93,  hrx: 52, hry: 47, bt: 128, bw: 64, ear: 1.22, cheek: 14, ruff: 20, crest: 9, tail: "up",    stripe: 3, eye: "hunter", pose: "tall", acc: ["scarf", "moon"] },
-  { name: "별빛 털복숭이", need: 350, s: 1.13, hy: 90,  hrx: 51, hry: 46, bt: 123, bw: 68, ear: 1.16, cheek: 16, ruff: 24, crest: 11, tail: "plume", stripe: 3, eye: "bright", pose: "tall", acc: ["cape", "moon"] },
-  { name: "은하 왕관냥",   need: 440, s: 1.18, hy: 88,  hrx: 50, hry: 45, bt: 119, bw: 71, ear: 1.24, cheek: 18, ruff: 28, crest: 13, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "crown"], aura: true },
-  { name: "전설의 대장냥", need: 540, s: 1.24, hy: 86,  hrx: 49, hry: 44, bt: 115, bw: 74, ear: 1.30, cheek: 20, ruff: 32, crest: 15, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "crown", "wings", "halo"], aura: true }
+  { name: "꼬마 아기 냥이", need: 0,    tip: "갓 태어난 작은 솜뭉치예요.", s: 0.78, hy: 116, hrx: 64, hry: 56, bt: 170, bw: 40, ear: 1.44, cheek: 0,  ruff: 0,  crest: 0,  tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: [] },
+  { name: "몽글 솜뭉치",   need: 15,   tip: "머리에 분홍 리본을 묶었어요.", s: 0.83, hy: 112, hrx: 62, hry: 54, bt: 164, bw: 45, ear: 1.34, cheek: 4,  ruff: 0,  crest: 0,  tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: ["bow"] },
+  { name: "호기심 냥이",   need: 40,   tip: "목에 방울을 달고 꼬리를 감아요.", s: 0.88, hy: 106, hrx: 59, hry: 52, bt: 150, bw: 47, ear: 1.20, cheek: 7,  ruff: 6,  crest: 0,  tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
+  { name: "씩씩 발바닥",   need: 75,   tip: "발바닥이 통통, 걸음이 씩씩해요.", s: 0.93, hy: 102, hrx: 57, hry: 51, bt: 145, bw: 51, ear: 1.14, cheek: 8,  ruff: 8,  crest: 0,  tail: "wrap",  stripe: 2, eye: "normal", pose: "sit",  acc: ["bell"] },
+  { name: "반짝 눈망울",   need: 115,  tip: "초록 눈이 반짝반짝 빛나요.", s: 0.98, hy: 99,  hrx: 55, hry: 49, bt: 140, bw: 54, ear: 1.08, cheek: 10, ruff: 12, crest: 4,  tail: "up",    stripe: 2, eye: "bright", pose: "sit",  acc: ["bell", "scarf"] },
+  { name: "은빛 수염",     need: 165,  tip: "은빛 수염이 길게 자랐어요.", s: 1.03, hy: 96,  hrx: 53, hry: 48, bt: 134, bw: 60, ear: 1.04, cheek: 12, ruff: 16, crest: 6,  tail: "up",    stripe: 3, eye: "bright", pose: "tall", acc: ["scarf"] },
+  { name: "달빛 사냥꾼",   need: 225,  tip: "달빛 아래에서도 잘 보여요.", s: 1.08, hy: 93,  hrx: 52, hry: 47, bt: 128, bw: 64, ear: 1.22, cheek: 14, ruff: 20, crest: 9,  tail: "up",    stripe: 3, eye: "hunter", pose: "tall", acc: ["scarf", "moon"] },
+  { name: "별빛 털복숭이", need: 295,  tip: "망토를 두르고 폭신해졌어요.", s: 1.12, hy: 90,  hrx: 51, hry: 46, bt: 123, bw: 66, ear: 1.16, cheek: 16, ruff: 24, crest: 11, tail: "plume", stripe: 3, eye: "bright", pose: "tall", acc: ["cape", "moon"] },
+  { name: "은하 왕관냥",   need: 375,  tip: "은하 왕관을 머리에 얹었어요.", s: 1.16, hy: 88,  hrx: 50, hry: 45, bt: 119, bw: 69, ear: 1.24, cheek: 18, ruff: 28, crest: 13, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "crown"], aura: true },
+  { name: "전설의 대장냥", need: 465,  tip: "날개와 고리가 생긴 대장님!", s: 1.21, hy: 86,  hrx: 49, hry: 44, bt: 115, bw: 71, ear: 1.30, cheek: 20, ruff: 32, crest: 15, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "crown", "wings", "halo"], aura: true },
+  { name: "별빛 마법사냥", need: 565,  tip: "별 지팡이로 반짝 마법을 부려요.", s: 1.26, hy: 84,  hrx: 50, hry: 45, bt: 112, bw: 76, ear: 1.28, cheek: 21, ruff: 34, crest: 0,  tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "wiz", "wand", "halo"], aura: true },
+  { name: "무지개 솜사탕냥", need: 675, tip: "솜사탕 구름 위에 사뿐히 앉아요.", s: 1.28, hy: 82,  hrx: 51, hry: 46, bt: 110, bw: 78, ear: 1.24, cheek: 22, ruff: 34, crest: 12, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["sash", "cloud", "halo"], aura: true },
+  { name: "오로라 유니콘냥", need: 795, tip: "오로라 갈기와 뿔이 자랐어요.", s: 1.30, hy: 81,  hrx: 51, hry: 46, bt: 108, bw: 79, ear: 1.20, cheek: 22, ruff: 36, crest: 0,  tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "horn", "mane", "halo"], aura: true },
+  { name: "은하수 수호냥",  need: 925,  tip: "별이 흐르는 망토로 아리를 지켜요.", s: 1.32, hy: 80,  hrx: 52, hry: 47, bt: 106, bw: 80, ear: 1.26, cheek: 23, ruff: 38, crest: 0,  tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["galaxy", "rings", "crown", "halo"], aura: true },
+  { name: "몽글몽글 여왕냥", need: 1065, tip: "무지개 날개를 편 별빛 여왕님이에요!", s: 1.34, hy: 79,  hrx: 53, hry: 48, bt: 104, bw: 81, ear: 1.28, cheek: 24, ruff: 40, crest: 0,  tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["rainbowwings", "rings", "queencrown", "halo", "cloud"], aura: true }
 ];
 
-function catSVG(idx) {
+function catSVG(idx, cls) {
   idx = Math.max(0, Math.min(CAT_STAGES.length - 1, idx | 0));
   var c = CAT_STAGES[idx];
   var u = "c" + idx + "-";
   var out = [];
-  out.push('<svg class="pet__img" viewBox="-14 -42 270 274" role="img" aria-label="' + c.name + ' 아리" xmlns="http://www.w3.org/2000/svg">');
+  out.push('<svg class="' + (cls || "pet__img") + '" viewBox="-30 -100 300 340" role="img" aria-label="' + c.name + ' 아리" xmlns="http://www.w3.org/2000/svg">');
   out.push(catDefs(u, c));
   out.push('<g transform="translate(120 222) scale(' + c.s + ') translate(-120 -222)">');
   if (c.aura) out.push(aura(c, u));
   if (c.acc.indexOf("wings") >= 0) out.push(wings(c, u));
-  if (c.acc.indexOf("cape") >= 0) out.push(cape(c, u));
+  if (c.acc.indexOf("rainbowwings") >= 0) out.push(wings(c, u, true));
+  if (c.acc.indexOf("cloud") >= 0) out.push(cloudBase(c, u));
+  if (c.acc.indexOf("cape") >= 0 || c.acc.indexOf("galaxy") >= 0) out.push(cape(c, u, c.acc.indexOf("galaxy") >= 0));
   out.push(tail(c, u));
   out.push(body(c, u));
   out.push(stripesBody(c, u));
   out.push(legs(c, u));
   out.push(tailFront(c, u));
+  if (c.acc.indexOf("mane") >= 0) out.push(mane(c, u));
   if (c.ruff) out.push(ruff(c, u));
   if (c.crest) out.push(crest(c, u));
   out.push(ears(c, u));
   out.push(head(c, u));
   out.push(stripesHead(c, u));
   out.push(face(c, u));
+  if (c.acc.indexOf("horn") >= 0) out.push(horn(c, u));
   out.push(accs(c, u));
   out.push('</g></svg>');
   return out.join("");
@@ -642,52 +716,90 @@ function catDefs(u, c) {
     '<linearGradient id="' + u + 'scarf" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#ccf6e5"/><stop offset="1" stop-color="#74d3b1"/>' +
     '</linearGradient>' +
+    '<linearGradient id="' + u + 'hat" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#d7ccff"/><stop offset=".55" stop-color="#a394f2"/><stop offset="1" stop-color="#7666d6"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="' + u + 'wingrb" x1="0" y1="0" x2=".2" y2="1">' +
+      '<stop offset="0" stop-color="#fff7fc"/><stop offset=".34" stop-color="#ffd0e6"/><stop offset=".66" stop-color="#d6efff"/><stop offset="1" stop-color="#c9c0ff"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="' + u + 'aur" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#a9f0df"/><stop offset=".45" stop-color="#cfc6ff"/><stop offset="1" stop-color="#ffcfe6"/>' +
+    '</linearGradient>' +
+    '<radialGradient id="' + u + 'cloud" cx="50%" cy="35%" r="72%">' +
+      '<stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#fff2f8"/><stop offset="1" stop-color="#ffd6e8"/>' +
+    '</radialGradient>' +
+    '<linearGradient id="' + u + 'gal" x1="0" y1="0" x2=".3" y2="1">' +
+      '<stop offset="0" stop-color="#6a5fc0"/><stop offset=".5" stop-color="#8f7fe0"/><stop offset="1" stop-color="#c9b8f8"/>' +
+    '</linearGradient>' +
+    '<clipPath id="' + u + 'bodyclip"><path d="' + bodyPath(c) + '"/></clipPath>' +
+    '<clipPath id="' + u + 'capeclip"><path d="' + capePath(c) + '"/></clipPath>' +
   '</defs>';
 }
 
 function aura(c, u) {
   var y = c.hy + 30;
+  var k = Math.min(1, 140 / (c.s * c.hrx * 2.35));
+  var rx = c.hrx * 2.35 * k, ry = c.hrx * 2.1 * k;
   return '<g class="catAura">' +
-    '<ellipse cx="120" cy="' + y + '" rx="' + (c.hrx * 2.35) + '" ry="' + (c.hrx * 2.1) + '" fill="url(#' + u + 'aura)"/>' +
-    '<ellipse cx="120" cy="' + y + '" rx="' + (c.hrx * 1.82) + '" ry="' + (c.hrx * 1.58) + '" fill="none" stroke="#ffe6a0" stroke-width="1.8" stroke-dasharray="3 9" opacity=".85"/>' +
+    '<ellipse cx="120" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + u + 'aura)"/>' +
+    '<ellipse cx="120" cy="' + y + '" rx="' + (rx * 0.775) + '" ry="' + (ry * 0.752) + '" fill="none" stroke="#ffe6a0" stroke-width="1.8" stroke-dasharray="3 9" opacity=".85"/>' +
     '</g>';
 }
 
-function wings(c, u) {
+function wings(c, u, rainbow) {
+  var W = Math.min(c.bw * (rainbow ? 1.66 : 1.58), 134 / c.s);
   function wing(d) {
-    var bw = c.bw, bt = c.bt;
-    var x0 = 120 + d * bw * 0.58, y0 = bt + 6;
-    var x1 = 120 + d * bw * 1.58, y1 = bt - 46;
-    var x2 = 120 + d * bw * 1.34, y2 = bt - 104;
-    var x3 = 120 + d * bw * 0.86, y3 = bt - 32;
+    var bt = c.bt;
+    var x0 = 120 + d * W * 0.367, y0 = bt + 6;
+    var x1 = 120 + d * W, y1 = bt - 46;
+    var x2 = 120 + d * W * 0.848, y2 = bt - 104;
+    var x3 = 120 + d * W * 0.544, y3 = bt - 32;
     return '<path d="M ' + x0 + ' ' + y0 +
-      ' C ' + (120 + d * bw * 1.36) + ' ' + (bt - 14) + ' ' + x1 + ' ' + (y1 + 20) + ' ' + x1 + ' ' + y1 +
+      ' C ' + (120 + d * W * 0.861) + ' ' + (bt - 14) + ' ' + x1 + ' ' + (y1 + 20) + ' ' + x1 + ' ' + y1 +
       ' C ' + (x1 + d * 10) + ' ' + (y1 - 26) + ' ' + x2 + ' ' + (y2 + 24) + ' ' + x2 + ' ' + y2 +
-      ' C ' + (x2 - d * 22) + ' ' + (y2 + 26) + ' ' + (120 + d * bw * 0.98) + ' ' + (y2 + 50) + ' ' + x3 + ' ' + y3 + ' Z"' +
-      ' fill="url(#' + u + 'wing)" stroke="#9fadd4" stroke-width="2.4" stroke-linejoin="round" opacity=".97"/>' +
-      '<path d="M ' + (x0 + d * 8) + ' ' + (y0 - 12) + ' Q ' + (120 + d * bw * 1.34) + ' ' + (bt - 36) + ' ' + (x1 - d * 8) + ' ' + (y1 + 4) +
-      ' M ' + (120 + d * bw * 0.94) + ' ' + (bt - 24) + ' Q ' + (120 + d * bw * 1.50) + ' ' + (bt - 62) + ' ' + (x2 - d * 6) + ' ' + (y2 + 8) +
-      ' M ' + (120 + d * bw * 0.82) + ' ' + (bt - 34) + ' Q ' + (120 + d * bw * 1.18) + ' ' + (bt - 58) + ' ' + (120 + d * bw * 1.30) + ' ' + (bt - 72) +
-      '" fill="none" stroke="#a9b9dd" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>' +
+      ' C ' + (x2 - d * 22) + ' ' + (y2 + 26) + ' ' + (120 + d * W * 0.62) + ' ' + (y2 + 50) + ' ' + x3 + ' ' + y3 + ' Z"' +
+      ' fill="url(#' + u + (rainbow ? 'wingrb' : 'wing') + ')" stroke="' + (rainbow ? '#c9a8d8' : '#9fadd4') + '" stroke-width="2.4" stroke-linejoin="round" opacity=".97"/>' +
+      '<path d="M ' + (x0 + d * 8) + ' ' + (y0 - 12) + ' Q ' + (120 + d * W * 0.848) + ' ' + (bt - 36) + ' ' + (x1 - d * 8) + ' ' + (y1 + 4) +
+      ' M ' + (120 + d * W * 0.595) + ' ' + (bt - 24) + ' Q ' + (120 + d * W * 0.949) + ' ' + (bt - 62) + ' ' + (x2 - d * 6) + ' ' + (y2 + 8) +
+      ' M ' + (120 + d * W * 0.519) + ' ' + (bt - 34) + ' Q ' + (120 + d * W * 0.747) + ' ' + (bt - 58) + ' ' + (120 + d * W * 0.823) + ' ' + (bt - 72) +
+      '" fill="none" stroke="' + (rainbow ? '#d9b8e8' : '#a9b9dd') + '" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>' +
       '<circle cx="' + (x2 + d * 2) + '" cy="' + (y2 + 12) + '" r="2.6" fill="#fff" opacity=".9"/>';
   }
   return '<g class="catWings">' + wing(-1) + wing(1) + '</g>';
 }
 
-function cape(c, u) {
-  var bw = c.bw, bt = c.bt, gy = 222;
-  return '<path d="M ' + (120 - bw * 0.92) + ' ' + (bt + 4) +
+function capePath(c) {
+  var bw = Math.min(c.bw, 134 / c.s / 1.62), bt = c.bt, gy = 222;
+  return 'M ' + (120 - bw * 0.92) + ' ' + (bt + 4) +
     ' C ' + (120 - bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 - bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 - bw * 1.42) + ' ' + (gy + 4) +
     ' Q 120 ' + (gy + 22) + ' ' + (120 + bw * 1.42) + ' ' + (gy + 4) +
-    ' C ' + (120 + bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 + bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 + bw * 0.92) + ' ' + (bt + 4) + ' Z"' +
-    ' fill="url(#' + u + 'cape)" stroke="#8f85c9" stroke-width="2.6" stroke-linejoin="round"/>' +
-    '<path d="M ' + (120 - bw * 1.34) + ' ' + (gy - 10) + ' Q 120 ' + (gy + 8) + ' ' + (120 + bw * 1.34) + ' ' + (gy - 10) + '" fill="none" stroke="#fff" stroke-width="3.4" opacity=".9"/>' +
-    '<path d="M ' + (120 - bw * 1.02) + ' ' + (bt + 34) + ' l 4.4 4.4 -4.4 4.4 -4.4 -4.4 Z M ' + (120 + bw * 1.02) + ' ' + (bt + 34) + ' l 4.4 4.4 -4.4 4.4 -4.4 -4.4 Z" fill="#fff" opacity=".95"/>' +
-    '<circle cx="120" cy="' + (bt + 16) + '" r="5" fill="url(#' + u + 'gold)" stroke="#b17a12" stroke-width="1.6"/>';
+    ' C ' + (120 + bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 + bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 + bw * 0.92) + ' ' + (bt + 4) + ' Z';
+}
+
+function cape(c, u, galaxy) {
+  var bw = Math.min(c.bw, 134 / c.s / 1.62), bt = c.bt, gy = 222;
+  var out = '<path d="' + capePath(c) + '" fill="url(#' + u + (galaxy ? 'gal' : 'cape') + ')" stroke="' + (galaxy ? '#4b4386' : '#8f85c9') + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  if (galaxy) {
+    out += '<g clip-path="url(#' + u + 'capeclip)">' +
+      starShape(120 - bw * 1.02, bt + 44, 5, '#fff6c8', 0, 0) +
+      starShape(120 + bw * 0.86, bt + 30, 3.4, '#ffeeb0', 0, 0) +
+      starShape(120 - bw * 0.44, bt + 66, 2.8, '#fff', 0, 0) +
+      starShape(120 + bw * 0.34, bt + 40, 4.2, '#fff6c8', 0, 0) +
+      starShape(120 + bw * 1.04, bt + 62, 3, '#ffeeb0', 0, 0) +
+      starShape(120 - bw * 0.86, bt + 16, 2.6, '#fff', 0, 0) +
+      '<ellipse cx="' + 120 + '" cy="' + (gy - 14) + '" rx="' + (bw * 1.1) + '" ry="14" fill="#e0d6ff" opacity=".35"/>' +
+      '</g>';
+  }
+  out += '<path d="M ' + (120 - bw * 1.34) + ' ' + (gy - 10) + ' Q 120 ' + (gy + 8) + ' ' + (120 + bw * 1.34) + ' ' + (gy - 10) + '" fill="none" stroke="#fff" stroke-width="3.4" opacity=".9"/>';
+  out += '<path d="M ' + (120 - bw * 1.02) + ' ' + (bt + 34) + ' l 4.4 4.4 -4.4 4.4 -4.4 -4.4 Z M ' + (120 + bw * 1.02) + ' ' + (bt + 34) + ' l 4.4 4.4 -4.4 4.4 -4.4 -4.4 Z" fill="#fff" opacity=".95"/>';
+  out += '<circle cx="120" cy="' + (bt + 16) + '" r="5" fill="url(#' + u + 'gold)" stroke="#b17a12" stroke-width="1.6"/>';
+  return out;
 }
 
 function tail(c, u) {
-  var gy = 222, bw = c.bw;
+  var gy = 222;
+  var maxF = { curl: 1.86, wrap: 1.46, up: 1.44, plume: 1.52 };
+  var bw = Math.min(c.bw, 138 / c.s / (maxF[c.tail] || 1.52));
   var map = {
     curl: { d: "M " + (120 + bw * 0.62) + " " + (gy - 34) + " q " + (bw * 0.66) + " 6 " + (bw * 0.52) + " -12 q " + (-bw * 0.06) + " -18 " + (-bw * 0.40) + " -14", w: 17 },
     wrap: { d: "M " + (120 + bw * 0.80) + " " + (gy - 20) + " C " + (120 + bw * 1.38) + " " + (gy - 38) + " " + (120 + bw * 1.46) + " " + (gy - 82) + " " + (120 + bw * 1.14) + " " + (gy - 98), w: 21 },
@@ -940,10 +1052,15 @@ function accs(c, u) {
   if (a.indexOf("bow") >= 0) out += bow(c, u);
   if (a.indexOf("bell") >= 0) out += bell(c, u);
   if (a.indexOf("scarf") >= 0) out += scarf(c, u);
+  if (a.indexOf("sash") >= 0) out += rainbowSash(c, u);
   if (a.indexOf("moon") >= 0) out += moon(c, u);
   if (a.indexOf("crown") >= 0) out += crown(c, u);
+  if (a.indexOf("queencrown") >= 0) out += queenCrown(c, u);
+  if (a.indexOf("wiz") >= 0) out += wizardHat(c, u);
+  if (a.indexOf("wand") >= 0) out += wand(c, u);
   if (a.indexOf("halo") >= 0) out += halo(c);
   out += sparkleFx(c);
+  if (a.indexOf("rings") >= 0) out += rings(c, u);
   return out;
 }
 
@@ -995,7 +1112,7 @@ function crown(c, u) {
 function halo(c) {
   var y = c.hy - c.hry * 0.96 - 20;
   return '<g class="catHalo"><ellipse cx="120" cy="' + y + '" rx="33" ry="8.5" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="2 7" opacity=".95"/>' +
-    '<ellipse cx="120" cy="0" rx="33" ry="8.5" fill="none" stroke="#fff8d0" stroke-width="6" opacity=".25"/></g>';
+    '<ellipse cx="120" cy="' + y + '" rx="33" ry="8.5" fill="none" stroke="#fff8d0" stroke-width="6" opacity=".25"/></g>';
 }
 
 function sparkleFx(c) {
@@ -1011,6 +1128,136 @@ function sparkleFx(c) {
       ' L ' + (p[0] - r * 0.36) + ' ' + (p[1] + r * 0.36) + ' L ' + (p[0] - r) + ' ' + p[1] +
       ' L ' + (p[0] - r * 0.36) + ' ' + (p[1] - r * 0.36) + ' Z" opacity="' + (i % 2 ? ".75" : ".95") + '"/>';
   }
+  out += '</g>';
+  return out;
+}
+
+/* ---------- 11~15단계 전용 장식 ---------- */
+function starShape(x, y, r, fill, stroke, sw) {
+  var out = '<path d="M ' + x.toFixed(2) + ' ' + (y - r).toFixed(2);
+  for (var i = 1; i < 5; i++) {
+    var a1 = -Math.PI / 2 + i * (2 * Math.PI / 5);
+    var a0 = a1 - Math.PI / 5;
+    out += ' L ' + (x + Math.cos(a0) * r * 0.46).toFixed(2) + ' ' + (y + Math.sin(a0) * r * 0.46).toFixed(2);
+    out += ' L ' + (x + Math.cos(a1) * r).toFixed(2) + ' ' + (y + Math.sin(a1) * r).toFixed(2);
+  }
+  out += ' Z" fill="' + fill + '"' + (stroke && sw ? ' stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"' : '') + '/>';
+  return out;
+}
+
+function wizardHat(c, u) {
+  var y = c.hy - c.hry * 0.90;
+  var k = c.hrx / 50;
+  var t = 'translate(120 ' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ') rotate(-4)';
+  return '<g class="catHat" transform="' + t + '">' +
+    '<ellipse cx="0" cy="1" rx="35" ry="9.5" fill="url(#' + u + 'hat)" stroke="#5d50a8" stroke-width="2.4"/>' +
+    '<path d="M-21 0 C-15 -20 -4 -38 7 -49 C11 -53 17 -51 18 -45 C22 -28 23 -12 21 0 Z" fill="url(#' + u + 'hat)" stroke="#5d50a8" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M-20 -3 Q -1 2 20 -3" fill="none" stroke="url(#' + u + 'gold)" stroke-width="5.4" stroke-linecap="round"/>' +
+    starShape(-7, -21, 5.2, '#fff6cc') +
+    starShape(9, -34, 3.8, '#fff6cc') +
+    starShape(1, -9, 3.2, '#ffeaa8') +
+    '</g>';
+}
+
+function wand(c, u) {
+  var x = 120 + c.bw * 0.86, y0 = 222 - c.bw * 0.40, y1 = y0 - c.bw * 1.12, x1 = x + 12;
+  return '<g class="catWand">' +
+    '<circle cx="' + x1.toFixed(1) + '" cy="' + (y1 - 5).toFixed(1) + '" r="14" fill="url(#' + u + 'aura)" opacity=".95"/>' +
+    '<path d="M' + x.toFixed(1) + ' ' + y0.toFixed(1) + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '" stroke="#b8863f" stroke-width="5.4" stroke-linecap="round"/>' +
+    '<path d="M' + x.toFixed(1) + ' ' + y0.toFixed(1) + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '" stroke="#f3dcae" stroke-width="2.2" stroke-linecap="round"/>' +
+    starShape(x1, y1 - 6, 11, 'url(#' + u + 'gold)', '#b17a12', 1.8) +
+    '</g>';
+}
+
+function rainbowSash(c, u) {
+  var bt = c.bt, bw = c.bw, gy = 222, bh = gy - bt;
+  var x0 = 120 - bw * 0.80, y0 = bt + bh * 0.10;
+  var x1 = 120 + bw * 0.74, y1 = gy - bh * 0.10;
+  var d = 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' Q 120 ' + (y0 + (y1 - y0) * 0.62).toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+  var cols = ['#ffb3ca', '#ffd98c', '#a9ecd2', '#b8dbff'];
+  var out = '<g clip-path="url(#' + u + 'bodyclip)">';
+  for (var i = 0; i < cols.length; i++) {
+    out += '<path d="' + d + '" fill="none" stroke="' + cols[i] + '" stroke-width="5.6" stroke-linecap="round" transform="translate(0 ' + ((i - 1.5) * 5.4).toFixed(2) + ')"/>';
+  }
+  out += '</g>';
+  out += '<g transform="translate(' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ') rotate(-18) scale(0.66)">' +
+    '<path d="M0 0 C -15 -13 -29 -7 -25 6 C -22 16 -8 13 0 4 Z" fill="url(#' + u + 'pink)" stroke="#c96a8c" stroke-width="2.6"/>' +
+    '<path d="M0 0 C 15 -13 29 -7 25 6 C 22 16 8 13 0 4 Z" fill="url(#' + u + 'pink)" stroke="#c96a8c" stroke-width="2.6"/>' +
+    '<circle r="5.4" fill="#ffeaf2" stroke="#c96a8c" stroke-width="2.6"/>' +
+    '</g>';
+  return out;
+}
+
+function cloudBase(c, u) {
+  var gy = 222, w = Math.min(c.bw, 138 / c.s / 1.04);
+  var puffs = [[-1.04, -16, 0.30], [-0.62, -22, 0.40], [-0.10, -26, 0.46], [0.38, -21, 0.38], [0.88, -15, 0.29]];
+  var out = '<g class="catCloud">';
+  for (var i = 0; i < puffs.length; i++) {
+    var p = puffs[i];
+    out += '<circle cx="' + (120 + w * p[0]).toFixed(1) + '" cy="' + (gy + p[1]) + '" r="' + (w * p[2]).toFixed(1) + '" fill="url(#' + u + 'cloud)" stroke="#f6cede" stroke-width="2.2"/>';
+  }
+  out += '<circle cx="' + (120 - w * 0.72).toFixed(1) + '" cy="' + (gy - 30) + '" r="2.6" fill="#fff" opacity=".95"/>';
+  out += '<circle cx="' + (120 + w * 0.66).toFixed(1) + '" cy="' + (gy - 34) + '" r="2.2" fill="#fff" opacity=".9"/>';
+  out += '<circle cx="' + (120 + w * 0.14).toFixed(1) + '" cy="' + (gy - 44) + '" r="1.9" fill="#fff" opacity=".85"/>';
+  out += '</g>';
+  return out;
+}
+
+function horn(c, u) {
+  var y = c.hy - c.hry * 0.88, h = c.hry * 1.06, x = 120, w = 9.5;
+  return '<g class="catHorn">' +
+    '<path d="M' + (x - w) + ' ' + y + ' C ' + (x - w * 0.6) + ' ' + (y - h * 0.45) + ' ' + (x - 1) + ' ' + (y - h * 0.8) + ' ' + x + ' ' + (y - h) +
+    ' C ' + (x + w * 0.55) + ' ' + (y - h * 0.72) + ' ' + (x + w * 0.76) + ' ' + (y - h * 0.4) + ' ' + (x + w) + ' ' + y + ' Z"' +
+    ' fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M' + (x - w * 0.56) + ' ' + (y - h * 0.18) + ' Q ' + x + ' ' + (y - h * 0.30) + ' ' + (x + w * 0.56) + ' ' + (y - h * 0.18) +
+    ' M ' + (x - w * 0.34) + ' ' + (y - h * 0.44) + ' Q ' + x + ' ' + (y - h * 0.56) + ' ' + (x + w * 0.34) + ' ' + (y - h * 0.42) +
+    ' M ' + (x - w * 0.16) + ' ' + (y - h * 0.68) + ' Q ' + x + ' ' + (y - h * 0.78) + ' ' + (x + w * 0.18) + ' ' + (y - h * 0.64) + '"' +
+    ' fill="none" stroke="#b67a12" stroke-width="1.3" opacity=".6" stroke-linecap="round"/>' +
+    '<path d="M' + (x - w * 0.52) + ' ' + (y - h * 0.10) + ' L ' + (x - 1) + ' ' + (y - h * 0.86) + '" stroke="#fff8d6" stroke-width="1.8" opacity=".8" stroke-linecap="round"/>' +
+    '</g>';
+}
+
+function mane(c, u) {
+  var hy = c.hy, hrx = c.hrx, hry = c.hry, gy = 222;
+  function strand(d, spread, lift, w) {
+    var x0 = 120 + d * hrx * 0.90, y0 = hy + hry * 0.24;
+    var x1 = 120 + d * hrx * (0.92 + spread), y1 = gy - 26 - lift;
+    var c1x = 120 + d * hrx * (0.92 + spread * 1.85), c1y = hy + hry * 1.30;
+    var c2x = 120 + d * hrx * (0.92 + spread * 1.62), c2y = y1 - 44;
+    return '<path d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) +
+      ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"' +
+      ' fill="none" stroke="url(#' + u + 'aur)" stroke-width="' + w + '" stroke-linecap="round"/>';
+  }
+  return '<g class="catMane">' +
+    strand(-1, 0.62, 4, 13) + strand(1, 0.62, 4, 13) +
+    strand(-1, 0.36, 46, 10) + strand(1, 0.36, 46, 10) +
+    '</g>';
+}
+
+function queenCrown(c, u) {
+  var y = c.hy - c.hry * 0.94;
+  var k = (c.hrx / 50) * 1.06;
+  return '<g class="catQCrown" transform="translate(120 ' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ')">' +
+    '<ellipse cx="0" cy="2" rx="34" ry="9" fill="#fff3bd" opacity=".5"/>' +
+    '<path d="M-30 5 L-34 -21 L-17 -9 L-10 -28 L0 -11 L10 -28 L17 -9 L34 -21 L30 5 Z" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<rect x="-30" y="3" width="60" height="8" rx="4" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2"/>' +
+    '<circle cx="0" cy="-15" r="4" fill="#ff8fb0" stroke="#c96a8c" stroke-width="1.2"/>' +
+    '<circle cx="-20" cy="-6" r="3" fill="#8fd8ff" stroke="#5aa8d8" stroke-width="1.1"/>' +
+    '<circle cx="20" cy="-6" r="3" fill="#8fd8ff" stroke="#5aa8d8" stroke-width="1.1"/>' +
+    '<circle cx="-8" cy="7" r="2.2" fill="#a9ecd2"/><circle cx="8" cy="7" r="2.2" fill="#ffd98c"/>' +
+    '</g>';
+}
+
+function rings(c, u) {
+  var cy = c.bt + (222 - c.bt) * 0.46, bw = Math.min(c.bw * 1.52, 138 / c.s) / 1.52;
+  var bands = [[1.52, 0.36, -16, '#ffe6a8', 1.9], [1.34, 0.31, 14, '#cfe6ff', 1.6], [1.12, 0.25, -3, '#ffd6ef', 1.4]];
+  var out = '<g class="catRings" fill="none">';
+  for (var i = 0; i < bands.length; i++) {
+    var b = bands[i];
+    out += '<ellipse cx="120" cy="' + cy.toFixed(1) + '" rx="' + (bw * b[0]).toFixed(1) + '" ry="' + (bw * b[1]).toFixed(1) + '" stroke="' + b[3] + '" stroke-width="' + b[4] + '" stroke-dasharray="3 9" opacity=".85" transform="rotate(' + b[2] + ' 120 ' + cy.toFixed(1) + ')"/>';
+  }
+  out += '<circle cx="' + (120 - bw * 1.52).toFixed(1) + '" cy="' + (cy - 8).toFixed(1) + '" r="3.2" fill="#fff6c8"/>';
+  out += '<circle cx="' + (120 + bw * 1.50).toFixed(1) + '" cy="' + (cy + 10).toFixed(1) + '" r="2.6" fill="#ffe9a8"/>';
   out += '</g>';
   return out;
 }
@@ -1258,6 +1505,7 @@ function sparkleFx(c) {
     if (sc) sc.textContent = String(Math.round(state.stars));
     var ss = $("#sheetStars");
     if (ss) ss.textContent = String(Math.round(state.stars));
+    if (dexBuilt) updateDex();
     renderCat(idx);
   }
 
@@ -1316,7 +1564,7 @@ function sparkleFx(c) {
     say("나 컸다냥!");
     helperSay("우와! " + LEVELS[idx].name + "가 되었어요!");
     Sound.chime();
-    toast("성장! " + LEVELS[idx].name);
+    toast(idx === LEVELS.length - 1 ? "🎉 15단계 완성! " + LEVELS[idx].name : "성장! " + LEVELS[idx].name);
   }
 
   /* ---------- fx ---------- */
@@ -1737,6 +1985,125 @@ function sparkleFx(c) {
     if (sheet) sheet.hidden = true;
   }
 
+  /* ---------- 도감 ---------- */
+  var dexBuilt = false;
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  function buildDex() {
+    var grid = $("#dexGrid");
+    if (!grid || dexBuilt) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < CAT_STAGES.length; i++) {
+      (function (lv) {
+        var c = CAT_STAGES[lv];
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "dcard";
+        card.setAttribute("data-lv", String(lv));
+
+        var num = document.createElement("span");
+        num.className = "dcard__num";
+        num.textContent = pad2(lv + 1);
+
+        var art = document.createElement("div");
+        art.className = "dcard__art";
+        art.innerHTML = catSVG(lv, "stagecat");
+
+        var nm = document.createElement("b");
+        nm.textContent = c.name;
+
+        var need = document.createElement("small");
+        need.textContent = lv === 0 ? "시작" : "XP " + c.need;
+
+        card.appendChild(num);
+        card.appendChild(art);
+        card.appendChild(nm);
+        card.appendChild(need);
+        card.addEventListener("click", function () { openDexView(lv); });
+        frag.appendChild(card);
+      })(i);
+    }
+    grid.appendChild(frag);
+    dexBuilt = true;
+  }
+
+  function updateDex() {
+    var idx = stageIndex();
+    var grid = $("#dexGrid");
+    if (grid) {
+      var cards = grid.children;
+      for (var i = 0; i < cards.length; i++) {
+        var el = cards[i];
+        var lv = parseInt(el.getAttribute("data-lv"), 10) || 0;
+        var done = lv <= idx;
+        var now = el.querySelector(".dcard__now");
+        el.classList.toggle("is-done", done);
+        el.classList.toggle("is-locked", !done);
+        el.classList.toggle("is-now", lv === idx);
+        if (lv === idx && !now) {
+          var tag = document.createElement("span");
+          tag.className = "dcard__now";
+          tag.textContent = "지금";
+          el.appendChild(tag);
+        } else if (lv !== idx && now && now.parentNode) {
+          now.parentNode.removeChild(now);
+        }
+      }
+    }
+    var cnt = $("#dexCount");
+    if (cnt) cnt.textContent = (idx + 1) + " / " + CAT_STAGES.length;
+    var dc = $("#docCount");
+    if (dc) dc.textContent = (idx + 1) + "/" + CAT_STAGES.length;
+    var hint = $("#dexHint");
+    if (hint) {
+      var next = CAT_STAGES[idx + 1];
+      if (next) {
+        hint.textContent = "지금 " + (idx + 1) + "단계 " + CAT_STAGES[idx].name + "! 다음 단계까지 XP " + Math.max(0, Math.ceil(next.need - state.xp)) + " 남았어요.";
+      } else {
+        hint.textContent = "15단계 " + CAT_STAGES[idx].name + " 완성! 아리가 최고예요 🎉";
+      }
+    }
+  }
+
+  function openDex() {
+    buildDex();
+    updateDex();
+    var sheet = $("#dexSheet");
+    if (sheet) sheet.hidden = false;
+    Sound.pop();
+  }
+
+  function closeDex() {
+    var sheet = $("#dexSheet");
+    if (sheet) sheet.hidden = true;
+    closeDexView();
+  }
+
+  function openDexView(lv) {
+    var c = CAT_STAGES[lv];
+    if (!c) return;
+    var idx = stageIndex();
+    var unlocked = lv <= idx;
+    var art = $("#dexViewArt");
+    if (art) {
+      art.innerHTML = catSVG(lv, "stagecat");
+      art.classList.toggle("is-locked", !unlocked);
+    }
+    var nm = $("#dexViewName");
+    if (nm) nm.textContent = (lv + 1) + "단계 · " + c.name;
+    var tip = $("#dexViewTip");
+    if (tip) tip.textContent = unlocked ? c.tip : "아직 자라지 않았어요. XP " + c.need + "을 모으면 만날 수 있어요!";
+    var view = $("#dexView");
+    if (view) view.hidden = false;
+    Sound.pop();
+  }
+
+  function closeDexView() {
+    var view = $("#dexView");
+    if (view) view.hidden = true;
+  }
+
   /* ---------- reset / hero / sound ---------- */
   function openReset() {
     var m = $("#resetModal");
@@ -1844,6 +2211,21 @@ function sparkleFx(c) {
     var shopBtn = $("#shopBtn");
     if (shopBtn) shopBtn.addEventListener("click", openShop);
 
+    var docBtn = $("#docBtn");
+    if (docBtn) docBtn.addEventListener("click", openDex);
+    var dexClose = $("#dexClose");
+    if (dexClose) dexClose.addEventListener("click", closeDex);
+    var dexBack = $("#dexBack");
+    if (dexBack) dexBack.addEventListener("click", closeDex);
+    var dexViewClose = $("#dexViewClose");
+    if (dexViewClose) dexViewClose.addEventListener("click", closeDexView);
+    var dexView = $("#dexView");
+    if (dexView) {
+      dexView.addEventListener("click", function (e) {
+        if (e.target === dexView) closeDexView();
+      });
+    }
+
     var sheetClose = $("#sheetClose");
     if (sheetClose) sheetClose.addEventListener("click", closeShop);
     var sheetBack = $("#sheetBack");
@@ -1871,6 +2253,8 @@ function sparkleFx(c) {
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
+        closeDexView();
+        closeDex();
         closeSnacks();
         closeShop();
         closeReset();

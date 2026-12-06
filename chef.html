@@ -99,6 +99,12 @@ a{color:inherit}
 .chip--coin{background:#fff8e6; border-color:#ffe7b8; color:#a77712}
 .chip--combo{background:#ffeef4; border-color:#ffd6e2; color:#b8506f; margin-left:auto}
 .chip--mode{background:#f2fbf6; border-color:#cdeede; color:#3f8f74; font-weight:800}
+.chip b{font-weight:900}
+@media (max-width:470px){
+  .stageT{display:none}
+  .chip--mode .modeT{display:none}
+  .chip{padding:3px 7px; font-size:10px}
+}
 .timer{
   max-width:860px; margin:5px auto 0; height:7px; border-radius:99px;
   background:#f2e9ee; overflow:hidden;
@@ -245,14 +251,15 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 .hat i:nth-child(3){right:0}
 .hat span{position:absolute; left:6%; right:6%; bottom:4%; height:34%; border-radius:7px; background:linear-gradient(180deg,#fff,#f2ecf3); box-shadow:inset 0 -2px 0 #e2d8e4}
 .plateBox{
-  position:absolute; right:5%; bottom:calc(36% + 4px); width:min(62%,250px);
+  position:absolute; right:5%; bottom:calc(36% + 4px); width:min(54%,210px);
   display:flex; flex-direction:column; align-items:center; z-index:3;
 }
 .stack{width:100%; display:flex; flex-direction:column-reverse; align-items:center; gap:1px; min-height:6px; padding-bottom:1px}
 .plate{
-  width:104%; height:15px; border-radius:50%;
-  background:linear-gradient(180deg,#ffffff,#eae4f0 70%,#ddd5e6);
-  box-shadow:0 5px 0 -1px #d9d1e2, 0 12px 18px -12px rgba(90,60,100,.65);
+  width:104%; height:16px; border-radius:50%;
+  background:linear-gradient(180deg,#ffffff,#efe9f4 62%,#ddd4e6);
+  border:1px solid #fbf8fd;
+  box-shadow:0 6px 0 -1px #d5cbe0, 0 14px 20px -12px rgba(90,60,100,.55);
 }
 
 /* 재료 한 층 */
@@ -267,46 +274,46 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 @keyframes wob{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .miniOrder .layer{height:6px !important; border-radius:4px; box-shadow:none; animation:none}
 
-.l-bunBottom{width:74%; height:15px; border-radius:5px 5px 13px 13px; background:linear-gradient(180deg,#fbe7c0,#eec281)}
-.l-bunTop{width:84%; height:21px; border-radius:22px 22px 7px 7px;
+.l-bunBottom{width:74%; height:17px; border-radius:5px 5px 14px 14px; background:linear-gradient(180deg,#fbe7c0,#eec281)}
+.l-bunTop{width:84%; height:23px; border-radius:24px 24px 7px 7px;
   background:
     radial-gradient(circle at 30% 30%, #fff8e6 0 4%, transparent 5%),
     radial-gradient(circle at 62% 24%, #fff8e6 0 4%, transparent 5%),
     radial-gradient(circle at 46% 56%, #fff8e6 0 3.5%, transparent 4.5%),
     radial-gradient(circle at 76% 52%, #fff8e6 0 3%, transparent 4%),
     linear-gradient(180deg,#fde9c4,#eebd76)}
-.l-patty{width:81%; height:14px; border-radius:7px;
+.l-patty{width:81%; height:16px; border-radius:7px;
   background:
     radial-gradient(circle at 22% 62%, rgba(60,26,10,.32) 0 3%, transparent 4%),
     radial-gradient(circle at 52% 38%, rgba(60,26,10,.28) 0 3%, transparent 4%),
     radial-gradient(circle at 78% 66%, rgba(60,26,10,.26) 0 3%, transparent 4%),
     linear-gradient(180deg,#8a5433,#5d331d)}
-.l-cheese{width:87%; height:9px; border-radius:4px 4px 6px 6px;
+.l-cheese{width:87%; height:10px; border-radius:4px 4px 6px 6px;
   background:linear-gradient(180deg,#ffe483,#ffbf2b);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 2px 0 rgba(255,180,20,.35)}
-.l-lettuce{width:90%; height:10px; border-radius:10px 10px 4px 4px;
+.l-lettuce{width:90%; height:11px; border-radius:10px 10px 4px 4px;
   background:linear-gradient(180deg,#d3f2a4,#8fd257);
   box-shadow:inset 0 3px 0 rgba(255,255,255,.4), 0 2px 0 rgba(120,190,60,.3)}
-.l-tomato{width:79%; height:9px; border-radius:5px;
+.l-tomato{width:79%; height:10px; border-radius:5px;
   background:linear-gradient(180deg,#ff9d8e,#e64f40);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
-.l-egg{width:85%; height:13px; border-radius:50%;
+.l-egg{width:85%; height:14px; border-radius:50%;
   background:radial-gradient(ellipse at 50% 42%, #ffd45c 0 24%, #fffdf4 30%, #fff8e4 100%)}
-.l-sponge{width:79%; height:17px; border-radius:6px;
+.l-sponge{width:79%; height:19px; border-radius:6px;
   background:
     radial-gradient(circle at 26% 42%, rgba(196,146,74,.3) 0 2.5%, transparent 3.5%),
     radial-gradient(circle at 68% 66%, rgba(196,146,74,.26) 0 2.5%, transparent 3.5%),
     linear-gradient(180deg,#fae4b8,#e9c181)}
-.l-cream{width:85%; height:10px; border-radius:7px; background:linear-gradient(180deg,#fffefb,#f0e6d6); box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}
-.l-jam{width:81%; height:9px; border-radius:6px; background:linear-gradient(180deg,#ff9bb2,#e14a70)}
-.l-choco{width:85%; height:10px; border-radius:6px; background:linear-gradient(180deg,#8f5c40,#643823)}
-.l-blueberry{width:83%; height:12px; border-radius:7px;
+.l-cream{width:85%; height:11px; border-radius:7px; background:linear-gradient(180deg,#fffefb,#f0e6d6); box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}
+.l-jam{width:81%; height:10px; border-radius:6px; background:linear-gradient(180deg,#ff9bb2,#e14a70)}
+.l-choco{width:85%; height:11px; border-radius:6px; background:linear-gradient(180deg,#8f5c40,#643823)}
+.l-blueberry{width:83%; height:13px; border-radius:7px;
   background:
     radial-gradient(circle at 28% 50%, #c8b3f2 0 5%, transparent 6%),
     radial-gradient(circle at 64% 44%, #c8b3f2 0 5%, transparent 6%),
     radial-gradient(circle at 86% 62%, #c8b3f2 0 4%, transparent 5%),
     linear-gradient(180deg,#a486e0,#6d4cba)}
-.l-strawberry{width:70%; height:15px; border-radius:52% 52% 14px 14px; background:linear-gradient(180deg,#ff949c,#e23a50)}
+.l-strawberry{width:70%; height:16px; border-radius:52% 52% 14px 14px; background:linear-gradient(180deg,#ff949c,#e23a50)}
 .l-strawberry::before{
   content:""; position:absolute; left:50%; top:-4px; transform:translateX(-50%);
   width:52%; height:7px; border-radius:50% 50% 30% 30%;
@@ -408,7 +415,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   .acts{gap:7px}
   .act{padding:12px 8px; font-size:13.5px}
   .act--go{font-size:15px}
-  .plateBox{width:min(56%,270px)}
+  .plateBox{width:min(48%,232px)}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -1107,7 +1114,11 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   function renderHud() {
     var st = stageConfig();
     var hs = $("hudStage");
-    if (hs) hs.textContent = S.stage + "단계 · " + st.title;
+    if (hs) {
+      hs.textContent = "";
+      hs.appendChild(h("b", null, S.stage + "단계"));
+      hs.appendChild(h("span", "stageT", " · " + st.title));
+    }
     var ho = $("hudOrders");
     if (ho) ho.textContent = "주문 " + Math.min(S.done + 1, st.orders) + " / " + st.orders;
     var hc = $("hudCoins");
@@ -1131,7 +1142,11 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 
   function renderMode() {
     var chip = $("modeChip");
-    if (chip) chip.textContent = S.mode === "speed" ? "⏱️ 스피드 도전" : "🌿 느긋하게";
+    if (chip) {
+      chip.textContent = "";
+      chip.appendChild(h("span", null, S.mode === "speed" ? "⏱️" : "🌿"));
+      chip.appendChild(h("span", "modeT", S.mode === "speed" ? " 스피드 도전" : " 느긋하게"));
+    }
     var list = document.querySelectorAll ? document.querySelectorAll("#modePick .mode") : [];
     for (var i = 0; i < list.length; i++) {
       list[i].classList.toggle("is-on", list[i].dataset.mode === S.mode);

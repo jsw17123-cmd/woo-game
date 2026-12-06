@@ -1430,11 +1430,29 @@ html[data-theme="dark"] .toast {
   }
 
   .booths--wide .booth {
-    flex: 0 0 calc(25% - 4px);
+    flex: 0 0 calc(16.666% - 4.2px);
   }
 
   .booths--wide .booths .booth {
-    flex: 0 0 calc(25% - 4px);
+    flex: 0 0 calc(16.666% - 4.2px);
+  }
+
+  .booths--wide .booth__main {
+    padding: 6px 2px 3px;
+  }
+
+  .booths--wide .booth__icon {
+    font-size: 15px;
+  }
+
+  .booths--wide .booth__label {
+    font-size: 8.5px;
+    line-height: 1.22;
+  }
+
+  .booths--wide .booth__go {
+    padding: 3px 5px;
+    font-size: 9px;
   }
 
   .booth__status {

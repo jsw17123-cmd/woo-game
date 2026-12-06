@@ -254,6 +254,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   position:absolute; right:4%; bottom:calc(32% - 1px); width:min(58%,240px);
   display:flex; flex-direction:column; align-items:center; z-index:3;
 }
+.plateBox.is-cake{width:min(50%,200px)}
 .stack{width:100%; display:flex; flex-direction:column-reverse; align-items:center; gap:1px; min-height:6px; padding-bottom:1px}
 .plate{
   width:106%; height:20px; border-radius:50%;
@@ -299,21 +300,21 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
 .l-egg{width:85%; height:14px; border-radius:50%;
   background:radial-gradient(ellipse at 50% 42%, #ffd45c 0 24%, #fffdf4 30%, #fff8e4 100%)}
-.l-sponge{width:79%; height:19px; border-radius:6px;
+.l-sponge{width:70%; height:21px; border-radius:7px;
   background:
     radial-gradient(circle at 26% 42%, rgba(196,146,74,.3) 0 2.5%, transparent 3.5%),
     radial-gradient(circle at 68% 66%, rgba(196,146,74,.26) 0 2.5%, transparent 3.5%),
     linear-gradient(180deg,#fae4b8,#e9c181)}
-.l-cream{width:85%; height:11px; border-radius:7px; background:linear-gradient(180deg,#fffefb,#f0e6d6); box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}
-.l-jam{width:81%; height:10px; border-radius:6px; background:linear-gradient(180deg,#ff9bb2,#e14a70)}
-.l-choco{width:85%; height:11px; border-radius:6px; background:linear-gradient(180deg,#8f5c40,#643823)}
-.l-blueberry{width:83%; height:13px; border-radius:7px;
+.l-cream{width:76%; height:12px; border-radius:7px; background:linear-gradient(180deg,#fffefb,#f0e6d6); box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}
+.l-jam{width:72%; height:10px; border-radius:6px; background:linear-gradient(180deg,#ff9bb2,#e14a70)}
+.l-choco{width:76%; height:12px; border-radius:6px; background:linear-gradient(180deg,#8f5c40,#643823)}
+.l-blueberry{width:74%; height:13px; border-radius:7px;
   background:
     radial-gradient(circle at 28% 50%, #c8b3f2 0 5%, transparent 6%),
     radial-gradient(circle at 64% 44%, #c8b3f2 0 5%, transparent 6%),
     radial-gradient(circle at 86% 62%, #c8b3f2 0 4%, transparent 5%),
     linear-gradient(180deg,#a486e0,#6d4cba)}
-.l-strawberry{width:70%; height:16px; border-radius:52% 52% 14px 14px; background:linear-gradient(180deg,#ff949c,#e23a50)}
+.l-strawberry{width:62%; height:16px; border-radius:52% 52% 14px 14px; background:linear-gradient(180deg,#ff949c,#e23a50)}
 .l-strawberry::before{
   content:""; position:absolute; left:50%; top:-4px; transform:translateX(-50%);
   width:52%; height:7px; border-radius:50% 50% 30% 30%;
@@ -420,6 +421,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
   .act{padding:12px 8px; font-size:13.5px}
   .act--go{font-size:15px}
   .plateBox{width:min(56%,290px)}
+  .plateBox.is-cake{width:min(46%,235px)}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -518,7 +520,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
               <div class="hat" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
               <img id="chefImg" src="char_boy2.png" alt="요리사 성우">
             </div>
-            <div class="plateBox">
+            <div class="plateBox" id="plateBox">
               <div class="stack" id="stack"></div>
               <div class="plate"></div>
             </div>
@@ -1046,6 +1048,8 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
     }
 
     var cust = customerPool()[S.custIdx] || customerPool()[0];
+    var pb = $("plateBox");
+    if (pb) pb.classList.toggle("is-cake", o.menu === "cake");
     var face = $("customerFace");
     if (face) {
       face.textContent = "";

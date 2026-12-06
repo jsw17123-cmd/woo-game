@@ -531,9 +531,20 @@ main {
   opacity: 0.94;
 }
 
-/* 부스가 열 개가 되면 한 줄에 조금 더 촘촘하게 */
+/* 부스가 열 개를 넘으면 두 줄로 나누어 겹치지 않게 */
 .booths--dense .booth {
   overflow: hidden;
+}
+
+@media (min-width: 761px) {
+  .booths--wide {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+
+  .booths--wide .booth {
+    flex: 0 0 calc((100% - 45px) / 6);
+  }
 }
 
 @media (min-width: 761px) {
@@ -1416,6 +1427,14 @@ html[data-theme="dark"] .toast {
 
   .booths .booth {
     flex: 0 0 calc(20% - 4px);
+  }
+
+  .booths--wide .booth {
+    flex: 0 0 calc(25% - 4px);
+  }
+
+  .booths--wide .booths .booth {
+    flex: 0 0 calc(25% - 4px);
   }
 
   .booth__status {

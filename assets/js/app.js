@@ -14,6 +14,7 @@
   var FEED_URL = "./feed-animals.html";
   var SCHOOL_URL = "./school-life.html";
   var CUBE_URL = "./cube-puzzle.html";
+  var RACE_URL = "./racing.html";
 
   var PEOPLE = {
     eunwoo: {
@@ -335,6 +336,32 @@
         ["3", "여섯 면을 모두 같은 색으로 맞추면 색종이가 터져요."]
       ],
       cta: "▶ 바로 플레이"
+    },
+    {
+      id: "racing",
+      kind: "game",
+      title: "몽글 카트 레이싱",
+      emoji: ["🏎️", "⭐", "🌈"],
+      badge: "PLAY",
+      desc: "성우·은우·아리와 함께 네 코스를 달려요. 별 코인을 모으고 무지개 부스터로 튀어 나가 체커 깃발까지!",
+      chips: ["코스 4개", "주인공 3명", "무료"],
+      href: RACE_URL,
+      status: "지금 바로 플레이",
+      role: "지금 놀 수 있는 게임",
+      panelTag:
+        "햇살 공원·바다 도로·별빛 야간·무지개 서킷 네 코스를 달리는 어린이 카트 레이싱이에요. 길의 별 코인을 모으고 무지개 부스터를 쓰면 잠깐 빨라지며 부딪혀도 괜찮아요. 콘이나 물웅덩이에 부딪히면 잠깐 돌며 느려질 뿐, 멈추지 않고 결승선까지 갈 수 있어요.",
+      stats: [
+        ["코스", "4개"],
+        ["주인공", "성우 · 은우 · 아리"],
+        ["조작", "버튼 · 키보드 · 드래그"],
+        ["이용료", "무료"]
+      ],
+      items: [
+        ["1", "코스를 고르면 3·2·1 하고 출발해요."],
+        ["2", "◀ ▶ 버튼이나 ← → 키로 차를 움직여요."],
+        ["3", "별 코인과 ⚡ 부스터를 모아 결승선까지 달려요."]
+      ],
+      cta: "▶ 바로 플레이"
     }
   ];
 
@@ -408,6 +435,13 @@
       label: "몽글 큐브 맞추기",
       status: "지금 바로 입장",
       link: CUBE_URL
+    },
+    {
+      id: "racing",
+      icon: "🏎️",
+      label: "몽글 카트 레이싱",
+      status: "지금 바로 입장",
+      link: RACE_URL
     }
   ];
 
@@ -502,6 +536,7 @@
     if (!host) return;
     host.textContent = "";
     host.classList.toggle("booths--dense", BOOTHS.length >= 10);
+    host.classList.toggle("booths--wide", BOOTHS.length > 10);
     BOOTHS.forEach(function (b) {
       var wrap = h("div", "booth" + (b.link ? "" : " booth--soon"));
       wrap.dataset.id = b.id;

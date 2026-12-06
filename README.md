@@ -18,6 +18,7 @@
 | `feed-animals.html` | 🥕 냠냠 먹이 던지기 (실제 게임) |
 | `school-life.html` | 🏫 몽글 학교 하루 (실제 게임) |
 | `cube-puzzle.html` | 🧊 몽글 큐브 맞추기 (실제 게임) |
+| `racing.html` | 🏎️ 몽글 카트 레이싱 (실제 게임) |
 | `assets/img/char-eunwoo.webp` | 은우 3등신 캐릭터 |
 | `assets/img/char-seongwoo.webp` | 성우 3등신 캐릭터 |
 | `assets/img/char-cat-mascot.webp` | 아리 (은빛 태비 마스코트) |
@@ -265,8 +266,32 @@
 - 🧒 성우 (`char_boy2.png`), 🧒 은우 (`char_jeju.png`), 🐱 아리 (`char_cat_new.png`)
 - 오른쪽 위 얼굴(⇄)을 눌러 바꿀 수 있어요. 한 면을 다 맞출 때마다 말풍선으로 응원해 줘요.
 
+## 🏎️ 몽글 카트 레이싱
+
+성우·은우·아리와 함께 달리는 어린이 카트 레이싱이에요.
+체커 깃발까지 달리며 별 코인을 모으고, 무지개 부스터로 튀어 나가요.
+
+### 코스와 주인공
+- 🌸 **햇살 공원**, 🏖️ **바다 도로**, 🌙 **별빛 야간**, 🌈 **무지개 서킷** 네 코스가 있어요.
+- 주인공은 🧒 성우(`char_boy2.png`), 🧒 은우(`char_jeju.png`), 🐱 아리(`char_cat_new.png`) 중에 고를 수 있고,
+  나머지 두 친구는 길 위의 친구 카트로 함께 달려요.
+
+### 조작
+- 화면 아래 **◀ · ⚡부스터 · ▶** 버튼, 또는 `← →` `A D` 키로 운전해요. 화면을 끌어도 차가 움직여요.
+- `Space` 는 부스터. 길에서 주운 ⚡ 부스터를 최대 3개까지 모아 두었다가 한 번에 써요.
+
+### 놀이 방법
+- ⭐ 별 코인을 모으면 점수가 되고, 별점을 받는 데에도 쓰여요.
+- ⚡ 무지개 부스터를 쓰면 잠깐 아주 빨라지고, 그동안은 콘과 물웅덩이를 그냥 지나가요.
+- 콘·물웅덩이·친구 카트에 부딪히면 잠깐 빙글 돌며 느려질 뿐, 멈추거나 끝나지 않아요. 언제나 결승선까지 갈 수 있어요.
+- 결승선을 지나면 순위(🥇·🥈·🥉)와 별 1~3개, 완주 기록을 보여 주고 색종이가 터져요.
+
+### 기록
+- 코스마다 가장 빠른 기록과 가장 많은 별을 브라우저(`localStorage` 키 `woo-racing-v1`)에 저장해요.
+- 고른 주인공과 마지막 코스, 소리 설정도 함께 저장됩니다.
+
 ## 실행
 
 빌드 도구 없이 HTML·CSS·JS·이미지 파일만으로 동작해요. 외부 라이브러리·글꼴·CDN은 쓰지 않습니다.
-`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cow-escape.html` · `cow-push.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `archery.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` 을 열면 해당 게임이 바로 시작됩니다.
+`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cow-escape.html` · `cow-push.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `archery.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` 을 열면 해당 게임이 바로 시작됩니다.
 GitHub Pages: <https://jsw17123-cmd.github.io/woo-game/>

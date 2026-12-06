@@ -403,7 +403,7 @@ main {
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 1px 14px rgba(4, 22, 36, 0.7);
-  max-width: 34ch;
+  max-width: 56ch;
   line-height: 1.5;
 }
 

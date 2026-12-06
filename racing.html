@@ -1854,7 +1854,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     if (ui.timeVal) ui.timeVal.textContent = fmtTime(S.time);
     var pct = track ? clamp(S.pos / track.len, 0, 1) : 0;
     if (ui.progFill) ui.progFill.style.width = (pct * 100).toFixed(1) + "%";
-    if (ui.progKart) ui.progKart.style.left = (pct * 100).toFixed(1) + "%";
+    if (ui.progKart) ui.progKart.style.left = (pct * 97).toFixed(1) + "%";
 
     var p = currentPlace();
     if (ui.placeVal) ui.placeVal.textContent = p + "위";

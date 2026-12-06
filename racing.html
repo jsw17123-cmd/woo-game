@@ -747,7 +747,20 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
   function showStart() {
     S.mode = "start";
     S.finished = false;
+    S.coins = 0;
+    S.boosters = 0;
+    S.time = 0;
+    S.pos = 0;
+    S.speed = 0;
+    S.playerX = 0;
+    S.steerV = 0;
+    S.place = 1;
+    S.bumpT = 0;
+    S.boostT = 0;
+    S.spinT = 0;
     particles = [];
+    track = buildTrack(courseDef());
+    makeRivals();
     stopEngine();
     if (ui.startScreen) ui.startScreen.hidden = false;
     if (ui.finishScreen) ui.finishScreen.hidden = true;

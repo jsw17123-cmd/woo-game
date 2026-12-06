@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chef check</title>
+<style>
+  html,body{margin:0;background:#8b8b95;font-family:sans-serif}
+  .frameBox{position:absolute;left:0;top:0;overflow:hidden}
+  iframe{border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div class="frameBox" id="box"><iframe id="f" src="./chef.html"></iframe></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "390", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  var stage = parseInt(q.get("stage") || "1", 10);
+  var act = q.get("act") || "";
+  var mode = q.get("mode") || "comfy";
+  var box = document.getElementById("box");
+  var f = document.getElementById("f");
+  var srcUrl = q.get("src") || "./chef.html";
+  f.src = srcUrl + (srcUrl.indexOf("?") >= 0 ? "&" : "?") + "v=" + Date.now();
+  box.style.width = w + "px"; box.style.height = h + "px";
+  f.style.width = w + "px"; f.style.height = h + "px";
+  f.addEventListener("load", function(){
+    var W = f.contentWindow;
+    var T = W.__chefTest;
+    if (!T || !act) return;
+    var s = T.S;
+    s.stars = [3,3,3,3,3];
+    T.setHero(parseInt(q.get("hero") || "0", 10));
+    T.setMode(mode);
+    T.startStage(stage);
+    var ord = T.getOrder().layers.slice();
+    var i;
+    if (act === "partial") {
+      for (i = 0; i < ord.length - 1; i++) T.place(ord[i]);
+    } else if (act === "full") {
+      for (i = 0; i < ord.length; i++) T.place(ord[i]);
+    } else if (act === "wrong") {
+      var bad = ord.slice();
+      bad[1] = T.getOrder().menu === "cake" ? "choco" : "tomato";
+      if (bad[1] === ord[1]) bad[1] = ord[0];
+      for (i = 0; i < bad.length; i++) T.place(bad[i]);
+      T.serve();
+    } else if (act === "serve") {
+      for (i = 0; i < ord.length; i++) T.place(ord[i]);
+      T.serve();
+    } else if (act === "tall") {      var tall = T.makeOrder("burger", 6, Math.random, null);
+      s.order = tall; s.stack = [];
+      for (i = 0; i < tall.layers.length; i++) T.place(tall.layers[i]);
+    } else if (act === "clear") {
+      for (var n = 0; n < 8 && s.running; n++) {
+        var ord2 = T.getOrder().layers.slice();
+        if (s.pending) T.advance();
+        if (!s.running) break;
+        for (i = 0; i < ord2.length; i++) T.place(ord2[i]);
+        T.serve();
+        if (s.pending) T.advance();
+      }
+      if (s.pending) T.advance();
+    }
+    document.title = "ready:" + act + ":" + T.getOrder().menu + ":" + T.getOrder().layers.join(">");
+  });
+})();
+</script>
+</body>
+</html>

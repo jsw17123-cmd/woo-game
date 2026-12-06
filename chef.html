@@ -256,10 +256,10 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 }
 .stack{width:100%; display:flex; flex-direction:column-reverse; align-items:center; gap:1px; min-height:6px; padding-bottom:1px}
 .plate{
-  width:104%; height:16px; border-radius:50%;
-  background:linear-gradient(180deg,#ffffff,#efe9f4 62%,#ddd4e6);
-  border:1px solid #fbf8fd;
-  box-shadow:0 6px 0 -1px #d5cbe0, 0 14px 20px -12px rgba(90,60,100,.55);
+  width:106%; height:20px; border-radius:50%;
+  background:linear-gradient(180deg,#ffffff,#f4eff9 55%,#e2d9ec);
+  border:1.5px solid #fff;
+  box-shadow:0 7px 0 -2px #d6cbe3, 0 12px 18px -10px rgba(110,70,110,.45);
 }
 
 /* 재료 한 층 */
@@ -330,7 +330,11 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
 
 /* 재료 트레이 */
 .tray{display:grid; grid-template-columns:repeat(4,1fr); gap:5px}
-@media (min-width:600px){ .tray{grid-template-columns:repeat(7,1fr)} }
+.tray[data-count="6"]{grid-template-columns:repeat(3,1fr)}
+@media (min-width:600px){
+  .tray{grid-template-columns:repeat(7,1fr)}
+  .tray[data-count="6"]{grid-template-columns:repeat(6,1fr)}
+}
 .ing{
   display:flex; flex-direction:column; align-items:center; gap:2px;
   padding:6px 3px 5px; border-radius:14px; border:1.5px solid var(--line2);
@@ -1070,6 +1074,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; 
     if (!tray) return;
     tray.textContent = "";
     var m = MENUS[menuId];
+    tray.dataset.count = String(m.layers.length);
     for (var i = 0; i < m.layers.length; i++) {
       var id = m.layers[i], p = PARTS[id];
       var btn = h("button", "ing");

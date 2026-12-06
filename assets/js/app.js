@@ -469,6 +469,7 @@
     host.textContent = "";
     host.classList.toggle("booths--dense", BOOTHS.length >= 10);
     host.classList.toggle("booths--wide", BOOTHS.length > 10);
+    host.classList.toggle("booths--nine", BOOTHS.length === 9);
     var scene = $(".scene");
     if (scene) scene.classList.toggle("scene--tall", BOOTHS.length > 10);
     BOOTHS.forEach(function (b) {

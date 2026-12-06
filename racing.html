@@ -210,7 +210,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
 /* ── 토스트 ── */
 .toast{
-  position:absolute; left:50%; bottom:14px; transform:translate(-50%,10px);
+  position:absolute; left:50%; top:8px; transform:translate(-50%,-8px);
   z-index:25; padding:7px 14px; border-radius:999px;
   background:rgba(255,255,255,.95); border:1px solid #ffe3ef;
   font-size:12px; font-weight:850; color:#6b5b74; white-space:nowrap;
@@ -1797,12 +1797,12 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       if (w > 26) {
         var label = Math.min(14, w * 0.30);
         g.fillStyle = "rgba(255,255,255,0.86)";
-        rrect(x - label * 1.5, b.y - w * 0.86, label * 3.0, label * 0.62, label * 0.31);
+        rrect(x - label * 1.5, b.y - w * 1.02, label * 3.0, label * 0.62, label * 0.31);
         g.fill();
         g.fillStyle = "#6b5b74";
         g.font = "700 " + Math.round(label * 0.52) + "px system-ui, sans-serif";
         g.textAlign = "center";
-        g.fillText(hero.name, x, b.y - w * 0.86 + label * 0.45);
+        g.fillText(hero.name, x, b.y - w * 1.02 + label * 0.45);
         g.textAlign = "left";
       }
     }

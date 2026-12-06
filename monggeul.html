@@ -819,7 +819,7 @@ function artBack(g, r, lv, t){
     g.globalAlpha = 1;
     // 황금 날개 (깃털 세장)
     for (var w2=-1; w2<=1; w2+=2){
-      var feather = [[0.86,-0.3,0.15,0.3,-0.42],[0.98,-0.02,0.14,0.31,-0.1],[0.9,0.26,0.13,0.26,0.34]];
+      var feather = [[1.0,-0.3,0.16,0.3,-0.42],[1.14,-0.02,0.15,0.31,-0.1],[1.02,0.26,0.14,0.26,0.34]];
       for (var f4=0; f4<feather.length; f4++){
         var fw = feather[f4];
         var wg = g.createLinearGradient(0, -r*0.6, 0, r*0.6);
@@ -980,8 +980,8 @@ function artFront(g, r, lv, t){
     for (var r2=0; r2<rb.length; r2++){
       g.strokeStyle = rb[r2]; g.lineWidth = Math.max(2, r*0.055);
       g.beginPath();
-      g.moveTo(-r*0.5, r*(0.5 + r2*0.08));
-      g.quadraticCurveTo(0, r*(0.7 + r2*0.08), r*0.5, r*(0.5 + r2*0.08));
+      g.moveTo(-r*0.5, r*(0.56 + r2*0.075));
+      g.quadraticCurveTo(0, r*(0.75 + r2*0.075), r*0.5, r*(0.56 + r2*0.075));
       g.stroke();
     }
   } else if (lv === 11){

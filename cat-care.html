@@ -636,7 +636,9 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
-/* ===== 아리 15단계 성장 SVG (cat-care.html 전용) ===== */
+/* ===== 아리 15단계 성장 SVG (cat-care.html 전용) =====
+   그림은 viewBox "-30 -100 300 340" 안에 들어오도록 그립니다.
+   단계가 커져도 날개·망토·꼬리가 잘리지 않도록 넓이를 146/c.s 안으로 제한해요. */
 var CAT_STAGES = [
   { name: "꼬마 아기 냥이", need: 0,    tip: "갓 태어난 작은 솜뭉치예요.", s: 0.78, hy: 116, hrx: 64, hry: 56, bt: 170, bw: 40, ear: 1.44, cheek: 0,  ruff: 0,  crest: 0,  tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: [] },
   { name: "몽글 솜뭉치",   need: 15,   tip: "머리에 분홍 리본을 묶었어요.", s: 0.83, hy: 112, hrx: 62, hry: 54, bt: 164, bw: 45, ear: 1.34, cheek: 4,  ruff: 0,  crest: 0,  tail: "curl",  stripe: 1, eye: "baby",   pose: "baby", acc: ["bow"] },
@@ -1509,6 +1511,8 @@ function rings(c, u) {
     if (sc) sc.textContent = String(Math.round(state.stars));
     var ss = $("#sheetStars");
     if (ss) ss.textContent = String(Math.round(state.stars));
+    var dc = $("#docCount");
+    if (dc) dc.textContent = (idx + 1) + "/" + CAT_STAGES.length;
     if (dexBuilt) updateDex();
     renderCat(idx);
   }

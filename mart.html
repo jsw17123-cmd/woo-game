@@ -98,9 +98,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 .wrap{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:100%; max-width:1080px; margin:0 auto; padding:8px 10px calc(8px + var(--safe))}
 
 /* ── 시작 화면 ── */
-.start{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px}
+.start{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; display:flex; flex-direction:column}
+.start > *{flex:0 0 auto}
 .startCard{
-  display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:20px;
+  display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:20px; margin-top:auto;
   background:linear-gradient(150deg,#fff8ef,#f0fbf3 60%,#eef6ff);
   border:1px solid var(--line); box-shadow:var(--shadow);
 }
@@ -151,7 +152,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
   box-shadow:0 12px 22px -16px #2f9f79; transition:transform .08s;
 }
 .bigBtn:active{transform:scale(.98)}
-.tip{margin:8px 0 0; font-size:10.5px; font-weight:700; color:#9a8d97; line-height:1.5; word-break:keep-all; text-align:center}
+.tip{margin:8px 0 auto; font-size:10.5px; font-weight:700; color:#9a8d97; line-height:1.5; word-break:keep-all; text-align:center}
 .tip b{color:#b8506f}
 
 /* ── 플레이 화면 ── */
@@ -164,7 +165,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 }
 .memoCard__head{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:900; color:#8a6b4a}
 .memoCard__head b{font-size:11px; color:#2f8a6b; font-variant-numeric:tabular-nums}
-.memoList{display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:4px; margin-top:5px}
+.memoList{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,170px)); gap:4px; margin-top:5px}
 .memo{display:flex; align-items:center; gap:5px; padding:3px 6px; border-radius:10px; background:#f7f3ec; font-size:11px; font-weight:800; color:#5d4f58; transition:background .15s, color .15s}
 .memo__box{
   width:14px; height:14px; border-radius:5px; border:1.5px solid #d6c8ba; background:#fff;
@@ -179,8 +180,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 .shelfScroll{
   flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain; padding:2px 1px 4px; margin:0 -1px;
+  display:flex; flex-direction:column;
 }
-.shelves{display:grid; grid-template-columns:1fr; gap:7px}
+.shelves{display:grid; grid-template-columns:1fr; gap:7px; margin:auto 0; width:100%; flex:0 0 auto}
 .shelf{
   border-radius:16px; border:1px solid var(--line); padding:7px 8px 8px;
   background:linear-gradient(180deg,#fff, var(--tint,#f7f7f7));
@@ -240,8 +242,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 .act--go.is-off{filter:grayscale(.5); opacity:.72}
 
 /* ── 계산대 ── */
-.payScroll{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 1px 4px; margin:0 -1px}
-.payHead{font-size:11px; font-weight:850; color:#7a6a76; padding:2px 4px 7px; display:flex; align-items:center; gap:5px}
+.payScroll{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 1px 4px; margin:0 -1px; display:flex; flex-direction:column}
+.payScroll > *{flex:0 0 auto}
+.payHead{font-size:11px; font-weight:850; color:#7a6a76; padding:2px 4px 7px; display:flex; align-items:center; gap:5px; margin-top:auto}
 .payGrid{display:grid; grid-template-columns:1fr; gap:7px}
 .scanPanel,.receipt{border-radius:16px; background:#fff; border:1px solid var(--line); padding:8px; box-shadow:var(--shadow)}
 .panelTitle{display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:900; color:#6a5a66}
@@ -276,11 +279,12 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 .receipt__row span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .receipt__row b{font-weight:800; font-variant-numeric:tabular-nums; flex:0 0 auto}
 .receipt__row em{font-style:normal; font-size:8.5px; font-weight:900; color:#c25a83; background:#fff1f6; border-radius:5px; padding:0 3px; margin-left:3px}
+.receipt__row i{font-style:normal; font-size:11.5px; margin-right:2px}
 .receipt__empty{color:#b3a79c; font-size:10.5px; margin:4px 0; font-weight:700}
 .receipt__total{display:flex; justify-content:space-between; align-items:baseline; border-top:1.5px dashed #e2d3c4; padding-top:5px; font-size:12px; font-weight:900; color:#2f8a6b}
 .receipt__total b{font-size:13.5px; font-variant-numeric:tabular-nums}
 
-.moneyPanel{margin-top:7px; border-radius:16px; background:#fff; border:1px solid var(--line); padding:8px; box-shadow:var(--shadow)}
+.moneyPanel{margin-top:7px; margin-bottom:auto; border-radius:16px; background:#fff; border:1px solid var(--line); padding:8px; box-shadow:var(--shadow)}
 .bills{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:7px 0 6px}
 .bill{
   padding:9px 2px; border-radius:11px; border:1.5px solid #dfeae4;
@@ -296,10 +300,11 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 .moneyPanel.is-off .cardBtn{pointer-events:none}
 
 .bar--pay{gap:8px}
-.payStat{display:flex; flex-direction:column; gap:1px; font-size:9.5px; font-weight:800; color:#9a8d97; flex:1 1 auto; min-width:0}
-.payStat span{display:flex; justify-content:space-between; gap:8px}
+.payStat{display:flex; flex-direction:row; align-items:center; gap:4px 12px; flex-wrap:wrap; flex:1 1 auto; min-width:0; font-size:9.5px; font-weight:800; color:#9a8d97}
+.payStat span{display:inline-flex; align-items:baseline; gap:4px}
 .payStat b{font-size:12px; color:#2f8a6b; font-variant-numeric:tabular-nums}
 .payStat .chg b{color:#c25a83}
+.bar--pay .act--go{margin-left:auto}
 
 /* ── 결과 시트 ── */
 .overlay{
@@ -462,7 +467,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
               </div>
             </div>
             <div class="moneyPanel is-off" id="moneyPanel">
-              <div class="panelTitle"><span>💰 어떻게 계산할까요?</span><b>동전·지폐 또는 카드</b></div>
+              <div class="panelTitle"><span>💰 어떻게 계산할까요?</span><b id="payMode">동전·지폐 또는 카드</b></div>
               <div class="bills" id="bills">
                 <button class="bill" type="button" data-val="100">100원</button>
                 <button class="bill" type="button" data-val="500">500원</button>
@@ -1256,6 +1261,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
         var it = itemById(id);
         var chip = h("button", "cartChip" + (isMemo(id) ? "" : " is-extra"));
         chip.type = "button";
+        chip.title = it.name + " 빼기";
         chip.setAttribute("aria-label", it.name + " 장바구니에서 빼기");
         chip.appendChild(h("span", null, it.emoji));
         chip.appendChild(h("span", null, it.name));
@@ -1311,6 +1317,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
     renderReceipt();
     var money = $("moneyPanel");
     if (money) money.classList.toggle("is-off", !allScanned());
+    var mode = $("payMode");
+    if (mode) mode.textContent = allScanned() ? "동전·지폐 또는 카드" : "먼저 바코드를 찍어요";
     updatePayBar();
   }
 
@@ -1331,7 +1339,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
 
   function receiptRow(it, extra) {
     var row = h("div", "receipt__row");
-    var left = h("span", null, it.name);
+    var left = h("span", null, "");
+    left.appendChild(h("i", null, it.emoji));
+    left.appendChild(document.createTextNode(it.name));
     if (extra) left.appendChild(h("em", null, "메모 밖"));
     row.appendChild(left);
     row.appendChild(h("b", null, won(it.price)));
@@ -1416,11 +1426,11 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
     syncMemo();
     renderCart();
     renderHud();
-    if (r.done) {
+    if (r.extra) {
+      say(it.name + " · 메모에 없는 물건이에요. 필요 없으면 ↩️ 빼기!");
+    } else if (r.done) {
       say("메모 물건을 다 담았어요! 🛒 계산대로 가요!");
       sfxBell();
-    } else if (r.extra) {
-      say(it.name + " · 메모에 없는 물건이에요. 필요 없으면 ↩️ 빼기!");
     } else {
       say(it.name + " 담았어요! 남은 메모 " + (S.memo.length - r.found) + "개");
     }
@@ -1490,6 +1500,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
     var money = $("moneyPanel");
     if (r.all) {
       if (money) money.classList.remove("is-off");
+      var mode = $("payMode");
+      if (mode) mode.textContent = "동전·지폐 또는 카드";
       say("모두 찍었어요! 동전·지폐나 카드로 계산해요.");
       sfxCash();
     } else {
@@ -1569,7 +1581,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
       var lines = h("div", "receipt__lines");
       res.lines.forEach(function (ln) {
         var row = h("div", "receipt__row");
-        var left = h("span", null, ln.emoji + " " + ln.name);
+        var left = h("span", null, "");
+        left.appendChild(h("i", null, ln.emoji));
+        left.appendChild(document.createTextNode(ln.name));
         if (ln.extra) left.appendChild(h("em", null, "메모 밖"));
         row.appendChild(left);
         row.appendChild(h("b", null, won(ln.price)));

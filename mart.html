@@ -184,6 +184,11 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
   display:flex; flex-direction:column;
 }
 .shelves{display:grid; grid-template-columns:1fr; gap:7px; width:100%; flex:0 0 auto}
+.shopHint{display:flex; flex-direction:column; align-items:center; gap:6px; margin:auto 0; padding:16px 12px; text-align:center; color:#a9b8b0}
+.shopHint__emoji{font-size:46px; line-height:1; opacity:.6; filter:saturate(.7)}
+.shopHint b{font-size:11px; font-weight:800; line-height:1.5; word-break:keep-all; letter-spacing:-.02em}
+.shopHint.is-ready{color:#3f8f74}
+.shopHint.is-ready .shopHint__emoji{opacity:.9; filter:none}
 .shelf{
   border-radius:16px; border:1px solid var(--line); padding:7px 8px 8px;
   background:linear-gradient(180deg,#fff, var(--tint,#f7f7f7));
@@ -453,6 +458,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
           </div>
           <div class="shelfScroll" id="shelfScroll">
             <div class="shelves" id="shelves"></div>
+            <div class="shopHint" id="shopHint" aria-hidden="true">
+              <span class="shopHint__emoji">🛒</span>
+              <b>메모에 있는 물건을 모두 담으면 계산대로 갈 수 있어요</b>
+            </div>
           </div>
         </div>
 
@@ -1279,6 +1288,15 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
   function syncGoBtn() {
     var go = $("goBtn");
     if (go) go.classList.toggle("is-off", !canCheckout());
+    var hint = $("shopHint");
+    if (hint) {
+      var ready = canCheckout();
+      hint.classList.toggle("is-ready", ready);
+      var em = hint.querySelector(".shopHint__emoji");
+      var tx = hint.querySelector("b");
+      if (em) em.textContent = ready ? "🧾" : "🛒";
+      if (tx) tx.textContent = ready ? "계산대로 가요! 아래 🛒 계산대로! 를 눌러요" : "메모에 있는 물건을 모두 담으면 계산대로 갈 수 있어요";
+    }
   }
 
   function setPhase(p) {

@@ -13,8 +13,17 @@
 </head>
 <body>
   <div class="row">
-    <div class="box"><div class="cap">390 × 844</div><iframe id="f390" src="./mart.html?v=2" width="390" height="844"></iframe></div>
-    <div class="box"><div class="cap">320 × 640</div><iframe id="f320" src="./mart.html?v=2" width="320" height="640"></iframe></div>
+    <div class="box"><div class="cap">390 × 844</div><iframe id="f390" data-src="./mart.html" width="390" height="844"></iframe></div>
+    <div class="box"><div class="cap">320 × 640</div><iframe id="f320" data-src="./mart.html" width="320" height="640"></iframe></div>
   </div>
+  <script>
+    (function () {
+      var t = Date.now();
+      var list = document.querySelectorAll("iframe[data-src]");
+      for (var i = 0; i < list.length; i++) {
+        list[i].src = list[i].getAttribute("data-src") + "?t=" + t + "-" + i;
+      }
+    })();
+  </script>
 </body>
 </html>

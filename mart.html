@@ -183,8 +183,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
   overscroll-behavior:contain; padding:2px 1px 4px; margin:0 -1px;
   display:flex; flex-direction:column;
 }
-.shelves{display:grid; grid-template-columns:1fr; gap:7px; width:100%; flex:0 0 auto}
-.shopHint{display:flex; flex-direction:column; align-items:center; gap:6px; margin:auto 0; padding:16px 12px; text-align:center; color:#a9b8b0}
+.shopBody{display:flex; flex-direction:column; gap:10px; width:100%; margin:auto 0; flex:0 0 auto}
+.shelves{display:grid; grid-template-columns:1fr; gap:7px; width:100%}
+.shopHint{display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 12px; text-align:center; color:#a9b8b0}
 .shopHint__emoji{font-size:46px; line-height:1; opacity:.6; filter:saturate(.7)}
 .shopHint b{font-size:11px; font-weight:800; line-height:1.5; word-break:keep-all; letter-spacing:-.02em}
 .shopHint.is-ready{color:#3f8f74}
@@ -370,9 +371,18 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
   .bill{padding:8px 0; font-size:9.5px}
 }
 @media (min-width:760px){
-  .shelves{margin:auto 0}
-  .payHead{margin-top:auto}
-  .moneyPanel{margin-bottom:auto}
+  .shelves{gap:11px}
+  .shelf{padding:10px 11px 11px}
+  .shelf__items{gap:7px}
+  .item{padding:10px 4px 8px; gap:2px}
+  .item__emoji{font-size:30px}
+  .item__name{font-size:12px}
+  .item__price{font-size:10px}
+  .memo{padding:5px 8px; font-size:12px}
+  .memo__box{width:16px; height:16px; font-size:10px}
+  .shopHint{padding:18px 12px}
+  .shopHint b{font-size:12px}
+  .shopHint__emoji{font-size:54px}
   .stageGrid{grid-template-columns:repeat(5,1fr)}
   .shelves{grid-template-columns:1fr 1fr}
   .payGrid{grid-template-columns:1.1fr .9fr; align-items:start}
@@ -457,10 +467,12 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
             <div class="memoList" id="memoList"></div>
           </div>
           <div class="shelfScroll" id="shelfScroll">
-            <div class="shelves" id="shelves"></div>
-            <div class="shopHint" id="shopHint" aria-hidden="true">
-              <span class="shopHint__emoji">🛒</span>
-              <b>메모에 있는 물건을 모두 담으면 계산대로 갈 수 있어요</b>
+            <div class="shopBody">
+              <div class="shelves" id="shelves"></div>
+              <div class="shopHint" id="shopHint" aria-hidden="true">
+                <span class="shopHint__emoji">🛒</span>
+                <b>메모에 있는 물건을 모두 담으면 계산대로 갈 수 있어요</b>
+              </div>
             </div>
           </div>
         </div>

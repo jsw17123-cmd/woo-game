@@ -93,6 +93,14 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
   position:relative; flex:1 1 auto; min-height:0; width:100%; overflow:hidden;
   background:#cdeeff;
 }
+@media (min-width:900px){
+  .stage{
+    max-width:1160px; margin:8px auto 6px; align-self:center;
+    border-radius:26px; border:1px solid rgba(90,70,120,.10);
+    box-shadow:0 30px 60px -42px rgba(60,40,90,.65);
+  }
+  .pad{max-width:1160px; margin:0 auto; width:100%; border-radius:0 0 20px 20px;}
+}
 #cv{display:block; width:100%; height:100%; touch-action:none}
 
 /* ── 버튼 패드 ── */
@@ -1139,8 +1147,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     ctx.fillStyle = st.pal.ground || st.pal.body;
     ctx.fillRect(left, y0, w, 600);
     ctx.fillStyle = st.pal.top;
-    ctx.globalAlpha = 0.85;
-    ctx.fillRect(left, y0, w, 8);
+    ctx.fillRect(left, y0, w, 9);
+    ctx.fillStyle = st.pal.edge;
+    ctx.globalAlpha = 0.35;
+    ctx.fillRect(left, y0 + 9, w, 2);
     ctx.globalAlpha = 1;
 
     /* 작은 풀과 꽃 */
@@ -1169,6 +1179,12 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     var w = q.w;
     var th = TH[q.k] || 18;
     var pal = st.pal;
+
+    /* 발판 아래 옅은 그림자 */
+    ctx.fillStyle = q.k === "night" ? "rgba(20,24,60,.28)" : "rgba(80,66,110,.10)";
+    ctx.beginPath();
+    ctx.ellipse(left + w / 2, top + th + 5, w * 0.46, 5.5, 0, 0, 6.2832);
+    ctx.fill();
 
     if (q.k === "cloud" || q.k === "spring") {
       ctx.fillStyle = q.k === "spring" ? pal.spring : pal.cloud;

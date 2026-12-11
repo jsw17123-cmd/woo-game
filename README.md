@@ -17,6 +17,7 @@
 | `school-life.html` | 🏫 몽글 학교 하루 (실제 게임) |
 | `cube-puzzle.html` | 🧊 몽글 큐브 맞추기 (실제 게임) |
 | `racing.html` | 🏎️ 몽글 카트 레이싱 (실제 게임) |
+| `jump-map.html` | ☁️ 몽글 구름 점프맵 (실제 게임) |
 | `assets/img/char-eunwoo.webp` | 은우 3등신 캐릭터 |
 | `assets/img/char-seongwoo.webp` | 성우 3등신 캐릭터 |
 | `assets/img/char-cat-mascot.webp` | 아리 (은빛 태비 마스코트) |
@@ -250,8 +251,35 @@
 - 코스마다 가장 빠른 기록과 가장 많은 별을 브라우저(`localStorage` 키 `woo-racing-v1`)에 저장해요.
 - 고른 주인공과 마지막 코스, 소리 설정도 함께 저장됩니다.
 
+## ☁️ 몽글 구름 점프맵
+
+구름과 발판을 콩콩 밟고 위로 올라가 정상 깃발을 만지는 어린이 점프맵이에요.
+아래에서 위로만 올라가고, 넘어지면 체크포인트에서 다시 출발해요.
+
+### 코스와 주인공
+- 🌿 **초원 언덕**, ☁️ **폭신 구름**, 🌈 **무지개 다리**, 🌀 **스프링 타워**, 🌙 **별빛 정상** 다섯 코스예요.
+- 앞 코스를 클리어하면 다음 코스가 열려요. 별을 많이 모을수록 별 1~3개를 받아요.
+- 주인공은 🧒 성우(`char_boy2.png`), 🧒 은우(`char_jeju.png`), 🐱 아리(`char_cat_new.png`) 중에 고를 수 있고,
+  나머지 두 친구는 화면 아래에서 응원해요.
+
+### 조작
+- 화면 아래 **◀ · ⬆점프 · ▶** 버튼, 또는 `← →` `A D` 키로 움직이고 `Space` `W` `↑` 로 점프해요.
+- 화면을 톡 눌러도 점프해요. 점프 키를 살짝 떼면 낮게 뛰어요.
+- 발판을 콩콩 밟으면 그 위에 서고, 발판은 아래에서 위로 지나갈 수 있어요.
+
+### 놀이 방법
+- 발판은 늘 다음 발판이 한 번에 닿는 높이(110)에 있어요. 어디서도 막히지 않아요.
+- 별 코인을 모으면 별점이 올라가요. 모든 별을 모으면 ★★★.
+- 🚩 체크포인트 깃발을 지나면, 떨어져도 그 발판에서 다시 시작해요.
+- 🌀 스프링 발판은 훨씬 높이 튕겨서 두세 칸을 한 번에 올라가요.
+- 정상 깃발을 만지면 클리어 화면과 색종이가 나와요.
+
+### 기록
+- 코스마다 별점과 최고 높이를 브라우저(`localStorage` 키 `woo-jump-v1`)에 저장해요.
+- 고른 주인공과 소리 설정도 함께 저장됩니다.
+
 ## 실행
 
 빌드 도구 없이 HTML·CSS·JS·이미지 파일만으로 동작해요. 외부 라이브러리·글꼴·CDN은 쓰지 않습니다.
-`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `mart.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` 을 열면 해당 게임이 바로 시작됩니다.
+`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `mart.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` · `jump-map.html` 을 열면 해당 게임이 바로 시작됩니다.
 GitHub Pages: <https://jsw17123-cmd.github.io/woo-game/>

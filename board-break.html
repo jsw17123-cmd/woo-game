@@ -622,13 +622,13 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     L.compact = W < 560;
     L.gh = Math.max(42, Math.min(74, H * 0.12));
     L.groundY = H - L.gh - 6;
-    L.wallBottom = L.groundY - Math.max(46, Math.min(H * 0.118, 94));
-    L.heroH = L.compact ? Math.max(100, Math.min(138, H * 0.24)) : Math.max(164, Math.min(252, H * 0.355));
+    L.wallBottom = H * 0.68;
+    L.heroH = L.compact ? Math.max(104, Math.min(166, H * 0.26)) : Math.max(164, Math.min(252, H * 0.355));
     L.heroCX = W * (L.compact ? 0.215 : 0.285);
     L.boardW = L.compact ? Math.min(W * 0.36, 148) : Math.min(W * 0.27, 320);
     L.boardCX = W * (L.compact ? 0.655 : 0.605);
     L.cheerH = L.heroH * 0.55;
-    L.stackBottom = L.groundY - L.heroH * 0.55;
+    L.stackBottom = L.groundY - L.heroH * 0.58;
   }
 
   function resize() {
@@ -722,20 +722,6 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     ctx.fillStyle = rg;
     ctx.fillRect(0, 0, W, H);
 
-    /* 송판 뒤 도장 표식 */
-    var ringR = Math.min(L.heroH * 1.02, W * 0.21);
-    var ringY = L.stackBottom - L.heroH * 0.20;
-    ctx.save();
-    ctx.globalAlpha = 0.8;
-    circle(L.boardCX, ringY, ringR, "rgba(255,255,255,0.72)");
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = "rgba(238,160,128,0.55)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(L.boardCX, ringY, ringR * 0.93, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-
     /* 창호지 */
     var cols = W < 560 ? 4 : 5;
     var rows = 2;
@@ -789,6 +775,20 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     ctx.save();
     ctx.globalAlpha = 0.4;
     fillRound(W * 0.04, L.groundY - 3, W * 0.92, Math.max(24, (H - L.groundY) * 0.85), 16, "#fff0d8");
+    ctx.restore();
+
+    /* 송판 뒤 도장 표식 */
+    var ringR = Math.min(L.heroH * 1.02, W * 0.21);
+    var ringY = L.stackBottom - L.heroH * 0.16;
+    ctx.save();
+    ctx.globalAlpha = 0.72;
+    circle(L.boardCX, ringY, ringR, "rgba(255,255,255,0.72)");
+    ctx.globalAlpha = 0.45;
+    ctx.strokeStyle = "rgba(238,160,128,0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(L.boardCX, ringY, ringR * 0.93, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -897,7 +897,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
   /* ── 송판 ───────────────────────────────────────── */
   var BOARD_STYLE = {
-    paper: { h: 0.130, top: "#f9e6bf", bot: "#e2c698", edge: "#b9975f", line: "#c1a06a" },
+    paper: { h: 0.130, top: "#fffdf4", bot: "#f0e2c4", edge: "#b08a4a", line: "#c8a870" },
     wood: { h: 0.135, top: "#f7d8a8", bot: "#d19c58", edge: "#a26c2b", line: "#a9743a" },
     ice: { h: 0.140, top: "#eaf9ff", bot: "#9dd8f1", edge: "#5fb2d6", line: "#8fd2ee" },
     brick: { h: 0.150, top: "#efb295", bot: "#bb664a", edge: "#8f452f", line: "#b9634a" },
@@ -924,6 +924,11 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     var n = S.stack.length;
     if (!n) return;
     var gap = boardGap();
+    var topY2 = stackTopY();
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    fillRound(L.boardCX - L.boardW / 2 - 5, topY2 - 6, L.boardW + 10, (L.stackBottom - topY2) + 16, 12, "#6b3c1e");
+    ctx.restore();
     for (var i = 0; i < n; i++) {
       var b = S.stack[i];
       var st = BOARD_STYLE[b.t] || BOARD_STYLE.wood;

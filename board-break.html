@@ -624,7 +624,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     L.groundY = H - L.gh - 6;
     L.wallBottom = L.groundY - Math.max(46, Math.min(H * 0.118, 94));
     L.heroH = L.compact ? Math.max(100, Math.min(138, H * 0.24)) : Math.max(164, Math.min(252, H * 0.355));
-    L.heroCX = W * (L.compact ? 0.215 : 0.238);
+    L.heroCX = W * (L.compact ? 0.215 : 0.285);
     L.boardW = L.compact ? Math.min(W * 0.36, 148) : Math.min(W * 0.27, 320);
     L.boardCX = W * (L.compact ? 0.655 : 0.605);
     L.cheerH = L.heroH * 0.55;
@@ -707,9 +707,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     var wallB = L.wallBottom;
 
     var g = ctx.createLinearGradient(0, 0, 0, wallB);
-    g.addColorStop(0, "#ffe7c6");
-    g.addColorStop(0.55, "#fff4e4");
-    g.addColorStop(1, "#fff8f0");
+    g.addColorStop(0, "#ffd9a8");
+    g.addColorStop(0.5, "#ffeacd");
+    g.addColorStop(1, "#fff4e2");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, wallB);
 
@@ -746,7 +746,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
         var px = pad + c * panelW, py = top + r * panelH;
-        ctx.strokeStyle = "rgba(216,178,142,0.30)";
+        fillRound(px + 3, py + 3, panelW - 6, panelH - 6, 8, "rgba(255,253,247,0.55)");
+        ctx.strokeStyle = "rgba(205,160,116,0.45)";
         ctx.lineWidth = 2;
         rr(px + 3, py + 3, panelW - 6, panelH - 6, 8);
         ctx.stroke();
@@ -754,19 +755,19 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     }
 
     /* 벽 하단 나무 띠 */
-    ctx.fillStyle = "#eccda6";
+    ctx.fillStyle = "#e6bf92";
     ctx.fillRect(0, wallB - 12, W, 12);
     ctx.fillStyle = "rgba(255,255,255,0.45)";
     ctx.fillRect(0, wallB - 12, W, 3);
 
     /* 바닥 */
     var fg = ctx.createLinearGradient(0, wallB, 0, H);
-    fg.addColorStop(0, "#f8e3c8");
-    fg.addColorStop(1, "#e4bf95");
+    fg.addColorStop(0, "#f5d9b4");
+    fg.addColorStop(1, "#dfb489");
     ctx.fillStyle = fg;
     ctx.fillRect(0, wallB, W, H - wallB);
 
-    ctx.strokeStyle = "rgba(190,145,105,0.24)";
+    ctx.strokeStyle = "rgba(180,132,92,0.30)";
     ctx.lineWidth = 1.4;
     var planks = 9;
     for (var p = 0; p <= planks; p++) {
@@ -1531,6 +1532,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       S.stack.pop();
     }
 
+    if (S.stack.length && broken > 0) {
+      var remain = S.stack[S.stack.length - 1];
+      remain.cr = Math.min(1, (remain.cr || 0) + 0.55);
+    }
     for (var b = 0; b < broken; b++) spawnBoardHalves(brokenTypes[b] || "wood");
     spawnSplinters(brokenTypes[0] || "wood", broken ? 10 + broken * 4 : 5);
 

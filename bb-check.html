@@ -7,7 +7,12 @@
   iframe{border:1px solid #c9d6e0;border-radius:12px;background:#fff}
 </style></head><body>
 <div class="col"><span class="cap">390 × 844 (iPhone 12/13/14)</span>
-<iframe src="./board-break.html?check=1" width="390" height="844" title="390 미리보기"></iframe></div>
+<iframe data-src="./board-break.html" width="390" height="844" title="390 미리보기"></iframe></div>
 <div class="col"><span class="cap">360 × 740 (작은 안드로이드)</span>
-<iframe src="./board-break.html?check=2" width="360" height="740" title="360 미리보기"></iframe></div>
+<iframe data-src="./board-break.html" width="360" height="740" title="360 미리보기"></iframe></div>
+<script>
+  var q = "?v=" + Date.now();
+  var fs = document.querySelectorAll("iframe");
+  for (var i = 0; i < fs.length; i++) fs[i].src = fs[i].getAttribute("data-src") + q;
+</script>
 </body></html>

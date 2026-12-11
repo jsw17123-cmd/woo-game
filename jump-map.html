@@ -1002,13 +1002,16 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       Math.floor(S.time / 60) + ":" + pad2(Math.floor(S.time % 60));
 
     var starBox = document.getElementById("clearStars");
+    starBox.setAttribute("aria-label", "별 " + rating + "개");
     starBox.textContent = "";
-    for (var i = 0; i < 3; i++) {
-      var s = document.createElement("span");
-      s.textContent = "★";
-      if (i >= rating) s.className = "off";
-      starBox.appendChild(s);
+    for (var si2 = 0; si2 < 3; si2++) {
+      var dot = document.createElement("span");
+      dot.setAttribute("aria-hidden", "true");
+      dot.textContent = "★";
+      if (si2 >= rating) dot.className = "off";
+      starBox.appendChild(dot);
     }
+
 
     document.getElementById("clearNote").textContent =
       rating >= 3 ? "별을 모두 모았어요! 최고예요 🏆"
@@ -1597,8 +1600,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
         heroImg.src = h.img;
         heroNameEl.textContent = h.name;
         renderHeroPick();
-        say(h.name + "가 올라갈 거예요!", "");
-        S.cheerT = 0;
+        toast("주인공을 " + h.name + "(으)로 골랐어요");
       });
       heroPick.appendChild(b);
     });

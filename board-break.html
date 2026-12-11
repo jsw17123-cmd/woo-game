@@ -623,10 +623,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     L.gh = Math.max(42, Math.min(74, H * 0.12));
     L.groundY = H - L.gh - 6;
     L.wallBottom = L.groundY - Math.max(46, Math.min(H * 0.118, 94));
-    L.heroH = L.compact ? Math.max(104, Math.min(170, H * 0.30)) : Math.max(164, Math.min(252, H * 0.355));
-    L.heroCX = W * (L.compact ? 0.245 : 0.225);
-    L.boardW = L.compact ? Math.min(W * 0.36, 142) : Math.min(W * 0.245, 272);
-    L.boardCX = W * (L.compact ? 0.635 : 0.615);
+    L.heroH = L.compact ? Math.max(100, Math.min(138, H * 0.24)) : Math.max(164, Math.min(252, H * 0.355));
+    L.heroCX = W * (L.compact ? 0.215 : 0.238);
+    L.boardW = L.compact ? Math.min(W * 0.36, 148) : Math.min(W * 0.27, 320);
+    L.boardCX = W * (L.compact ? 0.655 : 0.605);
     L.cheerH = L.heroH * 0.55;
     L.stackBottom = L.groundY - L.heroH * 0.55;
   }
@@ -857,8 +857,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     text("격", sx, sy + sh * 0.32, L.compact ? 19 : 25, "#bd7847", 900);
     text("파", sx, sy + sh * 0.68, L.compact ? 19 : 25, "#bd7847", 900);
 
-    /* 상패 진열대 */
-    var shX = W * (L.compact ? 0.80 : 0.815);
+    /* 상패 진열대 (휴대폰에서는 생략) */
+    if (!L.compact) {
+    var shX = W * 0.815;
     var shY = wallB * 0.52;
     var shW = W * (L.compact ? 0.20 : 0.155);
     fillRound(shX - shW / 2, shY, shW, Math.max(5, shW * 0.055), 3, "#e2b787");
@@ -873,9 +874,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       rr(cx - chh * 0.34, shY - chh, chh * 0.68, chh * 0.78, 3);
       ctx.stroke();
     }
+    }
 
     /* 화분 */
-    var potX = W * 0.055, potY = L.groundY + 2;
+    var potX = W * (L.compact ? 0.045 : 0.055), potY = L.groundY + 2;
     fillRound(potX - Math.max(11, L.heroH * 0.055), potY - Math.max(18, L.heroH * 0.09), Math.max(22, L.heroH * 0.11), Math.max(18, L.heroH * 0.09), 5, "#e7b48a");
     circle(potX, potY - Math.max(26, L.heroH * 0.135), Math.max(9, L.heroH * 0.045), "#9edcae");
     circle(potX - L.heroH * 0.045, potY - Math.max(20, L.heroH * 0.105), Math.max(7, L.heroH * 0.038), "#b3e6bd");

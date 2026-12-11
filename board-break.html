@@ -625,9 +625,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     L.wallBottom = L.groundY - Math.max(46, Math.min(H * 0.118, 94));
     L.heroH = L.compact ? Math.max(104, Math.min(170, H * 0.30)) : Math.max(164, Math.min(252, H * 0.355));
     L.heroCX = W * (L.compact ? 0.245 : 0.225);
-    L.boardCX = W * (L.compact ? 0.675 : 0.635);
-    L.boardW = L.compact ? Math.min(W * 0.40, 168) : Math.min(W * 0.255, 286);
-    L.cheerH = L.compact ? Math.max(50, Math.min(82, H * 0.155)) : Math.max(84, Math.min(136, H * 0.20));
+    L.boardW = L.compact ? Math.min(W * 0.36, 142) : Math.min(W * 0.245, 272);
+    L.boardCX = W * (L.compact ? 0.635 : 0.615);
+    L.cheerH = L.heroH * 0.55;
     L.stackBottom = L.groundY - L.heroH * 0.55;
   }
 
@@ -899,10 +899,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
   function drawStack() {
     var n = S.stack.length;
-    if (!n) {
-      drawStandEmpty();
-      return;
-    }
+    if (!n) return;
     var gap = boardGap();
     for (var i = 0; i < n; i++) {
       var b = S.stack[i];
@@ -993,39 +990,91 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     }
   }
 
-  function drawStandEmpty() {
-    var postW = Math.max(8, L.heroH * 0.046);
-    var top = L.groundY - L.heroH * 0.62;
-    var left = L.boardCX - L.boardW * 0.34;
-    var right = L.boardCX + L.boardW * 0.34;
-    [-1, 1].forEach(function (s) {
-      var x = s < 0 ? left : right;
-      fillRound(x - postW / 2, top, postW, L.groundY - top, 5, "#dcae78");
-      fillRound(x - postW * 1.2, L.groundY - 9, postW * 2.4, 9, 4, "#c89a68");
-    });
-    fillRound(left - postW, top - 6, (right - left) + postW * 2, 9, 4, "#c89a68");
+  function holderSpots() {
+    var others = [];
+    for (var i = 0; i < HEROES.length; i++) if (HEROES[i].id !== S.hero) others.push(HEROES[i]);
+    var hh = L.cheerH;
+    var out = [];
+    for (var k = 0; k < others.length; k++) {
+      var hero = others[k];
+      var ww = hh * hero.ratio;
+      var side = k === 0 ? -1 : 1;
+      var cx = L.boardCX + side * (L.boardW / 2 + ww * 0.34);
+      cx = Math.max(ww * 0.5 + 4, Math.min(L.W - ww * 0.5 - 4, cx));
+      out.push({ hero: hero, x: cx, w: ww, side: side });
+    }
+    return out;
   }
 
-  function drawStand() {
-    var postW = Math.max(9, L.heroH * 0.052);
-    var topY = Math.min(stackTopY() - 6, L.stackBottom - boardHeight("wood") * 1.2);
-    var left = L.boardCX - L.boardW * 0.34;
-    var right = L.boardCX + L.boardW * 0.34;
-    var clampTop = stackTopY() - boardGap() * 1.4;
-    var clampBot = L.stackBottom + boardGap() * 1.4;
-    [-1, 1].forEach(function (s) {
-      var x = s < 0 ? left : right;
-      /* 기둥 */
-      fillRound(x - postW / 2, topY, postW, L.groundY - topY, 5, "#dcae78");
-      ctx.fillStyle = "rgba(255,255,255,0.32)";
-      ctx.fillRect(x - postW / 2 + 1.4, topY + 3, Math.max(1.5, postW * 0.2), L.groundY - topY - 10);
-      /* 발 */
-      fillRound(x - postW * 1.25, L.groundY - 10, postW * 2.5, 10, 5, "#c89a68");
-      /* 송판 집게 (도장 받침) */
-      fillRound(x - postW * 1.15, clampTop, postW * 2.3, clampBot - clampTop, 7, "#c98f56");
-      fillRound(x - postW * 1.15, clampTop, postW * 2.3, Math.max(3, postW * 0.42), 5, "#e6b27c");
-      fillRound(x - postW * 1.15, clampBot - Math.max(3, postW * 0.36), postW * 2.3, Math.max(3, postW * 0.36), 4, "#b07c46");
-    });
+  function drawHolders(W, H) {
+    var spots = holderSpots();
+    for (var k = 0; k < spots.length; k++) {
+      var sp = spots[k];
+      var im = images[sp.hero.img];
+      var hh = L.cheerH * (0.97 + 0.03 * Math.sin(now * 0.003 + k));
+      var ww = hh * sp.hero.ratio;
+      var bob = Math.sin(now * 0.005 + k * 1.7) * hh * 0.028;
+      var x = sp.x - ww / 2;
+      var y = L.groundY + 3 - hh + bob;
+      ctx.save();
+      ctx.globalAlpha = 0.15;
+      ctx.beginPath();
+      ctx.ellipse(sp.x, L.groundY + 4, ww * 0.36, 6, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#7a4a2a";
+      ctx.fill();
+      ctx.restore();
+      if (imgReady(im)) {
+        try { ctx.drawImage(im, x, y, ww, hh); } catch (e) {}
+      } else {
+        circle(sp.x, y + hh * 0.42, ww * 0.34, "#ffe0cb");
+      }
+      drawBand(sp.hero, x, y, ww, hh);
+      sp._y = y;
+      sp._hh = hh;
+    }
+    return spots;
+  }
+
+  function drawHolderArms(spots) {
+    if (!spots || !spots.length) return;
+    for (var k = 0; k < spots.length; k++) {
+      var sp = spots[k];
+      if (!S.stack.length) {
+        /* 송판이 없을 때는 응원 깃발 */
+        var fx = sp.x + sp.side * -sp.w * 0.52;
+        var fy = sp._y + sp._hh * 0.56;
+        ctx.strokeStyle = "#c08f5c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy + sp._hh * 0.24);
+        ctx.lineTo(fx, fy - sp._hh * 0.16);
+        ctx.stroke();
+        var wave = Math.sin(now * 0.008 + k) * 3;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy - sp._hh * 0.16);
+        ctx.lineTo(fx - sp.side * sp._hh * 0.24, fy - sp._hh * 0.10 + wave);
+        ctx.lineTo(fx, fy + sp._hh * 0.02);
+        ctx.closePath();
+        ctx.fillStyle = k === 0 ? "#ffb2c6" : "#9fe6c9";
+        ctx.fill();
+        continue;
+      }
+      var bh = boardHeight(S.stack[0].t);
+      var hx = L.boardCX + sp.side * (L.boardW / 2 + 1);
+      var hy = L.stackBottom - bh * 0.35;
+      var sx0 = sp.x - sp.side * sp.w * 0.10;
+      var sy0 = sp._y + sp._hh * 0.62;
+      /* 소매 */
+      ctx.strokeStyle = sp.hero.id === "ari" ? "#d8d2cb" : "#cfe3f5";
+      ctx.lineWidth = Math.max(4, sp._hh * 0.105);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(sx0, sy0);
+      ctx.quadraticCurveTo(hx - sp.side * sp._hh * 0.16, sy0 - sp._hh * 0.16, hx, hy);
+      ctx.stroke();
+      /* 손 */
+      circle(hx, hy, Math.max(3.5, sp._hh * 0.068), "#ffd9c0");
+    }
   }
 
   /* ── 캐릭터 ─────────────────────────────────────── */
@@ -1130,51 +1179,6 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       }
       circle(fist.x, fist.y, Math.max(7, ww * 0.085), "#ffd9c0");
       circle(fist.x + ww * 0.02, fist.y - ww * 0.02, Math.max(3, ww * 0.045), "#fff1e6");
-    }
-  }
-
-  function drawCheer(W, H) {
-    var others = HEROES.filter(function (h) { return h.id !== S.hero; });
-    var spots = [
-      { x: W * (L.compact ? 0.072 : 0.075), i: 0 },
-      { x: W * (L.compact ? 0.938 : 0.93), i: 1 }
-    ];
-    for (var k = 0; k < spots.length; k++) {
-      var hero = others[spots[k].i];
-      if (!hero) continue;
-      var im = images[hero.img];
-      var hh = L.cheerH * (0.92 + 0.08 * Math.sin(now * 0.003 + k));
-      var ww = hh * hero.ratio;
-      var bob = Math.sin(now * 0.005 + k * 1.7) * hh * 0.035;
-      var x = spots[k].x - ww / 2;
-      var y = L.groundY + 4 - hh + bob;
-      ctx.save();
-      if (imgReady(im)) {
-        try { ctx.drawImage(im, x, y, ww, hh); } catch (e) {}
-      } else {
-        circle(spots[k].x, y + hh * 0.4, ww * 0.35, "#ffe0cb");
-      }
-      drawBand(hero, x, y, ww, hh);
-      ctx.restore();
-
-      /* 응원 깃발 */
-      var dir = k === 0 ? 1 : -1;
-      var fx = spots[k].x + dir * ww * 0.52;
-      var fy = y + hh * 0.56;
-      ctx.strokeStyle = "#c08f5c";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(fx, fy + hh * 0.24);
-      ctx.lineTo(fx, fy - hh * 0.14);
-      ctx.stroke();
-      var wave = Math.sin(now * 0.008 + k) * 3;
-      ctx.beginPath();
-      ctx.moveTo(fx, fy - hh * 0.14);
-      ctx.lineTo(fx + dir * hh * 0.22, fy - hh * 0.09 + wave);
-      ctx.lineTo(fx, fy + hh * 0.01);
-      ctx.closePath();
-      ctx.fillStyle = k === 0 ? "#ffb2c6" : "#9fe6c9";
-      ctx.fill();
     }
   }
 
@@ -1407,9 +1411,9 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     drawBg(W, H);
     drawDecor(W, H);
     drawFloorShadow(W, H);
-    if (S.scene !== "start" && S.stack.length) drawStand();
+    var holders = drawHolders(W, H);
     drawStack();
-    drawCheer(W, H);
+    drawHolderArms(holders);
     drawHero(W, H);
     drawImpact();
     drawParts();

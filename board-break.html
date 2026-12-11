@@ -778,13 +778,11 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     ctx.restore();
 
     /* 송판 뒤 도장 표식 */
-    var ringR = Math.min(L.heroH * 1.02, W * 0.21);
-    var ringY = L.stackBottom - L.heroH * 0.16;
+    var ringR = Math.min(L.heroH * 0.92, W * 0.20);
+    var ringY = L.stackBottom - L.heroH * 0.26;
     ctx.save();
-    ctx.globalAlpha = 0.72;
-    circle(L.boardCX, ringY, ringR, "rgba(255,255,255,0.72)");
-    ctx.globalAlpha = 0.45;
-    ctx.strokeStyle = "rgba(238,160,128,0.55)";
+    circle(L.boardCX, ringY, ringR, "rgba(255,214,172,0.55)");
+    ctx.strokeStyle = "rgba(236,158,120,0.5)";
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(L.boardCX, ringY, ringR * 0.93, 0, Math.PI * 2);
@@ -858,11 +856,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     text("격", sx, sy + sh * 0.32, L.compact ? 19 : 25, "#bd7847", 900);
     text("파", sx, sy + sh * 0.68, L.compact ? 19 : 25, "#bd7847", 900);
 
-    /* 상패 진열대 (휴대폰에서는 생략) */
-    if (!L.compact) {
-    var shX = W * 0.815;
-    var shY = wallB * 0.52;
-    var shW = W * (L.compact ? 0.20 : 0.155);
+    /* 상패 진열대 */
+    var shX = W * (L.compact ? 0.795 : 0.815);
+    var shY = wallB * (L.compact ? 0.34 : 0.52);
+    var shW = W * (L.compact ? 0.185 : 0.155);
     fillRound(shX - shW / 2, shY, shW, Math.max(5, shW * 0.055), 3, "#e2b787");
     var cups = L.compact ? 2 : 3;
     for (i = 0; i < cups; i++) {
@@ -874,7 +871,6 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       ctx.lineWidth = 1.2;
       rr(cx - chh * 0.34, shY - chh, chh * 0.68, chh * 0.78, 3);
       ctx.stroke();
-    }
     }
 
     /* 화분 */

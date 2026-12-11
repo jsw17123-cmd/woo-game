@@ -400,7 +400,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     },
     {
       id: "cloud", name: "폭신 구름", emoji: "☁️", deco: "cloud", parallax: 0.34,
-      sky: ["#e6f2ff", "#fff0f7"],
+      sky: ["#cfe7ff", "#ffeef7"],
       pal: {
         top: "#ffffff", body: "#f2f8ff", edge: "#cfe6ff", ground: "#e6f4ff",
         hillA: "#dceeff", hillB: "#cfe7ff", cloud: "#ffffff", cloudEdge: "#dbe8ff",
@@ -1234,10 +1234,17 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
         ctx.ellipse(bx, top + 3, (w / bumps) * 0.66, th * 0.62, 0, 0, 6.2832);
         ctx.fill();
       }
-      ctx.fillStyle = "rgba(255,255,255,.85)";
+      ctx.fillStyle = "rgba(255,255,255,.9)";
       ctx.beginPath();
-      ctx.ellipse(left + w * 0.5, top + th * 0.35, w * 0.4, 3.2, 0, 0, 6.2832);
+      ctx.ellipse(left + w * 0.5, top + th * 0.32, w * 0.38, 3.4, 0, 0, 6.2832);
       ctx.fill();
+      ctx.strokeStyle = pal.cloudEdge;
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.ellipse(left + w * 0.5, top + th * 0.62, w * 0.505, th * 0.86, 0, Math.PI * 0.06, Math.PI * 0.94, false);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
       if (q.k === "spring") {
         ctx.strokeStyle = pal.springEdge;
         ctx.lineWidth = 3.4;
@@ -1360,7 +1367,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
   function drawGoal(st, X, Y) {
     var q = st.platforms[st.goal];
-    var x = X(platX(q));
+    var x = X(platX(q) + q.w * 0.30);
     var y = Y(q.y);
     var t = S.t;
 
@@ -1543,7 +1550,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
     for (var c = 0; c < st.checks.length; c++) {
       var cp = st.platforms[st.checks[c]];
-      drawCheckFlag(X(platX(cp)), Y(cp.y), S.checkOn[c]);
+      drawCheckFlag(X(platX(cp) + cp.w * 0.33), Y(cp.y), S.checkOn[c]);
     }
 
     drawGoal(st, X, Y);

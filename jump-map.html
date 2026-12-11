@@ -1089,64 +1089,87 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
   function drawParallax(st) {
     var camy = S.cam.y, vh = view.vh, vw = view.vw, camx = S.cam.x;
-    var par = st.parallax || 0.4;
-    var spacing = 210;
-    var k0 = Math.floor((camy * par - 340) / spacing);
-    var k1 = Math.ceil((camy * par + vh + 340) / spacing);
-    var cols = ["#ffc2d8", "#ffe0b3", "#fff6b8", "#c6f0d3", "#c3ddff", "#e0d0ff"];
+    var midY = vh / 2;
+    function py(w, f) { return midY + (camy + midY - w) * f; }
 
+    /* 1) 땅 근처 언덕 */
+    if (st.deco === "hill" || st.deco === "cloud" || st.deco === "spring") {
+      var hy = py(0, 0.55);
+      for (var i = 0; i < 6; i++) {
+        var hx = camx - 140 + i * (vw + 280) / 5;
+        var rw = 150 + hash(i * 5.1) * 120;
+        var rh = 34 + hash(i * 2.3) * 26;
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = i % 2 ? st.pal.hillA : st.pal.hillB;
+        ctx.beginPath();
+        ctx.ellipse(hx, hy + 28, rw, rh, 0, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* 2) 하늘 구름 / 별 */
+    var spacing = 300;
+    var k0 = Math.floor((camy - 260) / spacing);
+    var k1 = Math.ceil((camy + vh + 260) / spacing);
     for (var k = k0; k <= k1; k++) {
-      var q = k * spacing;
-      var yy = vh - (q - camy * par);
-      var r1 = hash(k * 1.7);
+      var wy = k * spacing;
       var r2 = hash(k * 4.3 + 7);
       var r3 = hash(k * 9.1 + 3);
-      var x = camx - 140 + r1 * (vw + 280);
-
       if (st.deco === "night") {
-        ctx.globalAlpha = 0.35 + r2 * 0.55;
+        var sy0 = py(wy, 0.32);
+        if (sy0 < -40 || sy0 > vh + 40) continue;
+        ctx.globalAlpha = 0.4 + r3 * 0.5;
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(x, yy, 0.7 + r3 * 1.5, 0, 6.2832);
+        ctx.arc(camx + r2 * vw, sy0, 0.8 + r3 * 1.4, 0, 6.2832);
         ctx.fill();
         ctx.globalAlpha = 1;
         continue;
       }
+      var sy = py(wy, 0.45);
+      if (sy < -90 || sy > vh + 90) continue;
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = "#ffffff";
+      drawCloudShape(camx + (r2 * 1.3 - 0.15) * vw, sy, 20 + r2 * 22);
+      ctx.globalAlpha = 0.38;
+      drawCloudShape(camx + (r3 * 1.3 - 0.15) * vw, sy + 42, 13 + r3 * 15);
+      ctx.globalAlpha = 1;
+    }
 
-      if (st.deco === "cloud") {
-        ctx.globalAlpha = 0.5;
-        ctx.fillStyle = "#ffffff";
-        drawCloudShape(x + Math.sin(S.t * 0.25 + k) * 10, yy, 22 + r2 * 24);
-        ctx.globalAlpha = 1;
-      } else if (st.deco === "hill") {
-        ctx.globalAlpha = 0.55;
-        ctx.fillStyle = r2 > 0.5 ? st.pal.hillA : st.pal.hillB;
-        ctx.beginPath();
-        ctx.ellipse(x, yy + 46, 120 + r2 * 90, 44 + r3 * 26, 0, 0, 6.2832);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      } else if (st.deco === "rainbow") {
-        ctx.globalAlpha = 0.3;
+    /* 3) 단계별 장식 */
+    if (st.deco === "rainbow") {
+      var cols = ["#ffc2d8", "#ffe0b3", "#fff6b8", "#c6f0d3", "#c3ddff", "#e0d0ff"];
+      var base = Math.floor(camy / 700) * 700;
+      for (var a = 0; a < 3; a++) {
+        var ay = py(base + a * 700 + 300, 0.35);
+        if (ay < -220 || ay > vh + 220) continue;
+        var ax = camx + vw * (0.12 + a * 0.36);
+        ctx.globalAlpha = 0.22;
         ctx.lineCap = "round";
         for (var c = 0; c < cols.length; c++) {
           ctx.strokeStyle = cols[c];
-          ctx.lineWidth = 6;
+          ctx.lineWidth = 7;
           ctx.beginPath();
-          ctx.arc(x, yy + 150, 110 + c * 7, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.arc(ax, ay + 150, 96 + c * 7, Math.PI * 1.1, Math.PI * 1.9);
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
-      } else if (st.deco === "spring") {
-        ctx.globalAlpha = 0.55;
-        for (var s2 = 0; s2 < 3; s2++) {
-          ctx.fillStyle = ["#cfeaff", "#ffe1ef", "#e6f7d9"][s2];
-          ctx.beginPath();
-          ctx.arc(x + s2 * 24 - 24, yy + s2 * 20, 15 + r3 * 11, 0, 6.2832);
-          ctx.fill();
-        }
+      }
+    } else if (st.deco === "spring") {
+      var base2 = Math.floor(camy / 520) * 520;
+      for (var b = 0; b < 4; b++) {
+        var byy = py(base2 + b * 520 + 240, 0.5);
+        if (byy < -70 || byy > vh + 70) continue;
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = ["#cfeaff", "#ffe1ef", "#e6f7d9"][b % 3];
+        ctx.beginPath();
+        ctx.arc(camx + vw * (0.18 + b * 0.22), byy, 16 + hash(b * 3.3) * 14, 0, 6.2832);
+        ctx.fill();
         ctx.globalAlpha = 1;
       }
     }
+
     drawCelestial(st, camx, vw);
   }
 
@@ -1409,7 +1432,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     ctx.ellipse(sx, sy + 0.5, 14, 4.4, 0, 0, 6.2832);
     ctx.fill();
 
-    var h = p.onGround ? 42 : 44;
+    var h = p.onGround ? 47 : 49;
     var w = h * hero.ratio;
     var bob = p.onGround ? Math.sin(S.t * 5) * 0.9 : 0;
     var img = hero.imgEl;

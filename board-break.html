@@ -623,8 +623,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     L.gh = Math.max(42, Math.min(74, H * 0.12));
     L.groundY = H - L.gh - 6;
     L.wallBottom = H * 0.68;
-    L.heroH = L.compact ? Math.max(104, Math.min(166, H * 0.26)) : Math.max(164, Math.min(252, H * 0.355));
-    L.heroCX = W * (L.compact ? 0.215 : 0.285);
+    L.heroH = L.compact ? Math.max(104, Math.min(186, H * 0.27)) : Math.max(164, Math.min(252, H * 0.355));
+    L.heroCX = W * (L.compact ? 0.212 : 0.285);
     L.boardW = L.compact ? Math.min(W * 0.36, 148) : Math.min(W * 0.27, 320);
     L.boardCX = W * (L.compact ? 0.655 : 0.605);
     L.cheerH = L.heroH * 0.55;
@@ -724,8 +724,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
     /* 창호지 */
     var cols = W < 560 ? 4 : 5;
-    var rows = 2;
-    var top = wallB * 0.42;
+    var rows = W < 560 ? 3 : 2;
+    var top = wallB * (W < 560 ? 0.34 : 0.42);
     var pad = W < 560 ? 7 : 13;
     var panelW = (W - pad * 2) / cols;
     var panelH = (wallB - top - pad) / rows;
@@ -893,7 +893,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
   /* ── 송판 ───────────────────────────────────────── */
   var BOARD_STYLE = {
-    paper: { h: 0.130, top: "#fffdf4", bot: "#f0e2c4", edge: "#b08a4a", line: "#c8a870" },
+    paper: { h: 0.130, top: "#fdf3dd", bot: "#e9d2a8", edge: "#a8843f", line: "#c8a870" },
     wood: { h: 0.135, top: "#f7d8a8", bot: "#d19c58", edge: "#a26c2b", line: "#a9743a" },
     ice: { h: 0.140, top: "#eaf9ff", bot: "#9dd8f1", edge: "#5fb2d6", line: "#8fd2ee" },
     brick: { h: 0.150, top: "#efb295", bot: "#bb664a", edge: "#8f452f", line: "#b9634a" },
@@ -939,6 +939,8 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
 
       ctx.globalAlpha = 0.16;
       fillRound(-bw / 2 + 3, -bh / 2 + 4, bw, bh, 5, "#7a4a2a");
+      ctx.globalAlpha = 0.92;
+      fillRound(-bw / 2 - 2.5, -bh / 2 - 2.5, bw + 5, bh + 5, 7, "#fffaf0");
       ctx.globalAlpha = 1;
 
       var g = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2);

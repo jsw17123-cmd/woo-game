@@ -229,6 +229,8 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 .pet .catMane{transform-box:fill-box;transform-origin:50% 12%;animation:catManeSway 6.2s ease-in-out infinite}
 .pet .catCloud{transform-box:fill-box;transform-origin:center;animation:catCloudBob 4.6s ease-in-out infinite}
 .pet .catRings{transform-box:fill-box;transform-origin:center;animation:catRingsGlow 5.4s ease-in-out infinite}
+.pet .catSun{transform-box:fill-box;transform-origin:center;animation:catHaloSpin 42s linear infinite}
+.pet .catFrost,.pet .catDust,.pet .catFlameFx{animation:catTwinkle 3.1s ease-in-out infinite}
 @keyframes catBlink{0%,91%,100%{transform:scaleY(1)}93.5%,95.5%{transform:scaleY(.07)}97.5%{transform:scaleY(1)}}
 @keyframes catEarL{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-7deg)}92%{transform:rotate(2deg)}95.5%{transform:rotate(0)}}
 @keyframes catEarR{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(7deg)}94%{transform:rotate(-2deg)}96.5%{transform:rotate(0)}}
@@ -351,8 +353,9 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   position:relative;width:100%;max-width:520px;max-height:82vh;overflow:auto;background:#fffdf8;
   border-radius:22px 22px 0 0;padding:12px 14px calc(16px + var(--safe));
   box-shadow:0 -20px 40px -20px rgba(60,40,50,.6);animation:slideUp .26s cubic-bezier(.2,1.3,.4,1);
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
 }
-.sheet__head{display:flex;align-items:center;gap:8px}
+.sheet__head{display:flex;align-items:center;gap:8px;position:sticky;top:-12px;z-index:5;background:#fffdf8;padding:6px 0 8px;margin:-6px 0 0}
 .sheet__head b{font-size:15px;font-weight:900}
 .sheet__stars{margin-left:auto;font-size:12px;font-weight:900;color:#a37100;background:#fff4d6;border:1px solid #ffe3a3;border-radius:999px;padding:3px 9px}
 #sheetClose{border:0;background:#f4ece7;color:#8a7780;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:900;cursor:pointer;line-height:1}
@@ -369,7 +372,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 .sitem__buy[disabled]{background:#f1eae4;color:#a99a92;cursor:default}
 
 /* ── 진화 도감 ── */
-.dexgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dexgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-bottom:4px}
 @media (min-width:520px){.dexgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .dcard{
   position:relative;border:1.5px solid var(--line);background:linear-gradient(170deg,#fffdf9,#fff5ef);
@@ -429,7 +432,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 
 @media (prefers-reduced-motion: reduce){
   .pet__img,.helper img,.toy{animation:none!important}
-  .pet .catEye,.pet .catEar,.pet .catTail,.pet .catTailFront,.pet .catWings,.pet .catHalo,.pet .catStars,.pet .catScarf,.pet .catMane,.pet .catCloud,.pet .catRings{animation:none!important}
+  .pet .catEye,.pet .catEar,.pet .catTail,.pet .catTailFront,.pet .catWings,.pet .catHalo,.pet .catStars,.pet .catScarf,.pet .catMane,.pet .catCloud,.pet .catRings,.pet .catSun,.pet .catFrost,.pet .catDust,.pet .catFlameFx{animation:none!important}
   .pet.act-joy,.pet.act-eat,.pet.act-bath,.pet.act-pet{animation-duration:.01s!important}
 }
 @media (max-width:380px){
@@ -486,7 +489,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
     <b class="growth__name" id="lvName">꼬마 아기 냥이</b>
     <span class="xpbar" aria-hidden="true"><i id="xpFill"></i></span>
     <button class="stars" id="shopBtn" type="button" aria-label="냥별로 방 꾸미기 상점 열기">⭐ <b id="starCount">0</b></button>
-    <button class="doc" id="docBtn" type="button" aria-label="15단계 진화 도감 열기" title="15단계 진화 도감">📖 <b id="docCount">1/15</b></button>
+    <button class="doc" id="docBtn" type="button" aria-label="30단계 진화 도감 열기" title="30단계 진화 도감">📖 <b id="docCount">1/30</b></button>
   </section>
 
   <section class="scene">
@@ -587,10 +590,10 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
 
 <div class="sheet" id="dexSheet" hidden>
   <div class="sheet__back" id="dexBack"></div>
-  <div class="sheet__card" role="dialog" aria-modal="true" aria-label="아리 15단계 진화 도감">
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-label="아리 30단계 진화 도감">
     <div class="sheet__head">
-      <b>📖 15단계 진화 도감</b>
-      <span class="sheet__stars" id="dexCount">1 / 15</span>
+      <b>📖 30단계 진화 도감</b>
+      <span class="sheet__stars" id="dexCount">1 / 30</span>
       <button id="dexClose" type="button" aria-label="닫기">✕</button>
     </div>
     <p class="sheet__hint" id="dexHint">돌보기로 경험치를 모으면 아리가 한 단계씩 자라요.</p>
@@ -636,7 +639,7 @@ body.mode-night .pet__img{filter:brightness(.78) saturate(.95) drop-shadow(0 12p
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
-/* ===== 아리 15단계 성장 SVG (cat-care.html 전용) =====
+/* ===== 아리 30단계 성장 SVG (cat-care.html 전용) =====
    그림은 viewBox "-30 -100 300 340" 안에 들어오도록 그립니다.
    단계가 커져도 날개·망토·꼬리가 잘리지 않도록 넓이를 146/c.s 안으로 제한해요. */
 var CAT_STAGES = [
@@ -654,7 +657,22 @@ var CAT_STAGES = [
   { name: "무지개 솜사탕냥", need: 675, tip: "솜사탕 구름 위에 사뿐히 앉아요.", s: 1.28, hy: 82,  hrx: 51, hry: 46, bt: 110, bw: 78, ear: 1.24, cheek: 22, ruff: 34, crest: 12, tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["sash", "cloud", "halo"], aura: true },
   { name: "오로라 유니콘냥", need: 795, tip: "오로라 갈기와 뿔이 자랐어요.", s: 1.30, hy: 81,  hrx: 51, hry: 46, bt: 108, bw: 79, ear: 1.20, cheek: 22, ruff: 36, crest: 0,  tail: "plume", stripe: 4, eye: "star",   pose: "tall", acc: ["cape", "horn", "mane", "halo"], aura: true },
   { name: "은하수 수호냥",  need: 925,  tip: "별이 흐르는 망토로 아리를 지켜요.", s: 1.32, hy: 80,  hrx: 52, hry: 47, bt: 106, bw: 80, ear: 1.26, cheek: 23, ruff: 38, crest: 0,  tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["galaxy", "rings", "crown", "halo"], aura: true },
-  { name: "몽글몽글 여왕냥", need: 1065, tip: "무지개 날개를 편 별빛 여왕님이에요!", s: 1.34, hy: 79,  hrx: 53, hry: 48, bt: 104, bw: 81, ear: 1.28, cheek: 24, ruff: 40, crest: 0,  tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["rainbowwings", "rings", "queencrown", "halo", "cloud"], aura: true }
+  { name: "몽글몽글 여왕냥", need: 1065, tip: "무지개 날개를 편 별빛 여왕님이에요!", s: 1.34, hy: 79,  hrx: 53, hry: 48, bt: 104, bw: 81, ear: 1.28, cheek: 24, ruff: 40, crest: 0,  tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["rainbowwings", "rings", "queencrown", "halo", "cloud"], aura: true },
+  { name: "반짝 별가루냥", need: 1215, tip: "몸 주위로 별가루가 반짝반짝 흩날려요.", s: 1.34, hy: 79, hrx: 53.5, hry: 48.5, bt: 104, bw: 81.5, ear: 1.28, cheek: 24.5, ruff: 40.5, crest: 0, tail: "plume", stripe: 4, eye: "star", pose: "tall", acc: ["tiara", "stardust"], aura: true },
+  { name: "달빛 요정냥", need: 1380, tip: "작은 요정 날개로 달빛을 따라 사뿐사뿐 날아요.", s: 1.35, hy: 78.5, hrx: 54, hry: 49, bt: 103, bw: 82, ear: 1.28, cheek: 25, ruff: 41, crest: 0, tail: "plume", stripe: 4, eye: "star", pose: "tall", acc: ["mooncrescent", "fairywings", "tiara"], aura: true },
+  { name: "구름 위 천사냥", need: 1560, tip: "폭신한 구름과 하얀 천사 날개가 생겼어요.", s: 1.355, hy: 78.5, hrx: 54, hry: 49, bt: 103, bw: 82.5, ear: 1.27, cheek: 25, ruff: 41.5, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["wings", "cloud", "halo", "bell"], aura: true },
+  { name: "무지개 별자리냥", need: 1755, tip: "몸을 감싼 무지개 띠에 별자리가 반짝여요.", s: 1.36, hy: 78, hrx: 54.5, hry: 49, bt: 102, bw: 83, ear: 1.28, cheek: 25.5, ruff: 42, crest: 0, tail: "plume", stripe: 4, eye: "star", pose: "tall", acc: ["constellation", "sash", "stardust"], aura: true },
+  { name: "우주 탐험냥", need: 1970, tip: "동그란 우주 헬멧을 쓰고 별나라를 여행해요.", s: 1.365, hy: 78, hrx: 54.5, hry: 49, bt: 102, bw: 83.5, ear: 1.26, cheek: 26, ruff: 42, crest: 0, tail: "plume", stripe: 4, eye: "star", pose: "tall", acc: ["planetring", "helmet", "bell"], aura: true },
+  { name: "유성 마법소녀냥", need: 2205, tip: "별똥별 지팡이를 휘두르면 소원이 이루어져요.", s: 1.37, hy: 79.5, hrx: 55, hry: 49.5, bt: 101.5, bw: 84, ear: 1.28, cheek: 26, ruff: 43, crest: 0, tail: "plume", stripe: 4, eye: "star", pose: "tall", acc: ["sash", "wiz", "wand", "comet"], aura: true },
+  { name: "꽃구름 정원냥", need: 2460, tip: "머리에 꽃관을 쓰고 꽃잎이 바람에 흩날려요.", s: 1.375, hy: 79.5, hrx: 55, hry: 49.5, bt: 101, bw: 84.5, ear: 1.28, cheek: 26.5, ruff: 43, crest: 0, tail: "plume", stripe: 4, eye: "star", pose: "tall", acc: ["petals", "cloud", "flowercrown", "scarf"], aura: true },
+  { name: "얼음 별빛냥", need: 2740, tip: "얼음 왕관과 눈송이가 사르르 주위를 감싸요.", s: 1.38, hy: 80.5, hrx: 55.5, hry: 50, bt: 101, bw: 85, ear: 1.28, cheek: 26.5, ruff: 43.5, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cape", "frostcrown", "snowflakes"], aura: true },
+  { name: "황금 태양냥", need: 3045, tip: "머리 뒤로 따뜻한 햇살이 환하게 비춰요.", s: 1.385, hy: 82.5, hrx: 55.5, hry: 50, bt: 100.5, bw: 85.5, ear: 1.30, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["sunburst", "cape", "crown"], aura: true },
+  { name: "별빛 드래곤냥", need: 3380, tip: "작은 드래곤 날개와 뿔, 불꽃 꼬리가 멋져요!", s: 1.39, hy: 83.5, hrx: 56, hry: 50, bt: 100, bw: 85.5, ear: 1.32, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["dragonwings", "dragonhorns", "tailflame"], aura: true },
+  { name: "달과 별의 수호신냥", need: 3745, tip: "커다란 달과 별들이 아리를 든든하게 지켜 줘요.", s: 1.39, hy: 83.5, hrx: 56, hry: 50, bt: 100, bw: 86, ear: 1.30, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["mooncrescent", "wings", "rings", "stardust"], aura: true },
+  { name: "환상의 봉황냥", need: 4145, tip: "불꽃처럼 빛나는 무지개 날개를 활짝 펴요.", s: 1.395, hy: 84, hrx: 56.5, hry: 50, bt: 99.5, bw: 86, ear: 1.30, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["flamewings", "mane", "halo", "flame"], aura: true },
+  { name: "은하 제왕냥", need: 4580, tip: "은하수를 다스리는 제왕님! 별자리 왕관이 빛나요.", s: 1.40, hy: 85.5, hrx: 56.5, hry: 50.5, bt: 99.5, bw: 86.5, ear: 1.30, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["galaxy", "emperorcrown", "rings", "planetring", "halo"], aura: true },
+  { name: "빛의 여신냥", need: 5055, tip: "온몸이 황금빛으로 빛나는 빛의 여신님이에요.", s: 1.40, hy: 85.5, hrx: 56.5, hry: 50.5, bt: 99, bw: 87, ear: 1.30, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["sunburst", "rainbowwings", "sash", "tiara", "halo", "rings"], aura: true },
+  { name: "우주의 전설 몽글별냥", need: 5575, tip: "우주를 품은 전설의 별빛 고양이! 아리가 최고예요!", s: 1.40, hy: 86.5, hrx: 57, hry: 50.5, bt: 99, bw: 87, ear: 1.32, cheek: 27, ruff: 44, crest: 0, tail: "plume", stripe: 4, eye: "legend", pose: "tall", acc: ["cosmicback", "rainbowwings", "galaxy", "emperorcrown", "stardust", "rings", "halo", "cloud"], aura: true }
 ];
 
 function catSVG(idx, cls) {
@@ -666,8 +684,15 @@ function catSVG(idx, cls) {
   out.push(catDefs(u, c));
   out.push('<g transform="translate(120 222) scale(' + c.s + ') translate(-120 -222)">');
   if (c.aura) out.push(aura(c, u));
+  if (c.acc.indexOf("cosmicback") >= 0) out.push(cosmicBack(c, u));
+  if (c.acc.indexOf("sunburst") >= 0) out.push(sunBurst(c, u));
+  if (c.acc.indexOf("mooncrescent") >= 0) out.push(moonCrescent(c, u));
+  if (c.acc.indexOf("constellation") >= 0) out.push(constellation(c, u));
   if (c.acc.indexOf("wings") >= 0) out.push(wings(c, u));
   if (c.acc.indexOf("rainbowwings") >= 0) out.push(wings(c, u, true));
+  if (c.acc.indexOf("fairywings") >= 0) out.push(fairyWings(c, u));
+  if (c.acc.indexOf("flamewings") >= 0) out.push(flameWings(c, u));
+  if (c.acc.indexOf("dragonwings") >= 0) out.push(dragonWings(c, u));
   if (c.acc.indexOf("cloud") >= 0) out.push(cloudBase(c, u));
   if (c.acc.indexOf("cape") >= 0 || c.acc.indexOf("galaxy") >= 0) out.push(cape(c, u, c.acc.indexOf("galaxy") >= 0));
   out.push(tail(c, u));
@@ -733,6 +758,32 @@ function catDefs(u, c) {
     '<linearGradient id="' + u + 'gal" x1="0" y1="0" x2=".3" y2="1">' +
       '<stop offset="0" stop-color="#6a5fc0"/><stop offset=".5" stop-color="#8f7fe0"/><stop offset="1" stop-color="#c9b8f8"/>' +
     '</linearGradient>' +
+    '<linearGradient id="' + u + 'ice" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#f6fdff"/><stop offset=".55" stop-color="#b9e8ff"/><stop offset="1" stop-color="#7fc9f4"/>' +
+    '</linearGradient>' +
+    '<radialGradient id="' + u + 'sun" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0" stop-color="#fff8c8"/><stop offset=".6" stop-color="#ffd966"/><stop offset="1" stop-color="#ffb13d"/>' +
+    '</radialGradient>' +
+    '<linearGradient id="' + u + 'flame" x1="0" y1="1" x2="0" y2="0">' +
+      '<stop offset="0" stop-color="#ff7f9e"/><stop offset=".5" stop-color="#ffb36b"/><stop offset="1" stop-color="#fff3b0"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="' + u + 'dragon" x1="0" y1="1" x2="0" y2="0">' +
+      '<stop offset="0" stop-color="#4b3fae"/><stop offset=".55" stop-color="#7a68e0"/><stop offset="1" stop-color="#c4b8ff"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="' + u + 'planet" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#fff0c8"/><stop offset=".5" stop-color="#ffb6d8"/><stop offset="1" stop-color="#b8b0ff"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="' + u + 'leaf" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#d4f7c4"/><stop offset="1" stop-color="#6fcf7a"/>' +
+    '</linearGradient>' +
+    (c.acc.indexOf("mooncrescent") >= 0 ?
+      '<mask id="' + u + 'moond" maskUnits="userSpaceOnUse" x="-30" y="-100" width="300" height="340">' +
+        '<circle cx="120" cy="' + (c.hy - c.hry * 0.04) + '" r="' + Math.min(c.hry * 1.74, 80) + '" fill="#fff"/>' +
+        '<circle cx="' + (120 + Math.min(c.hry * 1.74, 80) * 0.46) + '" cy="' + (c.hy - c.hry * 0.04 - Math.min(c.hry * 1.74, 80) * 0.12) + '" r="' + (Math.min(c.hry * 1.74, 80) * 0.86) + '" fill="#000"/>' +
+      '</mask>' +
+      '<radialGradient id="' + u + 'moong" cx="32%" cy="28%" r="82%">' +
+        '<stop offset="0" stop-color="#fffdf0"/><stop offset=".55" stop-color="#ffe48f"/><stop offset="1" stop-color="#f4b73a"/>' +
+      '</radialGradient>' : '') +
     '<clipPath id="' + u + 'bodyclip"><path d="' + bodyPath(c) + '"/></clipPath>' +
     '<clipPath id="' + u + 'capeclip"><path d="' + capePath(c) + '"/></clipPath>' +
   '</defs>';
@@ -772,9 +823,10 @@ function wings(c, u, rainbow) {
 
 function capePath(c) {
   var bw = Math.min(c.bw, 134 / c.s / 1.62), bt = c.bt, gy = 222;
+  var sway = c.s > 1.34 ? 18 : 22;
   return 'M ' + (120 - bw * 0.92) + ' ' + (bt + 4) +
     ' C ' + (120 - bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 - bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 - bw * 1.42) + ' ' + (gy + 4) +
-    ' Q 120 ' + (gy + 22) + ' ' + (120 + bw * 1.42) + ' ' + (gy + 4) +
+    ' Q 120 ' + (gy + sway) + ' ' + (120 + bw * 1.42) + ' ' + (gy + 4) +
     ' C ' + (120 + bw * 1.62) + ' ' + (gy - 42) + ' ' + (120 + bw * 1.50) + ' ' + (bt + 44) + ' ' + (120 + bw * 0.92) + ' ' + (bt + 4) + ' Z';
 }
 
@@ -1058,9 +1110,22 @@ function accs(c, u) {
   if (a.indexOf("moon") >= 0) out += moon(c, u);
   if (a.indexOf("crown") >= 0) out += crown(c, u);
   if (a.indexOf("queencrown") >= 0) out += queenCrown(c, u);
+  if (a.indexOf("emperorcrown") >= 0) out += emperorCrown(c, u);
+  if (a.indexOf("tiara") >= 0) out += tiara(c, u);
+  if (a.indexOf("flowercrown") >= 0) out += flowerCrown(c, u);
+  if (a.indexOf("frostcrown") >= 0) out += frostCrown(c, u);
   if (a.indexOf("wiz") >= 0) out += wizardHat(c, u);
   if (a.indexOf("wand") >= 0) out += wand(c, u);
+  if (a.indexOf("comet") >= 0) out += comet(c, u);
   if (a.indexOf("halo") >= 0) out += halo(c);
+  if (a.indexOf("planetring") >= 0) out += planetRing(c, u);
+  if (a.indexOf("stardust") >= 0) out += stardust(c, u);
+  if (a.indexOf("snowflakes") >= 0) out += snowFlakes(c, u);
+  if (a.indexOf("petals") >= 0) out += petals(c, u);
+  if (a.indexOf("flame") >= 0) out += flame(c, u);
+  if (a.indexOf("tailflame") >= 0) out += tailFlame(c, u);
+  if (a.indexOf("dragonhorns") >= 0) out += dragonHorns(c, u);
+  if (a.indexOf("helmet") >= 0) out += helmet(c, u);
   out += sparkleFx(c);
   if (a.indexOf("rings") >= 0) out += rings(c, u);
   return out;
@@ -1134,7 +1199,7 @@ function sparkleFx(c) {
   return out;
 }
 
-/* ---------- 11~15단계 전용 장식 ---------- */
+/* ---------- 11~30단계 전용 장식 ---------- */
 function starShape(x, y, r, fill, stroke, sw) {
   var out = '<path d="M ' + x.toFixed(2) + ' ' + (y - r).toFixed(2);
   for (var i = 1; i < 5; i++) {
@@ -1150,7 +1215,10 @@ function starShape(x, y, r, fill, stroke, sw) {
 function wizardHat(c, u) {
   var y = c.hy - c.hry * 0.90;
   var k = c.hrx / 50;
-  var t = 'translate(120 ' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ') rotate(-4)';
+  var ky = Math.min(1, (y - (222 - 318 / c.s)) / (53 * k));
+  if (ky < 0.62) ky = 0.62;
+  var sc = ky < 0.999 ? 'scale(' + k.toFixed(3) + ' ' + (k * ky).toFixed(3) + ')' : 'scale(' + k.toFixed(3) + ')';
+  var t = 'translate(120 ' + y.toFixed(1) + ') ' + sc + ' rotate(-4)';
   return '<g class="catHat" transform="' + t + '">' +
     '<ellipse cx="0" cy="1" rx="35" ry="9.5" fill="url(#' + u + 'hat)" stroke="#5d50a8" stroke-width="2.4"/>' +
     '<path d="M-21 0 C-15 -20 -4 -38 7 -49 C11 -53 17 -51 18 -45 C22 -28 23 -12 21 0 Z" fill="url(#' + u + 'hat)" stroke="#5d50a8" stroke-width="2.4" stroke-linejoin="round"/>' +
@@ -1268,6 +1336,351 @@ function rings(c, u) {
   return out;
 }
 
+/* ---------- 16~30단계 전용 새 장식 ---------- */
+function tiara(c, u) {
+  var y = c.hy - c.hry * 0.86;
+  var k = (c.hrx / 50) * 0.82;
+  return '<g class="catTiara" transform="translate(120 ' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ')">' +
+    '<path d="M-24 4 Q 0 9 24 4 L 22 -4 Q 12 -9 9 -17 Q 4 -11 0 -19 Q -4 -11 -9 -17 Q -12 -9 -22 -4 Z" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="0" cy="-4" r="4.4" fill="#ff9cc4" stroke="#c96a8c" stroke-width="1.2"/>' +
+    '<circle cx="-13" cy="0" r="2.4" fill="#8fd8ff"/><circle cx="13" cy="0" r="2.4" fill="#a9ecd2"/>' +
+    '<path d="M-20 3 Q 0 7 20 3" fill="none" stroke="#fff8d0" stroke-width="1.6" opacity=".8"/>' +
+    '</g>';
+}
+
+function flowerCrown(c, u) {
+  var hy = c.hy, hrx = c.hrx, hry = c.hry;
+  var out = '<g class="catFlowers">';
+  out += '<path d="M ' + (120 - hrx * 0.86).toFixed(1) + ' ' + (hy - hry * 0.44).toFixed(1) +
+    ' Q 120 ' + (hy - hry * 1.13).toFixed(1) + ' ' + (120 + hrx * 0.86).toFixed(1) + ' ' + (hy - hry * 0.44).toFixed(1) +
+    '" fill="none" stroke="#7ccf8a" stroke-width="5" stroke-linecap="round"/>';
+  var ts = [-0.92, -0.46, 0, 0.46, 0.92];
+  var cols = [
+    ["#ffd0e2", "#ff8fb6"], ["#fff3b0", "#ffc84a"], ["#d4ebff", "#8fc6ff"],
+    ["#e8d9ff", "#b79bf2"], ["#ffd9c8", "#ff9a7a"]
+  ];
+  for (var i = 0; i < ts.length; i++) {
+    var a = -Math.PI / 2 + ts[i];
+    var x = 120 + Math.cos(a) * hrx * 0.93;
+    var y = hy + Math.sin(a) * hry * 0.93;
+    var col = cols[i];
+    out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">';
+    for (var k = 0; k < 5; k++) {
+      var b = (k * 72 - 90) * Math.PI / 180;
+      out += '<circle cx="' + (Math.cos(b) * 4.4).toFixed(1) + '" cy="' + (Math.sin(b) * 4.4).toFixed(1) + '" r="3.9" fill="' + col[0] + '" stroke="' + col[1] + '" stroke-width="1.1"/>';
+    }
+    out += '<circle r="2.9" fill="' + col[1] + '" stroke="#fff" stroke-width="1"/>';
+    out += '</g>';
+  }
+  out += '<ellipse cx="' + (120 - hrx * 0.94).toFixed(1) + '" cy="' + (hy - hry * 0.34).toFixed(1) + '" rx="7" ry="3.6" fill="url(#' + u + 'leaf)" stroke="#57b368" stroke-width="1.2" transform="rotate(-32 ' + (120 - hrx * 0.94).toFixed(1) + ' ' + (hy - hry * 0.34).toFixed(1) + ')"/>';
+  out += '<ellipse cx="' + (120 + hrx * 0.94).toFixed(1) + '" cy="' + (hy - hry * 0.34).toFixed(1) + '" rx="7" ry="3.6" fill="url(#' + u + 'leaf)" stroke="#57b368" stroke-width="1.2" transform="rotate(32 ' + (120 + hrx * 0.94).toFixed(1) + ' ' + (hy - hry * 0.34).toFixed(1) + ')"/>';
+  out += '</g>';
+  return out;
+}
+
+function frostCrown(c, u) {
+  var y = c.hy - c.hry * 0.88;
+  var k = (c.hrx / 50) * 0.95;
+  return '<g class="catFrost" transform="translate(120 ' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ')">' +
+    '<ellipse cx="0" cy="2" rx="30" ry="8" fill="#d9f4ff" opacity=".55"/>' +
+    '<path d="M-24 4 L-27 -12 L-16 -3 L-13 -25 L-5 -8 L0 -34 L5 -8 L13 -25 L16 -3 L27 -12 L24 4 Z" fill="url(#' + u + 'ice)" stroke="#6fb6e8" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<rect x="-24" y="2" width="48" height="7" rx="3.5" fill="#eaf9ff" stroke="#6fb6e8" stroke-width="1.8"/>' +
+    '<circle cx="0" cy="-7" r="3.4" fill="#fff" opacity=".95"/>' +
+    '<circle cx="-13" cy="-2" r="2.2" fill="#b9ecff"/><circle cx="13" cy="-2" r="2.2" fill="#b9ecff"/>' +
+    '</g>';
+}
+
+function emperorCrown(c, u) {
+  var y = c.hy - c.hry * 0.94;
+  var k = (c.hrx / 50) * 1.0;
+  return '<g class="catECrown" transform="translate(120 ' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ')">' +
+    '<ellipse cx="0" cy="0" rx="38" ry="12" fill="url(#' + u + 'aura)"/>' +
+    '<path d="M-31 5 L-35 -14 L-21 -8 L-17 -23 L-7 -11 L0 -29 L7 -11 L17 -23 L21 -8 L35 -14 L31 5 Z" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<rect x="-31" y="3" width="62" height="9" rx="4" fill="url(#' + u + 'gold)" stroke="#b67a12" stroke-width="2"/>' +
+    '<circle cx="0" cy="-15" r="4.6" fill="#ff8fb0" stroke="#c96a8c" stroke-width="1.2"/>' +
+    '<circle cx="-21" cy="-4" r="3.2" fill="#8fd8ff" stroke="#5aa8d8" stroke-width="1"/>' +
+    '<circle cx="21" cy="-4" r="3.2" fill="#8fd8ff" stroke="#5aa8d8" stroke-width="1"/>' +
+    '<circle cx="-9" cy="7.5" r="2.2" fill="#a9ecd2"/><circle cx="9" cy="7.5" r="2.2" fill="#ffd98c"/>' +
+    '<circle cx="-33" cy="-14" r="2.6" fill="#fff6c8"/><circle cx="33" cy="-14" r="2.6" fill="#fff6c8"/><circle cx="0" cy="-29" r="2.8" fill="#fff6c8"/>' +
+    '</g>';
+}
+
+function helmet(c, u) {
+  var hy = c.hy, r = Math.max(c.hrx, c.hry) * 1.42;
+  var cx = 120, cy = hy - c.hry * 0.06;
+  return '<g class="catHelmet">' +
+    '<circle cx="' + cx + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#dff3ff" fill-opacity=".22" stroke="#a8d8f8" stroke-width="3.4"/>' +
+    '<circle cx="' + cx + '" cy="' + cy.toFixed(1) + '" r="' + (r - 4).toFixed(1) + '" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".8"/>' +
+    '<path d="M ' + (cx - r * 0.62).toFixed(1) + ' ' + (cy - r * 0.42).toFixed(1) + ' Q ' + (cx - r * 0.36).toFixed(1) + ' ' + (cy - r * 0.78).toFixed(1) + ' ' + (cx - r * 0.02).toFixed(1) + ' ' + (cy - r * 0.82).toFixed(1) + '" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>' +
+    '<rect x="' + (cx - c.hrx * 0.72).toFixed(1) + '" y="' + (cy + r * 0.86).toFixed(1) + '" width="' + (c.hrx * 1.44).toFixed(1) + '" height="10" rx="5" fill="#c9d8e8" stroke="#8aa6c2" stroke-width="2"/>' +
+    '<circle cx="' + (cx + c.hrx * 0.56).toFixed(1) + '" cy="' + (cy + r * 0.90).toFixed(1) + '" r="3.4" fill="#ff8f9f"/>' +
+    '</g>';
+}
+
+function planetRing(c, u) {
+  var px = 120 + Math.min(c.bw * 1.62, 126 / c.s - 16);
+  var py = c.hy - c.hry * 0.55;
+  var r = 13;
+  return '<g class="catPlanet">' +
+    '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (r + 5) + '" fill="url(#' + u + 'aura)" opacity=".7"/>' +
+    '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '" fill="url(#' + u + 'planet)" stroke="#7a66c8" stroke-width="2"/>' +
+    '<ellipse cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="' + (r * 1.75).toFixed(1) + '" ry="' + (r * 0.46).toFixed(1) + '" fill="none" stroke="#fff2b8" stroke-width="3" transform="rotate(-18 ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')"/>' +
+    '<circle cx="' + (px - 4).toFixed(1) + '" cy="' + (py - 4).toFixed(1) + '" r="2.4" fill="#fff" opacity=".8"/>' +
+    '</g>';
+}
+
+function stardust(c, u) {
+  var bw = Math.min(c.bw, 130 / c.s / 1.62);
+  var cy = c.bt + (222 - c.bt) * 0.46;
+  var out = '<g class="catStars catDust">';
+  out += '<path d="M ' + (120 - bw * 1.50).toFixed(1) + ' ' + (cy + 20).toFixed(1) +
+    ' C ' + (120 - bw * 1.72).toFixed(1) + ' ' + (cy - 20).toFixed(1) + ' ' + (120 - bw * 1.55).toFixed(1) + ' ' + (cy - 64).toFixed(1) + ' ' + (120 - bw * 1.15).toFixed(1) + ' ' + (cy - 86).toFixed(1) + '"' +
+    ' fill="none" stroke="#fff2b0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 10" opacity=".9"/>';
+  out += '<path d="M ' + (120 + bw * 1.50).toFixed(1) + ' ' + (cy + 20).toFixed(1) +
+    ' C ' + (120 + bw * 1.72).toFixed(1) + ' ' + (cy - 20).toFixed(1) + ' ' + (120 + bw * 1.55).toFixed(1) + ' ' + (cy - 64).toFixed(1) + ' ' + (120 + bw * 1.15).toFixed(1) + ' ' + (cy - 86).toFixed(1) + '"' +
+    ' fill="none" stroke="#ffe3f0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 10" opacity=".9"/>';
+  var stars = [[-1.66, 2, 5.4], [-1.46, -52, 4.2], [-1.10, -84, 5.2], [1.66, 2, 5.4], [1.46, -52, 4.2], [1.10, -84, 5.2]];
+  for (var i = 0; i < stars.length; i++) {
+    var p = stars[i];
+    out += starShape(120 + bw * p[0], cy + p[1], p[2], i % 2 ? '#fff6c8' : '#ffffff', '#f4c84a', 0.9);
+  }
+  out += '<circle cx="' + (120 - bw * 1.60).toFixed(1) + '" cy="' + (cy - 24).toFixed(1) + '" r="2.4" fill="#fff"/>';
+  out += '<circle cx="' + (120 + bw * 1.60).toFixed(1) + '" cy="' + (cy - 24).toFixed(1) + '" r="2.4" fill="#fff"/>';
+  out += '</g>';
+  return out;
+}
+
+function constellation(c, u) {
+  var bw = Math.min(c.bw, 130 / c.s / 1.62);
+  var hy = c.hy;
+  var L = [[-1.18, 8], [-1.05, 34], [-1.22, 60], [-1.02, 86]];
+  var R = [[1.18, -4], [1.05, 22], [1.22, 48], [1.02, 74]];
+  var out = '<g class="catConstellation">';
+  function chain(arr) {
+    var s = '';
+    for (var i = 0; i < arr.length; i++) {
+      var x = 120 + bw * arr[i][0], y = hy + arr[i][1];
+      if (i > 0) {
+        var px = 120 + bw * arr[i - 1][0], py = hy + arr[i - 1][1];
+        s += '<path d="M ' + px.toFixed(1) + ' ' + py.toFixed(1) + ' L ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" stroke="#c9b8f8" stroke-width="1.6" stroke-dasharray="2 5" opacity=".85"/>';
+      }
+      s += starShape(x, y, i % 2 ? 3.6 : 5.2, i % 2 ? '#ffffff' : '#fff2b0', '#d9b85a', 0.8);
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="#fff2b0" opacity=".25"/>';
+    }
+    return s;
+  }
+  out += chain(L) + chain(R);
+  out += '</g>';
+  return out;
+}
+
+function moonCrescent(c, u) {
+  var cy = c.hy - c.hry * 0.04;
+  var r = Math.min(c.hry * 1.74, 80);
+  var out = '<g class="catMoonBig">';
+  out += '<circle cx="120" cy="' + cy.toFixed(1) + '" r="' + (r + 8).toFixed(1) + '" fill="url(#' + u + 'aura)" opacity=".85"/>';
+  out += '<circle cx="120" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="url(#' + u + 'moong)" mask="url(#' + u + 'moond)"/>';
+  var pts = [[120 - r * 0.82, cy - r * 0.42, 4.6], [120 - r * 0.56, cy + r * 0.52, 3.6], [120 + r * 0.62, cy - r * 0.66, 4.0], [120 + r * 0.86, cy + r * 0.30, 3.2]];
+  for (var i = 0; i < pts.length; i++) out += starShape(pts[i][0], pts[i][1], pts[i][2], i % 2 ? '#fff6c8' : '#ffffff');
+  out += '</g>';
+  return out;
+}
+
+function sunBurst(c, u) {
+  var cy = c.hy + c.hry * 0.55;
+  var R = Math.min(c.hry * 2.0, 100);
+  var out = '<g class="catSun">';
+  out += '<circle cx="120" cy="' + cy.toFixed(1) + '" r="' + (R * 0.86).toFixed(1) + '" fill="url(#' + u + 'aura)" opacity=".9"/>';
+  for (var i = 0; i < 12; i++) {
+    var a = i * Math.PI / 6, L = i % 2 ? R * 0.8 : R, w = i % 2 ? 0.105 : 0.13;
+    var x0 = 120 + Math.cos(a - w) * R * 0.56, y0 = cy + Math.sin(a - w) * R * 0.56;
+    var x1 = 120 + Math.cos(a + w) * R * 0.56, y1 = cy + Math.sin(a + w) * R * 0.56;
+    var xt = 120 + Math.cos(a) * L, yt = cy + Math.sin(a) * L;
+    out += '<path d="M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' L ' + xt.toFixed(1) + ' ' + yt.toFixed(1) + ' L ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="url(#' + u + 'sun)" stroke="#f0a92e" stroke-width="1.4" stroke-linejoin="round" opacity=".9"/>';
+  }
+  out += '</g>';
+  return out;
+}
+
+function cosmicBack(c, u) {
+  var cy = c.hy + c.hry * 0.42;
+  var r = 92;
+  var out = '<g class="catCosmic">';
+  out += '<defs><radialGradient id="' + u + 'cos" cx="50%" cy="45%" r="55%">' +
+    '<stop offset="0" stop-color="#6a55c8" stop-opacity=".95"/><stop offset=".55" stop-color="#8f7fe6" stop-opacity=".78"/>' +
+    '<stop offset=".85" stop-color="#c9b8f8" stop-opacity=".32"/><stop offset="1" stop-color="#e6dcff" stop-opacity="0"/></radialGradient></defs>';
+  out += '<circle cx="120" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="url(#' + u + 'cos)"/>';
+  out += '<ellipse cx="120" cy="' + cy.toFixed(1) + '" rx="' + (r * 0.66).toFixed(1) + '" ry="' + (r * 0.30).toFixed(1) + '" fill="none" stroke="#fff2b8" stroke-width="2.6" stroke-dasharray="3 9" opacity=".8" transform="rotate(-18 120 ' + cy.toFixed(1) + ')"/>';
+  out += '<ellipse cx="120" cy="' + cy.toFixed(1) + '" rx="' + (r * 0.50).toFixed(1) + '" ry="' + (r * 0.62).toFixed(1) + '" fill="none" stroke="#d9ccff" stroke-width="2.2" stroke-dasharray="2 11" opacity=".7" transform="rotate(28 120 ' + cy.toFixed(1) + ')"/>';
+  out += '<g class="catStars">';
+  for (var i = 0; i < 10; i++) {
+    var a = i * (Math.PI * 2 / 10) + 0.35;
+    var rr = r * (i % 3 === 0 ? 0.86 : i % 3 === 1 ? 0.72 : 0.58);
+    var sx = 120 + Math.cos(a) * rr, sy = cy + Math.sin(a) * rr;
+    out += starShape(sx, sy, 2.6 + (i % 3) * 1.3, i % 2 ? '#fff6c8' : '#ffffff');
+  }
+  out += '</g>';
+  out += '<path d="M 120 ' + cy.toFixed(1) + ' C 138 ' + (cy - 18).toFixed(1) + ' 162 ' + (cy - 10).toFixed(1) + ' 166 ' + (cy + 12).toFixed(1) + ' C 170 ' + (cy + 34).toFixed(1) + ' 148 ' + (cy + 50).toFixed(1) + ' 126 ' + (cy + 44).toFixed(1) + '" fill="none" stroke="#fff2b8" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>';
+  out += '</g>';
+  return out;
+}
+
+function fairyWings(c, u) {
+  var W = Math.min(c.bw * 1.02, 76 / c.s);
+  var bt = c.bt;
+  function wing(d) {
+    var sx = 120 + d * c.bw * 0.50, sy = bt + 24;
+    var ox = 120 + d * W, oy = bt - 42;
+    return '<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+      ' C ' + (sx + d * W * 0.30).toFixed(1) + ' ' + (sy - 50).toFixed(1) + ' ' + (ox + d * 12).toFixed(1) + ' ' + (oy - 16).toFixed(1) + ' ' + ox.toFixed(1) + ' ' + (oy + 22).toFixed(1) +
+      ' C ' + (ox - d * 2).toFixed(1) + ' ' + (oy + 44).toFixed(1) + ' ' + (sx + d * W * 0.38).toFixed(1) + ' ' + (sy + 14).toFixed(1) + ' ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Z"' +
+      ' fill="url(#' + u + 'wingrb)" stroke="#c9a8d8" stroke-width="2.3" stroke-linejoin="round" opacity=".92"/>' +
+      '<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+      ' C ' + (sx + d * W * 0.34).toFixed(1) + ' ' + (sy + 22).toFixed(1) + ' ' + (sx + d * W * 0.72).toFixed(1) + ' ' + (sy + 50).toFixed(1) + ' ' + (sx + d * W * 0.60).toFixed(1) + ' ' + (sy + 70).toFixed(1) +
+      ' C ' + (sx + d * W * 0.34).toFixed(1) + ' ' + (sy + 66).toFixed(1) + ' ' + (sx + d * W * 0.10).toFixed(1) + ' ' + (sy + 34).toFixed(1) + ' ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' Z"' +
+      ' fill="url(#' + u + 'wing)" stroke="#aab4e0" stroke-width="2.1" stroke-linejoin="round" opacity=".9"/>' +
+      '<circle cx="' + (ox - d * 10).toFixed(1) + '" cy="' + (oy + 18).toFixed(1) + '" r="2.8" fill="#fff" opacity=".9"/>' +
+      '<circle cx="' + (sx + d * W * 0.38).toFixed(1) + '" cy="' + (sy + 48).toFixed(1) + '" r="2.2" fill="#fff" opacity=".85"/>';
+  }
+  return '<g class="catWings">' + wing(-1) + wing(1) + '</g>';
+}
+
+function flameWings(c, u) {
+  var W = Math.min(c.bw * 1.62, 134 / c.s);
+  var bt = c.bt;
+  function wing(d) {
+    var x0 = 120 + d * W * 0.36, y0 = bt + 6;
+    var x1 = 120 + d * W, y1 = bt - 38;
+    var x2 = 120 + d * W * 0.86, y2 = bt - 92;
+    var x3 = 120 + d * W * 0.52, y3 = bt - 34;
+    var dPath = 'M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) +
+      ' C ' + (120 + d * W * 0.84).toFixed(1) + ' ' + (bt - 8) + ' ' + (x1 + d * 6).toFixed(1) + ' ' + (y1 + 18) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+      ' C ' + (x1 + d * 8).toFixed(1) + ' ' + (y1 - 22) + ' ' + (x2 + d * 2).toFixed(1) + ' ' + (y2 + 20) + ' ' + (x2 + d * 5).toFixed(1) + ' ' + (y2 - 8) +
+      ' C ' + (x2 - d * 16).toFixed(1) + ' ' + (y2 + 16) + ' ' + (x2 - d * 24).toFixed(1) + ' ' + (y2 + 40) + ' ' + x3.toFixed(1) + ' ' + y3.toFixed(1) + ' Z';
+    return '<path d="' + dPath + '" fill="url(#' + u + 'flame)" stroke="#e0713a" stroke-width="2.4" stroke-linejoin="round" opacity=".96"/>' +
+      '<path d="M ' + (120 + d * W * 0.56).toFixed(1) + ' ' + (bt - 18) + ' Q ' + (120 + d * W * 0.86).toFixed(1) + ' ' + (bt - 48) + ' ' + (120 + d * W * 0.76).toFixed(1) + ' ' + (bt - 72) +
+      ' M ' + (120 + d * W * 0.38).toFixed(1) + ' ' + (bt - 20) + ' Q ' + (120 + d * W * 0.60).toFixed(1) + ' ' + (bt - 42) + ' ' + (120 + d * W * 0.66).toFixed(1) + ' ' + (bt - 58) + '" fill="none" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>' +
+      '<circle cx="' + (x2 + d * 3).toFixed(1) + '" cy="' + (y2 - 2).toFixed(1) + '" r="2.8" fill="#fff8d0"/>';
+  }
+  return '<g class="catWings">' + wing(-1) + wing(1) + '</g>';
+}
+
+function dragonWings(c, u) {
+  var W = Math.min(c.bw * 1.60, 132 / c.s);
+  var bt = c.bt;
+  function wing(d) {
+    var x0 = 120 + d * W * 0.34, y0 = bt - 4;
+    var x1 = 120 + d * W, y1 = bt - 36;
+    var x2 = 120 + d * W * 0.92, y2 = bt - 86;
+    var x3 = 120 + d * W * 0.74, y3 = bt - 54;
+    var x4 = 120 + d * W * 0.62, y4 = bt - 8;
+    return '<path d="M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) +
+      ' C ' + (120 + d * W * 0.62).toFixed(1) + ' ' + (bt - 38) + ' ' + (120 + d * W * 0.82).toFixed(1) + ' ' + (bt - 62) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) +
+      ' Q ' + (120 + d * W * 0.86).toFixed(1) + ' ' + (bt - 64) + ' ' + x3.toFixed(1) + ' ' + y3.toFixed(1) +
+      ' Q ' + (120 + d * W * 0.76).toFixed(1) + ' ' + (bt - 40) + ' ' + (120 + d * W * 0.70).toFixed(1) + ' ' + (bt - 30) +
+      ' Q ' + (120 + d * W * 0.62).toFixed(1) + ' ' + (bt - 34) + ' ' + (120 + d * W * 0.56).toFixed(1) + ' ' + (bt - 20) +
+      ' Q ' + (120 + d * W * 0.46).toFixed(1) + ' ' + (bt - 18) + ' ' + x4.toFixed(1) + ' ' + y4.toFixed(1) +
+      ' Q ' + (120 + d * W * 0.48).toFixed(1) + ' ' + (bt - 2) + ' ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' Z"' +
+      ' fill="url(#' + u + 'dragon)" stroke="#4b3fae" stroke-width="2.4" stroke-linejoin="round" opacity=".95"/>' +
+      '<path d="M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' Q ' + (120 + d * W * 0.52).toFixed(1) + ' ' + (bt - 22) + ' ' + (x2 - d * 4).toFixed(1) + ' ' + (y2 + 8) +
+      ' M ' + (120 + d * W * 0.55).toFixed(1) + ' ' + (bt - 6) + ' Q ' + (120 + d * W * 0.64).toFixed(1) + ' ' + (bt - 22) + ' ' + (x3 - d * 2).toFixed(1) + ' ' + (y3 + 6) + '" fill="none" stroke="#d9ccff" stroke-width="2" stroke-linecap="round" opacity=".8"/>';
+  }
+  return '<g class="catWings">' + wing(-1) + wing(1) + '</g>';
+}
+
+function dragonHorns(c, u) {
+  var k = c.hrx / 50;
+  function one(d) {
+    var bx = 120 + d * c.hrx * 0.42, by = c.hy - c.hry * 0.86;
+    var tx = 120 + d * c.hrx * 0.74, ty = c.hy - c.hry * 1.48;
+    return '<path d="M ' + (bx - d * 10 * k).toFixed(1) + ' ' + (by + 8 * k).toFixed(1) +
+      ' Q ' + (bx + d * 4 * k).toFixed(1) + ' ' + (by - 30 * k).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) +
+      ' Q ' + (bx + d * 20 * k).toFixed(1) + ' ' + (by - 8 * k).toFixed(1) + ' ' + (bx + d * 14 * k).toFixed(1) + ' ' + (by + 10 * k).toFixed(1) + ' Z"' +
+      ' fill="url(#' + u + 'dragon)" stroke="#4b3fae" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M ' + (bx - d * 2 * k).toFixed(1) + ' ' + (by - 4 * k).toFixed(1) + ' Q ' + (bx + d * 6 * k).toFixed(1) + ' ' + (by - 20 * k).toFixed(1) + ' ' + (tx - d * 2 * k).toFixed(1) + ' ' + (ty + 4 * k).toFixed(1) + '" fill="none" stroke="#e4dbff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>' +
+      '<circle cx="' + (bx + d * 6 * k).toFixed(1) + '" cy="' + (by + 2 * k).toFixed(1) + '" r="2.4" fill="#ffe08a"/>';
+  }
+  return '<g class="catHorns">' + one(-1) + one(1) + '</g>';
+}
+
+function tailFlame(c, u) {
+  var bw = Math.min(c.bw, 138 / c.s / 1.52);
+  var tx = 120 + bw * 1.20, ty = 68;
+  return '<g class="catTailFlame">' +
+    '<path d="M ' + tx.toFixed(1) + ' ' + (ty + 8).toFixed(1) +
+    ' C ' + (tx - 12).toFixed(1) + ' ' + (ty + 2).toFixed(1) + ' ' + (tx - 13).toFixed(1) + ' ' + (ty - 14).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + (ty - 26).toFixed(1) +
+    ' C ' + (tx + 13).toFixed(1) + ' ' + (ty - 14).toFixed(1) + ' ' + (tx + 12).toFixed(1) + ' ' + (ty + 2).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + (ty + 8).toFixed(1) + ' Z"' +
+    ' fill="url(#' + u + 'flame)" stroke="#e0713a" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M ' + tx.toFixed(1) + ' ' + (ty + 2).toFixed(1) + ' C ' + (tx - 5).toFixed(1) + ' ' + (ty - 2).toFixed(1) + ' ' + (tx - 5).toFixed(1) + ' ' + (ty - 10).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + (ty - 16).toFixed(1) +
+    ' C ' + (tx + 5).toFixed(1) + ' ' + (ty - 10).toFixed(1) + ' ' + (tx + 5).toFixed(1) + ' ' + (ty - 2).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + (ty + 2).toFixed(1) + ' Z" fill="#fff3b0" opacity=".9"/>' +
+    '<circle cx="' + (tx - 14).toFixed(1) + '" cy="' + (ty - 14).toFixed(1) + '" r="2.4" fill="#ffd27a"/><circle cx="' + (tx + 10).toFixed(1) + '" cy="' + (ty - 22).toFixed(1) + '" r="2" fill="#ffd27a"/>' +
+    '</g>';
+}
+
+function flame(c, u) {
+  var dx = Math.min(c.bw * 1.36, 102 / c.s);
+  var list = [[-dx, c.hy + 28, 6.0], [dx, c.hy + 10, 5.4], [-dx * 0.9, c.hy + 94, 5.0], [dx * 0.88, c.hy + 86, 5.8]];
+  var out = '<g class="catFlameFx">';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i], x = 120 + p[0], y = p[1], r = p[2];
+    out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
+      '<path d="M0 ' + (-r * 1.8).toFixed(1) + ' C ' + (r * 0.95).toFixed(1) + ' ' + (-r * 0.5).toFixed(1) + ' ' + (r * 0.9).toFixed(1) + ' ' + (r * 0.6).toFixed(1) + ' 0 ' + (r * 1.1).toFixed(1) +
+      ' C ' + (-r * 0.9).toFixed(1) + ' ' + (r * 0.6).toFixed(1) + ' ' + (-r * 0.95).toFixed(1) + ' ' + (-r * 0.5).toFixed(1) + ' 0 ' + (-r * 1.8).toFixed(1) + ' Z" fill="url(#' + u + 'flame)" stroke="#e0713a" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<path d="M0 ' + (-r * 0.6).toFixed(1) + ' Q ' + (r * 0.4).toFixed(1) + ' 0 0 ' + (r * 0.7).toFixed(1) + ' Q ' + (-r * 0.4).toFixed(1) + ' 0 0 ' + (-r * 0.6).toFixed(1) + ' Z" fill="#fff8d0" opacity=".9"/>' +
+      '</g>';
+  }
+  out += '</g>';
+  return out;
+}
+
+function snowFlakes(c, u) {
+  var dx = Math.min(c.bw * 1.40, 104 / c.s);
+  var list = [
+    [-dx, c.hy + 12, 6.2, 0], [dx, c.hy + 30, 5.2, 20], [-dx * 0.94, c.hy + 78, 5.6, 35],
+    [dx * 0.92, c.hy + 90, 6.4, 10], [-dx * 0.62, c.hy - 20, 4.4, 25], [dx * 0.60, c.hy - 14, 5.0, 40]
+  ];
+  var out = '<g class="catStars catFrost">';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i], x = 120 + p[0], y = p[1], r = p[2];
+    out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + p[3] + ')">';
+    for (var k = 0; k < 3; k++) {
+      var a = k * Math.PI / 3;
+      out += '<path d="M ' + (-Math.cos(a) * r).toFixed(1) + ' ' + (-Math.sin(a) * r).toFixed(1) + ' L ' + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1) + '" stroke="#eaf9ff" stroke-width="2" stroke-linecap="round"/>';
+      out += '<path d="M ' + (Math.cos(a) * r * 0.55).toFixed(1) + ' ' + (Math.sin(a) * r * 0.55).toFixed(1) + ' l ' + (Math.cos(a + 0.9) * r * 0.34).toFixed(1) + ' ' + (Math.sin(a + 0.9) * r * 0.34).toFixed(1) + ' M ' + (Math.cos(a) * r * 0.55).toFixed(1) + ' ' + (Math.sin(a) * r * 0.55).toFixed(1) + ' l ' + (Math.cos(a - 0.9) * r * 0.34).toFixed(1) + ' ' + (Math.sin(a - 0.9) * r * 0.34).toFixed(1) + '" stroke="#bfe9ff" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    out += '</g>';
+  }
+  out += '</g>';
+  return out;
+}
+
+function petals(c, u) {
+  var dx = Math.min(c.bw * 1.40, 104 / c.s);
+  var list = [
+    [-dx, c.hy + 16, 25, 1.0, "#ffd0e2"], [dx, c.hy + 34, -20, 1.1, "#ffe2ee"],
+    [-dx * 0.92, c.hy + 82, 40, 0.9, "#ffc2da"], [dx * 0.9, c.hy + 96, -15, 1.05, "#ffd9e8"],
+    [-dx * 0.58, c.hy - 16, 10, 0.85, "#ffe8f2"], [dx * 0.62, c.hy - 8, -30, 0.95, "#ffd0e2"]
+  ];
+  var out = '<g class="catPetals">';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    out += '<path transform="translate(' + (120 + p[0]).toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + p[2] + ') scale(' + p[3] + ')" d="M0 -8 C 7 -5 8 3 0 8 C -8 3 -7 -5 0 -8 Z" fill="' + p[4] + '" stroke="#ff9cc0" stroke-width="1.4" opacity=".95"/>';
+  }
+  out += '</g>';
+  return out;
+}
+
+function comet(c, u) {
+  var x = 120 + Math.min(c.bw * 1.30, 88 / c.s);
+  var y = c.hy - c.hry * 0.34;
+  return '<g class="catComet">' +
+    '<path d="M ' + x.toFixed(1) + ' ' + (y - 6).toFixed(1) + ' Q ' + (x + 16).toFixed(1) + ' ' + (y - 16).toFixed(1) + ' ' + (x + 34).toFixed(1) + ' ' + (y - 28).toFixed(1) +
+    ' Q ' + (x + 14).toFixed(1) + ' ' + (y - 4).toFixed(1) + ' ' + x.toFixed(1) + ' ' + (y + 7).toFixed(1) + ' Z" fill="url(#' + u + 'gold)" opacity=".82"/>' +
+    '<path d="M ' + x.toFixed(1) + ' ' + (y - 2).toFixed(1) + ' Q ' + (x + 14).toFixed(1) + ' ' + (y - 10).toFixed(1) + ' ' + (x + 27).toFixed(1) + ' ' + (y - 20).toFixed(1) + '" fill="none" stroke="#fff8d0" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' +
+    '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="url(#' + u + 'aura)" opacity=".9"/>' +
+    starShape(x, y, 8.5, 'url(#' + u + 'gold)', '#b17a12', 1.5) +
+    '</g>';
+}
 
   var LEVELS = CAT_STAGES.map(function (s) { return { name: s.name, need: s.need }; });
 
@@ -1572,7 +1985,7 @@ function rings(c, u) {
     say("나 컸다냥!");
     helperSay("우와! " + LEVELS[idx].name + "가 되었어요!");
     Sound.chime();
-    toast(idx === LEVELS.length - 1 ? "🎉 15단계 완성! " + LEVELS[idx].name : "성장! " + LEVELS[idx].name);
+    toast(idx === LEVELS.length - 1 ? "🎉 " + LEVELS.length + "단계 완성! " + LEVELS[idx].name : "성장! " + LEVELS[idx].name);
   }
 
   /* ---------- fx ---------- */
@@ -1704,7 +2117,12 @@ function rings(c, u) {
   }
 
   function gainMeter(k, v) { state[k] = clamp(state[k] + v, 0, 100); }
-  function addXp(v) { state.xp = Math.max(0, state.xp + v); }
+  /* 16단계부터는 돌보기 경험치가 조금씩 커져서 30단계까지 지치지 않고 자라요. (1~15단계는 그대로) */
+  function xpBoost() {
+    var idx = stageIndex();
+    return idx >= 15 ? 1 + (idx - 14) * 0.15 : 1;
+  }
+  function addXp(v) { state.xp = Math.max(0, state.xp + v * xpBoost()); }
 
   function syncButtons() {
     var feed = $("#feedBtn"), play = $("#playBtn"), bathB = $("#bathBtn"), sleepB = $("#sleepBtn");
@@ -2070,7 +2488,7 @@ function rings(c, u) {
       if (next) {
         hint.textContent = "지금 " + (idx + 1) + "단계 " + CAT_STAGES[idx].name + "! 다음 단계까지 XP " + Math.max(0, Math.ceil(next.need - state.xp)) + " 남았어요.";
       } else {
-        hint.textContent = "15단계 " + CAT_STAGES[idx].name + " 완성! 아리가 최고예요 🎉";
+        hint.textContent = CAT_STAGES.length + "단계 " + CAT_STAGES[idx].name + " 완성! 아리가 최고예요 🎉";
       }
     }
   }
@@ -2081,6 +2499,12 @@ function rings(c, u) {
     var sheet = $("#dexSheet");
     if (sheet) sheet.hidden = false;
     Sound.pop();
+    setTimeout(function () {
+      var now = document.querySelector(".dcard.is-now");
+      if (now && now.scrollIntoView) {
+        try { now.scrollIntoView({ block: "center" }); } catch (e) { try { now.scrollIntoView(false); } catch (e2) {} }
+      }
+    }, 40);
   }
 
   function closeDex() {

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아리 고양이 키우기 390 확인</title>
+<style>
+  html,body{margin:0;background:#2b2226;color:#fff;font:14px/1.4 system-ui,sans-serif}
+  .wrap{display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:10px}
+  iframe{border:0;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .side{max-width:300px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <iframe id="f" width="390" height="844" src="about:blank" title="390px 미리보기"></iframe>
+  <div class="side">
+    <p><b>임시 확인 페이지</b> — 390px 미리보기. 확인이 끝나면 지웁니다.</p>
+    <p id="note"></p>
+  </div>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var KEY = "woo-cat-care-v1";
+    var NEEDS = [0,15,40,75,115,165,225,295,375,465,565,675,795,925,1065,1215,1380,1560,1755,1970,2205,2460,2740,3045,3380,3745,4145,4580,5055,5575];
+    if (q.get("reset")) {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      document.getElementById("note").textContent = "저장값을 지웠어요.";
+    } else if (q.get("stage")) {
+      var st = Math.max(1, Math.min(30, parseInt(q.get("stage"), 10) || 1));
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          hunger: 88, fun: 86, clean: 90, energy: 84,
+          xp: NEEDS[st - 1], stars: 40, items: ["cushion", "bow", "fish", "tower"],
+          hero: "seongwoo", sound: false, lastSeen: Date.now(), taps: 0
+        }));
+      } catch (e) {}
+      document.getElementById("note").textContent = st + "단계 저장값으로 미리보기 중.";
+    }
+    document.getElementById("f").src = "cat-care.html";
+  })();
+</script>
+</body>
+</html>

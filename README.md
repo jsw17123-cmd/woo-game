@@ -18,6 +18,8 @@
 | `cube-puzzle.html` | 🧊 몽글 큐브 맞추기 (실제 게임) |
 | `racing.html` | 🏎️ 몽글 카트 레이싱 (실제 게임) |
 | `jump-map.html` | ☁️ 몽글 구름 점프맵 (실제 게임) |
+| `board-break.html` | 🥋 몽글 송판 격파 (실제 게임) |
+| `chess.html` | ♟️ 몽글 체스 (실제 게임) |
 | `assets/img/char-eunwoo.webp` | 은우 3등신 캐릭터 |
 | `assets/img/char-seongwoo.webp` | 성우 3등신 캐릭터 |
 | `assets/img/char-cat-mascot.webp` | 아리 (은빛 태비 마스코트) |
@@ -278,8 +280,31 @@
 - 코스마다 별점과 최고 높이를 브라우저(`localStorage` 키 `woo-jump-v1`)에 저장해요.
 - 고른 주인공과 소리 설정도 함께 저장됩니다.
 
+## ♟️ 몽글 체스
+
+성우·은우·아리와 함께 두는 어린이 체스예요. AI와 대결하거나 한 기기에서 둘이서 번갈아 둘 수 있어요.
+
+### 모드
+- 🤖 **AI와 대결**: 쉬움 · 보통 · 어려움 세 단계. 내가 백(흰색)이 되어 먼저 둬요.
+- 👫 **둘이서 두기**: 한 기기를 번갈아 사용하며 백(흰색)부터 차례대로 둬요.
+
+### 정식 체스 규칙
+- 모든 기물의 이동, 체크, 체크메이트, 스테일메이트
+- 캐슬링(킹·룩), 앙파상, 폰 프로모션(퀸·룩·비숍·나이트 선택)
+- 50수 규칙, 같은 자리 세 번 반복(삼중반복), 기물 부족 무승부
+
+### 쉽게 배우는 도움
+- 기물을 누르면 이동할 수 있는 칸이 반짝여요(잡을 수 있는 칸은 동그란 표시).
+- 💡 **힌트**는 좋은 수를 반짝여 알려 주고, ↩️ **무르기**는 방금 둔 수를 되돌려요(AI 대결에서는 내 수와 AI 응수를 함께 되돌려요).
+- 잡은 기물은 체스판 위·아래에 표시되고, 성우·은우·아리 친구들이 말풍선으로 응원해요.
+- 승·무·패 기록은 브라우저(`localStorage` 키 `woo-chess-v1`)에 저장돼요.
+
+### 주인공
+- 🧒 성우 (`char_boy2.png`), 🧒 은우 (`char_jeju.png`), 🐱 아리 (`char_cat_new.png`)
+- 시작 화면이나 응원 친구 카드, 오른쪽 위 얼굴(↔)을 눌러 바꿀 수 있어요.
+
 ## 실행
 
 빌드 도구 없이 HTML·CSS·JS·이미지 파일만으로 동작해요. 외부 라이브러리·글꼴·CDN은 쓰지 않습니다.
-`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `mart.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` · `jump-map.html` 을 열면 해당 게임이 바로 시작됩니다.
+`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `mart.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` · `jump-map.html` · `board-break.html` · `chess.html` 을 열면 해당 게임이 바로 시작됩니다.
 GitHub Pages: <https://jsw17123-cmd.github.io/woo-game/>

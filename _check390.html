@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽글 구름 점프맵 390 확인</title>
+<style>
+  html,body{margin:0;background:#2b2226;color:#fff;font:14px/1.4 system-ui,sans-serif}
+  .wrap{display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:10px}
+  iframe{border:0;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .side{max-width:300px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <iframe id="f" width="390" height="844" src="about:blank" title="390px 미리보기"></iframe>
+  <div class="side">
+    <p><b>임시 확인 페이지</b> — 390px 미리보기. 확인이 끝나면 지웁니다.</p>
+    <p id="note"></p>
+  </div>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var KEY = "woo-jump-v1";
+    var f = document.getElementById("f");
+    var w = parseInt(q.get("w"), 10), h = parseInt(q.get("h"), 10);
+    if (w) f.width = w;
+    if (h) f.height = h;
+    var note = document.getElementById("note");
+    try {
+      if (q.get("backup")) {
+        if (sessionStorage.getItem("chk_backup") === null) {
+          var cur = localStorage.getItem(KEY);
+          sessionStorage.setItem("chk_backup", cur === null ? "__NONE__" : cur);
+        }
+        note.textContent = "원래 저장값을 백업해 두었어요.";
+      } else if (q.get("restore")) {
+        var b = sessionStorage.getItem("chk_backup");
+        if (b === null) note.textContent = "백업이 없어요.";
+        else {
+          if (b === "__NONE__") localStorage.removeItem(KEY);
+          else localStorage.setItem(KEY, b);
+          sessionStorage.removeItem("chk_backup");
+          note.textContent = "원래 저장값을 되돌렸어요.";
+        }
+      } else if (q.get("unlock")) {
+        var ids = ["meadow", "cloud", "rainbow", "spring", "night", "sunrise", "candy", "carousel", "snow", "ocean", "balloon", "mushroom", "crystal", "space", "fireworks"];
+        var st = { v: 1, hero: "seongwoo", sound: false, best: {}, stars: {}, cleared: {} };
+        var upto = parseInt(q.get("unlock"), 10) || 15;
+        for (var i = 0; i < upto; i++) { st.cleared[ids[i]] = true; st.stars[ids[i]] = 3; st.best[ids[i]] = 120 + i * 9; }
+        localStorage.setItem(KEY, JSON.stringify(st));
+        note.textContent = "1~" + upto + "단계 클리어 상태로 미리보기 중.";
+      } else if (q.get("veteran")) {
+        var ids2 = ["meadow", "cloud", "rainbow", "spring", "night"];
+        var st2 = { v: 1, hero: "eunwoo", sound: true, best: {}, stars: {}, cleared: {} };
+        for (var j = 0; j < ids2.length; j++) { st2.cleared[ids2[j]] = true; st2.stars[ids2[j]] = 2; st2.best[ids2[j]] = 121; }
+        localStorage.setItem(KEY, JSON.stringify(st2));
+        note.textContent = "옛 5단계 클리어 저장값으로 미리보기 중.";
+      }
+    } catch (e) { note.textContent = "err " + e; }
+    f.src = "jump-map.html?chk=" + Date.now();
+  })();
+</script>
+</body>
+</html>

@@ -35,9 +35,10 @@
           sessionStorage.setItem("chk_backup", cur === null ? "__NONE__" : cur);
         }
         note.textContent = "원래 저장값을 백업해 두었어요.";
-      } else if (q.get("restore")) {
+      }
+      if (q.get("restore")) {
         var b = sessionStorage.getItem("chk_backup");
-        if (b === null) note.textContent = "백업이 없어요.";
+        if (b === null) note.textContent += " 백업이 없어요.";
         else {
           if (b === "__NONE__") localStorage.removeItem(KEY);
           else localStorage.setItem(KEY, b);

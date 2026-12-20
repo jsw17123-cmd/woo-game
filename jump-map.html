@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>☁️ 몽글 구름 점프맵 · WOO GAME</title>
-<meta name="description" content="구름을 콩콩 밟고 정상 깃발까지 올라가는 어린이 점프맵! 초원 언덕·폭신 구름·무지개 다리·스프링 타워·별빛 정상 다섯 코스를 성우·은우·아리와 함께 올라가요.">
+<meta name="description" content="구름을 콩콩 밟고 정상 깃발까지 올라가는 어린이 점프맵! 초원 언덕부터 축하 불꽃 피날레까지 열다섯 코스를 성우·은우·아리와 함께 올라가요.">
 <meta name="theme-color" content="#eaf7ff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%81%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -288,7 +288,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
           </div>
           <div class="sheet__foot">
             <p>← → 이동 · <b>Space</b> 점프 · 휴대폰은 아래 버튼</p>
-            <span class="totals" id="totals">⭐ 0 / 15</span>
+            <span class="totals" id="totals">⭐ 0 / 45</span>
           </div>
         </div>
       </div>
@@ -365,7 +365,10 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     }
   ];
 
-  var TH = { ground: 24, grass: 18, cloud: 16, rainbow: 18, spring: 16, night: 18 };
+  var TH = {
+    ground: 24, grass: 18, cloud: 16, rainbow: 18, spring: 16, night: 18,
+    park: 18, candy: 18, snow: 18, shell: 18, mushroom: 18, crystal: 18, space: 18
+  };
 
   function P(x, y, w, k, mv) {
     return { x: x, y: y, w: w || 96, k: k || "grass", mv: mv || null };
@@ -505,6 +508,321 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       stars: [[132, 164], [314, 384], [220, 494], [130, 604], [312, 824], [222, 934], [168, 1044], [258, 1154]],
       checks: [5, 9],
       goal: 13
+    },
+    {
+      id: "sunrise", name: "해돋이 언덕", emoji: "🌅", deco: "sunrise", parallax: 0.38,
+      sky: ["#ffe4cc", "#fff4e8"],
+      pal: {
+        top: "#ffc48f", body: "#ffe8d2", edge: "#f5a56b", ground: "#ffe2c4",
+        hillA: "#ffd9b8", hillB: "#ffcfa6", cloud: "#ffffff", cloudEdge: "#ffd9c2",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(300, 110, 100),
+        P(200, 220, 96),
+        P(130, 330, 94, "grass", [30, 0.8, 0]),
+        P(220, 440, 92),
+        P(310, 550, 92),
+        P(230, 660, 92, "grass", [34, 0.9, 1.2]),
+        P(150, 770, 90),
+        P(250, 880, 92),
+        P(330, 990, 90),
+        P(240, 1100, 92, "grass", [36, 0.95, 2.0]),
+        P(160, 1210, 90),
+        P(250, 1320, 92),
+        P(330, 1430, 90),
+        P(240, 1540, 94, "grass", [30, 0.8, 0.5]),
+        P(230, 1650, 160)
+      ],
+      stars: [[300, 164], [186, 274], [300, 604], [216, 714], [336, 1044], [150, 1264], [340, 1484], [230, 1704]],
+      checks: [5, 8, 12],
+      goal: 15
+    },
+    {
+      id: "candy", name: "사탕 나라", emoji: "🍭", deco: "candy", parallax: 0.36,
+      sky: ["#ffe0f0", "#fff6fb"],
+      pal: {
+        top: "#ffb3d1", body: "#ffe3f1", edge: "#ff8fbd", ground: "#ffe9f4",
+        hillA: "#ffd6ea", hillB: "#ffc4e0", cloud: "#ffffff", cloudEdge: "#ffd0e8",
+        spring: "#fff0a8", springEdge: "#f5c64c"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(150, 110, 96, "candy"),
+        P(250, 220, 94, "candy"),
+        P(340, 330, 90, "candy", [36, 0.85, 0.3]),
+        P(250, 440, 92, "candy"),
+        P(160, 550, 90, "candy"),
+        P(250, 660, 90, "candy", [34, 0.9, 1.5]),
+        P(340, 770, 88, "candy"),
+        P(250, 880, 92, "candy"),
+        P(160, 990, 90, "candy"),
+        P(250, 1100, 90, "candy", [36, 0.95, 2.4]),
+        P(340, 1210, 88, "candy"),
+        P(250, 1320, 90, "candy"),
+        P(160, 1430, 88, "candy", [30, 0.8, 0.6]),
+        P(250, 1540, 92, "candy"),
+        P(240, 1650, 160, "candy")
+      ],
+      stars: [[152, 164], [332, 384], [230, 494], [146, 604], [326, 824], [146, 1044], [326, 1264], [236, 1704]],
+      checks: [5, 8, 12],
+      goal: 15
+    },
+    {
+      id: "carousel", name: "회전목마 공원", emoji: "🎠", deco: "park", parallax: 0.34,
+      sky: ["#d9ecff", "#fff0f7"],
+      pal: {
+        top: "#b9d8ff", body: "#e4f0ff", edge: "#86b6f0", ground: "#dcebff",
+        hillA: "#d4e8ff", hillB: "#c4dff8", cloud: "#ffffff", cloudEdge: "#d4e6ff",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(300, 110, 96, "park"),
+        P(200, 220, 92, "park", [32, 0.8, 0]),
+        P(130, 330, 90, "park"),
+        P(220, 440, 90, "park", [36, 0.9, 1.4]),
+        P(320, 550, 88, "park"),
+        P(240, 660, 90, "park"),
+        P(150, 770, 88, "park", [34, 0.95, 2.2]),
+        P(250, 880, 90, "park"),
+        P(340, 990, 88, "park"),
+        P(250, 1100, 90, "park", [38, 0.85, 0.7]),
+        P(160, 1210, 88, "park"),
+        P(250, 1320, 90, "park", [32, 1.0, 1.9]),
+        P(340, 1430, 86, "park"),
+        P(250, 1540, 90, "park"),
+        P(230, 1650, 160, "park")
+      ],
+      stars: [[318, 164], [226, 494], [336, 604], [230, 714], [334, 1044], [230, 1154], [334, 1374], [230, 1704]],
+      checks: [5, 8, 12],
+      goal: 15
+    },
+    {
+      id: "snow", name: "눈꽃 마을", emoji: "❄️", deco: "snow", parallax: 0.32,
+      sky: ["#d7ecff", "#f4fbff"],
+      pal: {
+        top: "#ffffff", body: "#eaf6ff", edge: "#a9d2f5", ground: "#e6f3ff",
+        hillA: "#e8f4ff", hillB: "#d6ebff", cloud: "#ffffff", cloudEdge: "#cfe4ff",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(150, 110, 94, "snow"),
+        P(250, 220, 92, "snow", [30, 0.8, 0.5]),
+        P(340, 330, 88, "snow"),
+        P(250, 440, 90, "snow"),
+        P(160, 550, 88, "snow"),
+        P(250, 660, 88, "snow", [36, 0.9, 1.3]),
+        P(340, 770, 86, "snow"),
+        P(250, 880, 88, "snow"),
+        P(160, 990, 86, "snow", [32, 0.95, 2.1]),
+        P(250, 1100, 88, "snow"),
+        P(340, 1210, 86, "snow"),
+        P(250, 1320, 88, "snow", [36, 0.85, 0.9]),
+        P(160, 1430, 86, "snow"),
+        P(250, 1540, 88, "snow"),
+        P(340, 1650, 86, "snow"),
+        P(240, 1760, 160, "snow")
+      ],
+      stars: [[150, 164], [332, 384], [146, 604], [330, 824], [146, 1044], [330, 1264], [146, 1484], [332, 1704], [240, 1814]],
+      checks: [5, 8, 11],
+      goal: 16
+    },
+    {
+      id: "ocean", name: "조개 해변", emoji: "🐚", deco: "ocean", parallax: 0.30,
+      sky: ["#cdf0ff", "#fff4e0"],
+      pal: {
+        top: "#ffe0b8", body: "#fff1dc", edge: "#eab97f", ground: "#ffeacb",
+        hillA: "#c9ecff", hillB: "#b6e2fb", cloud: "#ffffff", cloudEdge: "#d8f0ff",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(300, 110, 94, "shell"),
+        P(210, 220, 92, "shell", [32, 0.8, 0.4]),
+        P(130, 330, 90, "shell"),
+        P(220, 440, 90, "shell"),
+        P(310, 550, 88, "shell"),
+        P(230, 660, 90, "shell", [36, 0.9, 1.5]),
+        P(150, 770, 88, "shell"),
+        P(240, 880, 90, "shell"),
+        P(330, 990, 88, "shell"),
+        P(240, 1100, 92, "spring"),
+        P(240, 1352, 100, "shell"),
+        P(160, 1462, 88, "shell", [34, 0.85, 2.3]),
+        P(250, 1572, 88, "shell"),
+        P(340, 1682, 86, "shell"),
+        P(250, 1792, 88, "shell"),
+        P(240, 1902, 160, "shell")
+      ],
+      stars: [[318, 164], [146, 384], [326, 604], [146, 824], [330, 1044], [240, 1160], [240, 1406], [334, 1516], [240, 1956]],
+      checks: [5, 8, 12],
+      goal: 16
+    },
+    {
+      id: "balloon", name: "풍선 하늘", emoji: "🎈", deco: "balloon", parallax: 0.28,
+      sky: ["#cfe9ff", "#ffe9f6"],
+      pal: {
+        top: "#ffb8c9", body: "#ffe4ec", edge: "#f58aa5", ground: "#ffdce8",
+        hillA: "#d9ecff", hillB: "#cbe4ff", cloud: "#ffffff", cloudEdge: "#ffd6e8",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(150, 110, 92, "cloud", [28, 0.8, 0]),
+        P(250, 220, 90, "cloud", [32, 0.85, 1.0]),
+        P(340, 330, 86, "cloud"),
+        P(250, 440, 88, "cloud", [34, 0.9, 2.0]),
+        P(160, 550, 86, "cloud"),
+        P(250, 660, 88, "cloud", [36, 0.95, 0.5]),
+        P(340, 770, 84, "cloud", [30, 0.85, 1.7]),
+        P(250, 880, 86, "cloud"),
+        P(160, 990, 84, "cloud", [34, 0.9, 2.6]),
+        P(250, 1100, 86, "cloud", [36, 0.8, 1.2]),
+        P(340, 1210, 84, "cloud"),
+        P(250, 1320, 86, "cloud", [32, 0.95, 0.3]),
+        P(160, 1430, 84, "cloud", [34, 0.85, 2.2]),
+        P(250, 1540, 86, "cloud", [30, 0.9, 1.5]),
+        P(340, 1650, 84, "cloud"),
+        P(250, 1760, 86, "cloud", [32, 0.8, 0.8]),
+        P(240, 1870, 160, "cloud")
+      ],
+      stars: [[146, 164], [336, 384], [146, 604], [330, 824], [146, 1044], [336, 1264], [146, 1484], [336, 1704], [240, 1924]],
+      checks: [5, 8, 11, 15],
+      goal: 17
+    },
+    {
+      id: "mushroom", name: "버섯 언덕", emoji: "🍄", deco: "mushroom", parallax: 0.36,
+      sky: ["#e4f7dc", "#fff8e6"],
+      pal: {
+        top: "#ff9a8b", body: "#ffe9e0", edge: "#e9776a", ground: "#e7f3d8",
+        hillA: "#cdeec0", hillB: "#bce4ad", cloud: "#ffffff", cloudEdge: "#e6f5dc",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 220, "ground"),
+        P(300, 110, 94, "mushroom"),
+        P(210, 220, 92, "mushroom"),
+        P(130, 330, 88, "mushroom", [30, 0.8, 0.3]),
+        P(220, 440, 90, "mushroom"),
+        P(310, 550, 88, "mushroom"),
+        P(230, 660, 90, "mushroom", [34, 0.9, 1.4]),
+        P(150, 770, 88, "mushroom"),
+        P(240, 880, 90, "spring"),
+        P(240, 1132, 96, "mushroom"),
+        P(160, 1242, 88, "mushroom", [32, 0.85, 2.2]),
+        P(250, 1352, 88, "mushroom"),
+        P(340, 1462, 86, "mushroom", [30, 0.9, 0.6]),
+        P(250, 1572, 88, "mushroom"),
+        P(160, 1682, 86, "mushroom"),
+        P(250, 1792, 88, "mushroom", [34, 0.85, 1.9]),
+        P(340, 1902, 86, "mushroom"),
+        P(240, 2012, 160, "mushroom")
+      ],
+      stars: [[316, 164], [146, 384], [330, 604], [146, 824], [240, 986], [324, 1416], [146, 1726], [334, 1946], [240, 2066]],
+      checks: [5, 9, 13],
+      goal: 17
+    },
+    {
+      id: "crystal", name: "수정 동굴", emoji: "💎", deco: "crystal", parallax: 0.30,
+      sky: ["#2b2f6b", "#6a63a8"],
+      pal: {
+        top: "#9ff0ff", body: "#5b6cc0", edge: "#c9f4ff", ground: "#4c5aa8",
+        hillA: "#3f4a92", hillB: "#374180", cloud: "#e6f4ff", cloudEdge: "#a8b8f0",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 200, "crystal"),
+        P(150, 110, 88, "crystal"),
+        P(246, 220, 86, "crystal", [30, 0.9, 0.8]),
+        P(332, 330, 84, "crystal"),
+        P(238, 440, 84, "crystal"),
+        P(148, 550, 84, "crystal"),
+        P(238, 660, 82, "crystal", [32, 1.0, 1.9]),
+        P(330, 770, 82, "crystal"),
+        P(240, 880, 82, "crystal"),
+        P(150, 990, 82, "crystal"),
+        P(240, 1100, 84, "crystal", [34, 0.9, 0.4]),
+        P(330, 1210, 80, "crystal"),
+        P(240, 1320, 84, "crystal"),
+        P(150, 1430, 80, "crystal", [30, 0.85, 2.4]),
+        P(240, 1540, 82, "crystal"),
+        P(330, 1650, 80, "crystal", [32, 0.95, 1.1]),
+        P(240, 1760, 84, "crystal"),
+        P(240, 1870, 150, "crystal")
+      ],
+      stars: [[134, 164], [316, 384], [222, 494], [132, 604], [314, 824], [224, 934], [168, 1044], [316, 1264], [134, 1484], [316, 1704], [240, 1924]],
+      checks: [5, 8, 12],
+      goal: 17
+    },
+    {
+      id: "space", name: "유성 우주", emoji: "🌠", deco: "space", parallax: 0.24,
+      sky: ["#1b1d52", "#5a4f96"],
+      pal: {
+        top: "#c3b5ff", body: "#4a458f", edge: "#d9d0ff", ground: "#3d397c",
+        hillA: "#353272", hillB: "#2e2b66", cloud: "#e8e4ff", cloudEdge: "#a79fe8",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 200, "space"),
+        P(150, 110, 86, "space"),
+        P(246, 220, 84, "space", [30, 0.9, 0.6]),
+        P(332, 330, 82, "space"),
+        P(238, 440, 82, "space"),
+        P(148, 550, 82, "space"),
+        P(238, 660, 80, "space", [32, 1.0, 1.8]),
+        P(330, 770, 80, "space"),
+        P(240, 880, 80, "space"),
+        P(150, 990, 80, "space"),
+        P(240, 1100, 82, "space", [34, 0.9, 0.4]),
+        P(330, 1210, 78, "space"),
+        P(240, 1320, 80, "spring"),
+        P(240, 1572, 92, "space"),
+        P(150, 1682, 80, "space", [30, 0.85, 2.3]),
+        P(240, 1792, 80, "space"),
+        P(330, 1902, 78, "space", [32, 0.95, 1.0]),
+        P(240, 2012, 82, "space"),
+        P(240, 2122, 150, "space")
+      ],
+      stars: [[132, 164], [314, 384], [222, 494], [132, 604], [314, 824], [224, 934], [168, 1044], [316, 1264], [240, 1426], [134, 1726], [240, 2176]],
+      checks: [5, 8, 13],
+      goal: 18
+    },
+    {
+      id: "fireworks", name: "축하 불꽃 피날레", emoji: "🎆", deco: "fireworks", parallax: 0.26,
+      sky: ["#2f2a6e", "#a06fc8"],
+      pal: {
+        top: "#ffe0a8", body: "#7a62b8", edge: "#fff0c4", ground: "#6955a6",
+        hillA: "#5d4a9a", hillB: "#52408c", cloud: "#fff0f8", cloudEdge: "#e2c2f5",
+        spring: "#ffd9e6", springEdge: "#f0a6c0"
+      },
+      platforms: [
+        P(230, 0, 200, "rainbow"),
+        P(150, 110, 90, "rainbow"),
+        P(246, 220, 88, "rainbow", [30, 0.9, 0.5]),
+        P(332, 330, 86, "rainbow"),
+        P(238, 440, 86, "rainbow"),
+        P(148, 550, 86, "rainbow"),
+        P(238, 660, 86, "rainbow", [32, 1.0, 1.6]),
+        P(330, 770, 84, "cloud"),
+        P(240, 880, 86, "cloud"),
+        P(150, 990, 84, "rainbow", [34, 0.9, 2.5]),
+        P(240, 1100, 86, "spring"),
+        P(240, 1352, 94, "rainbow"),
+        P(330, 1462, 84, "cloud", [32, 0.95, 1.1]),
+        P(240, 1572, 86, "rainbow"),
+        P(150, 1682, 84, "rainbow", [30, 0.85, 2.0]),
+        P(240, 1792, 86, "cloud"),
+        P(330, 1902, 84, "rainbow", [32, 0.9, 0.7]),
+        P(240, 2012, 86, "spring"),
+        P(240, 2264, 100, "rainbow"),
+        P(240, 2374, 180, "rainbow")
+      ],
+      stars: [[316, 164], [226, 494], [330, 604], [312, 824], [146, 1044], [240, 1206], [316, 1506], [146, 1726], [316, 1946], [240, 2428]],
+      checks: [5, 8, 11, 18],
+      goal: 19
     }
   ];
 
@@ -1053,9 +1371,13 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     view.vh = h / sc;
   }
 
+  function isNightDeco(deco) {
+    return deco === "night" || deco === "crystal" || deco === "space" || deco === "fireworks";
+  }
+
   function drawCelestial(st, camx, vw) {
     var sx = camx + vw - 96, sy = 86;
-    if (st.deco === "night") {
+    if (isNightDeco(st.deco)) {
       ctx.save();
       var gr = ctx.createRadialGradient(sx, sy, 4, sx, sy, 66);
       gr.addColorStop(0, "rgba(255,252,214,.75)");
@@ -1096,7 +1418,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     function py(w, f) { return midY + (camy + midY - w) * f; }
 
     /* 1) 땅 근처 언덕 */
-    if (st.deco === "hill" || st.deco === "cloud" || st.deco === "spring") {
+    if (st.deco !== "rainbow" && st.deco !== "crystal" && st.deco !== "space" && st.deco !== "fireworks") {
       var hy = py(0, 0.55);
       for (var i = 0; i < 6; i++) {
         var hx = camx - 140 + i * (vw + 280) / 5;
@@ -1119,7 +1441,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       var wy = k * spacing;
       var r2 = hash(k * 4.3 + 7);
       var r3 = hash(k * 9.1 + 3);
-      if (st.deco === "night") {
+      if (isNightDeco(st.deco)) {
         var sy0 = py(wy, 0.32);
         if (sy0 < -40 || sy0 > vh + 40) continue;
         ctx.globalAlpha = 0.4 + r3 * 0.5;
@@ -1171,6 +1493,220 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
         ctx.fill();
         ctx.globalAlpha = 1;
       }
+    } else if (st.deco === "sunrise") {
+      var srBase = Math.floor(camy / 640) * 640;
+      for (var s5 = 0; s5 < 5; s5++) {
+        var sry = py(srBase + s5 * 640 + 220, 0.42);
+        if (sry < -40 || sry > vh + 40) continue;
+        ctx.globalAlpha = 0.32;
+        ctx.fillStyle = s5 % 2 ? "#fff3d6" : "#ffd2a8";
+        ctx.beginPath();
+        ctx.arc(camx + vw * (0.16 + hash(s5 * 4.7) * 0.7), sry, 12 + hash(s5 * 2.1) * 16, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "candy") {
+      var cdBase = Math.floor(camy / 560) * 560;
+      var candyCols = ["#ffb3d1", "#ffe08a", "#b8f0d8", "#c9d4ff", "#ffc4a8"];
+      for (var c3 = 0; c3 < 4; c3++) {
+        var cdy = py(cdBase + c3 * 560 + 200, 0.5);
+        if (cdy < -90 || cdy > vh + 90) continue;
+        var cdxx = camx + vw * (0.14 + hash(c3 * 5.3 + 1) * 0.72);
+        var cdr = 15 + hash(c3 * 3.1) * 10;
+        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = "#fff7fb";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(cdxx, cdy + cdr);
+        ctx.lineTo(cdxx, cdy + cdr + 42);
+        ctx.stroke();
+        ctx.fillStyle = candyCols[c3 % candyCols.length];
+        ctx.beginPath();
+        ctx.arc(cdxx, cdy, cdr, 0, 6.2832);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.85)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cdxx, cdy, cdr * 0.58, 0.4, 4.6);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "park") {
+      var pkBase = Math.floor(camy / 600) * 600;
+      var roofCols = ["#ffb3c9", "#a7d8ff", "#ffd98a", "#9de3c4"];
+      for (var p1 = 0; p1 < 3; p1++) {
+        var pky = py(pkBase + p1 * 600 + 250, 0.5);
+        if (pky < -120 || pky > vh + 120) continue;
+        var pkx = camx + vw * (0.18 + p1 * 0.3) + hash(p1 * 6.1) * 30;
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = "#f7f3ff";
+        ctx.fillRect(pkx - 3, pky - 30, 6, 74);
+        ctx.fillStyle = roofCols[p1 % roofCols.length];
+        ctx.beginPath();
+        ctx.moveTo(pkx, pky - 78);
+        ctx.lineTo(pkx + 42, pky - 32);
+        ctx.lineTo(pkx - 42, pky - 32);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#fff7fb";
+        ctx.fillRect(pkx - 48, pky + 40, 96, 8);
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "snow") {
+      for (var s6 = 0; s6 < 22; s6++) {
+        var snx = camx + hash(s6 * 2.7 + 1) * vw + Math.sin(S.t * 0.8 + s6) * 10;
+        var sny = ((hash(s6 * 5.9 + 3) * 520 + camy * 0.55 + S.t * 16) % 520 + 520) % 520 - 40;
+        if (sny < -20 || sny > vh + 20) continue;
+        ctx.globalAlpha = 0.5 + hash(s6 * 8.3) * 0.4;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(snx, sny, 1.4 + hash(s6 * 1.9) * 1.8, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    } else if (st.deco === "ocean") {
+      var ocBase = Math.floor(camy / 460) * 460;
+      for (var o1 = 0; o1 < 5; o1++) {
+        var ocy = py(ocBase + o1 * 460 + 180, 0.45);
+        if (ocy < -30 || ocy > vh + 30) continue;
+        ctx.globalAlpha = 0.35;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (var o2 = 0; o2 <= 12; o2++) {
+          var owx = camx + (o2 / 12) * vw;
+          var owy = ocy + Math.sin(o2 * 1.3 + S.t * 1.2 + o1) * 5;
+          if (o2 === 0) ctx.moveTo(owx, owy); else ctx.lineTo(owx, owy);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "balloon") {
+      var blBase = Math.floor(camy / 540) * 540;
+      var balCols = ["#ffb3c9", "#ffe08a", "#9de3c4", "#a7d8ff", "#d9c4ff"];
+      for (var b5 = 0; b5 < 5; b5++) {
+        var bly = py(blBase + b5 * 540 + 200, 0.46) + Math.sin(S.t * 1.1 + b5 * 1.7) * 8;
+        if (bly < -70 || bly > vh + 70) continue;
+        var blx = camx + vw * (0.12 + hash(b5 * 3.7 + 2) * 0.76);
+        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = "rgba(255,255,255,.85)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(blx, bly + 22);
+        ctx.quadraticCurveTo(blx + 6, bly + 34, blx, bly + 46);
+        ctx.stroke();
+        ctx.fillStyle = balCols[b5 % balCols.length];
+        ctx.beginPath();
+        ctx.ellipse(blx, bly, 14, 18, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "mushroom") {
+      var muBase = Math.floor(camy / 560) * 560;
+      for (var m1 = 0; m1 < 4; m1++) {
+        var muy = py(muBase + m1 * 560 + 230, 0.5);
+        if (muy < -70 || muy > vh + 70) continue;
+        var mux = camx + vw * (0.14 + hash(m1 * 4.9 + 1) * 0.72);
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = "#fff6e8";
+        ctx.fillRect(mux - 5, muy, 10, 26);
+        ctx.fillStyle = m1 % 2 ? "#ff9a8b" : "#ffb3a8";
+        ctx.beginPath();
+        ctx.arc(mux, muy, 18, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.9)";
+        ctx.beginPath();
+        ctx.arc(mux - 6, muy - 7, 3, 0, 6.2832);
+        ctx.arc(mux + 6, muy - 5, 2.4, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "crystal") {
+      var crBase = Math.floor(camy / 500) * 500;
+      var crCols = ["#9ff0ff", "#c9a8ff", "#ffd0e6", "#a8ffd8"];
+      for (var k3 = 0; k3 < 4; k3++) {
+        var cry = py(crBase + k3 * 500 + 210, 0.5);
+        if (cry < -110 || cry > vh + 110) continue;
+        var crx = camx + vw * (0.12 + hash(k3 * 4.1 + 5) * 0.76);
+        var crh = 42 + hash(k3 * 2.9) * 34;
+        ctx.globalAlpha = 0.4;
+        ctx.fillStyle = crCols[k3 % crCols.length];
+        ctx.beginPath();
+        ctx.moveTo(crx, cry - crh);
+        ctx.lineTo(crx + 16, cry - crh * 0.35);
+        ctx.lineTo(crx + 10, cry + crh * 0.3);
+        ctx.lineTo(crx - 10, cry + crh * 0.3);
+        ctx.lineTo(crx - 16, cry - crh * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "space") {
+      var spBase = Math.floor(camy / 700) * 700;
+      var plCols = ["#ffb8d9", "#a7d8ff", "#ffe08a"];
+      for (var p3 = 0; p3 < 2; p3++) {
+        var ply = py(spBase + p3 * 700 + 260, 0.4);
+        if (ply < -110 || ply > vh + 110) continue;
+        var plx = camx + vw * (p3 ? 0.72 : 0.2);
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = plCols[p3 % plCols.length];
+        ctx.beginPath();
+        ctx.arc(plx, ply, 18 + p3 * 4, 0, 6.2832);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.55)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(plx, ply, 32 + p3 * 4, 8, -0.3, 0, 6.2832);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      /* 반짝 지나가는 유성 */
+      var shBase = Math.floor(camy / 640) * 640;
+      for (var sh = 0; sh < 2; sh++) {
+        var shy = py(shBase + sh * 640 + 300, 0.36);
+        if (shy < -40 || shy > vh + 40) continue;
+        var shx = camx + vw * (0.3 + sh * 0.4);
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = "#fff6d6";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(shx, shy);
+        ctx.lineTo(shx + 26, shy - 16);
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(shx, shy, 2.4, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    } else if (st.deco === "fireworks") {
+      var fwBase = Math.floor(camy / 460) * 460;
+      var fwCols = ["#ffd0e6", "#ffe6a0", "#b8f0ff", "#c9ffd8", "#e0d0ff"];
+      for (var f3 = 0; f3 < 3; f3++) {
+        var fwy = py(fwBase + f3 * 460 + 150, 0.42);
+        if (fwy < -80 || fwy > vh + 80) continue;
+        var fwx = camx + vw * (0.2 + f3 * 0.3) + hash(f3 * 3.9 + 1) * 24;
+        var pulse = 0.65 + Math.sin(S.t * 1.6 + f3 * 2.1) * 0.25;
+        var fwR = 26 + f3 * 4;
+        ctx.globalAlpha = 0.5 * pulse + 0.15;
+        ctx.strokeStyle = fwCols[f3 % fwCols.length];
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        for (var f4 = 0; f4 < 10; f4++) {
+          var fa = f4 * 0.628 + f3 * 0.3;
+          ctx.beginPath();
+          ctx.moveTo(fwx + Math.cos(fa) * fwR * 0.35, fwy + Math.sin(fa) * fwR * 0.35);
+          ctx.lineTo(fwx + Math.cos(fa) * fwR * pulse, fwy + Math.sin(fa) * fwR * pulse);
+          ctx.stroke();
+        }
+        ctx.fillStyle = fwCols[f3 % fwCols.length];
+        ctx.beginPath();
+        ctx.arc(fwx, fwy, 4, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
     }
 
     drawCelestial(st, camx, vw);
@@ -1193,14 +1729,14 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     for (var i = 0; i < 26; i++) {
       var gx = -100 + i * 28 + hash(i * 3.3) * 10;
       var gy = y0 + 6 + hash(i * 7.1) * 8;
-      ctx.strokeStyle = st.deco === "night" ? "rgba(185,194,255,.5)" : "rgba(120,190,130,.55)";
+      ctx.strokeStyle = isNightDeco(st.deco) ? "rgba(185,194,255,.5)" : "rgba(120,190,130,.55)";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(X(gx), gy + 5);
       ctx.lineTo(X(gx) + 2, gy - 4);
       ctx.stroke();
       if (i % 4 === 0) {
-        ctx.fillStyle = st.deco === "night" ? "#ffd9e6" : (i % 8 === 0 ? "#ffd0e0" : "#fff3b8");
+        ctx.fillStyle = isNightDeco(st.deco) ? "#ffd9e6" : (i % 8 === 0 ? "#ffd0e0" : "#fff3b8");
         ctx.beginPath();
         ctx.arc(X(gx) + 2, gy - 6, 1.8, 0, 6.2832);
         ctx.fill();
@@ -1217,7 +1753,7 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
     var pal = st.pal;
 
     /* 발판 아래 옅은 그림자 */
-    ctx.fillStyle = q.k === "night" ? "rgba(20,24,60,.28)" : "rgba(80,66,110,.10)";
+    ctx.fillStyle = (q.k === "night" || q.k === "space" || q.k === "crystal" || isNightDeco(st.deco)) ? "rgba(20,24,60,.28)" : "rgba(80,66,110,.10)";
     ctx.beginPath();
     ctx.ellipse(left + w / 2, top + th + 5, w * 0.46, 5.5, 0, 0, 6.2832);
     ctx.fill();
@@ -1278,6 +1814,19 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       ctx.fillStyle = "rgba(255,255,255,.9)";
       roundRectPath(left + 3, top + 1, w - 6, 3.6, 1.8);
       ctx.fill();
+    } else if (q.k === "candy") {
+      ctx.save();
+      roundRectPath(left, top, w, th, 9);
+      ctx.clip();
+      var cCols = [pal.top, "#ffffff", pal.body, "#ffffff"];
+      for (var cc = 0; cc < cCols.length; cc++) {
+        ctx.fillStyle = cCols[cc];
+        ctx.fillRect(left, top + (th / cCols.length) * cc, w, th / cCols.length + 0.6);
+      }
+      ctx.restore();
+      ctx.fillStyle = "rgba(255,255,255,.9)";
+      roundRectPath(left + 3, top + 1, w - 6, 3.6, 1.8);
+      ctx.fill();
     } else {
       ctx.fillStyle = pal.body;
       roundRectPath(left, top, w, th, 8);
@@ -1292,20 +1841,20 @@ main{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      if (q.k === "grass" || q.k === "ground") {
+      if (q.k === "grass" || q.k === "ground" || q.k === "park" || q.k === "shell") {
         for (var f = 0; f < 2; f++) {
           var fx = left + w * (0.28 + f * 0.44);
-          ctx.fillStyle = f ? "#ffd0e0" : "#fff3b8";
+          ctx.fillStyle = q.k === "shell" ? (f ? "#fff3d6" : "#ffd9e6") : (f ? "#ffd0e0" : "#fff3b8");
           ctx.beginPath();
           ctx.arc(fx, top + 4.5, 2, 0, 6.2832);
           ctx.fill();
         }
       }
-      if (q.k === "night") {
-        ctx.fillStyle = "rgba(255,255,255,.5)";
+      if (q.k === "night" || q.k === "space" || q.k === "crystal" || q.k === "snow" || q.k === "mushroom") {
+        ctx.fillStyle = q.k === "mushroom" ? "#fff3e0" : q.k === "snow" ? "rgba(255,255,255,.9)" : q.k === "crystal" ? "rgba(200,250,255,.8)" : "rgba(255,255,255,.5)";
         for (var n2 = 0; n2 < 3; n2++) {
           ctx.beginPath();
-          ctx.arc(left + w * (0.22 + n2 * 0.28), top + 11, 1.1, 0, 6.2832);
+          ctx.arc(left + w * (0.22 + n2 * 0.28), top + 11, q.k === "mushroom" ? 2 : 1.1, 0, 6.2832);
           ctx.fill();
         }
       }

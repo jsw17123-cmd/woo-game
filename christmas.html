@@ -175,6 +175,7 @@ canvas#cv:active{cursor:grabbing}
 .overbadge{display:inline-block; margin-bottom:3px; padding:2px 9px; border-radius:999px; background:#ffe9a8; border:1px solid #ffd46e; color:#94650c; font-size:10px; font-weight:900}
 .ostat{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px}
 .ostat div{display:flex; justify-content:space-between; align-items:center; gap:4px; padding:6px 8px; border-radius:11px; background:#f8f4f7; border:1px solid #efe5ea; font-size:10px; font-weight:800; color:#8c7a88}
+.ostat div span{white-space:nowrap; flex:0 0 auto}
 .ostat b{font-size:10.5px; font-weight:900; color:#4f4156; letter-spacing:-.02em; text-align:right}
 .row2{display:grid; grid-template-columns:1fr 1fr; gap:6px}
 .cbtn{
@@ -264,6 +265,11 @@ canvas#cv:active{cursor:grabbing}
   .hud{gap:4px; padding:4px 7px 5px}
   .hchip{font-size:9.5px; padding:3px 6px; gap:2px}
   .hchip b{font-size:10px}
+  .dex{gap:3px; max-height:none}
+  .dcard{padding:4px 6px; gap:6px}
+  .dcard__icon{width:26px; height:26px; font-size:15px; border-radius:8px}
+  .dcard__name{font-size:10.5px}
+  .dcard__sub{font-size:8.5px; line-height:1.25}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -910,12 +916,12 @@ canvas#cv:active{cursor:grabbing}
     saveStore();
     setText(elOverScore, "oscore", String(S.score));
     setText(elOverBest, "obest", store.best + "점");
-    setText(elOverStage, "ostage", (S.stage + 1) + "단계 · " + STAGES[S.stage].name);
+    setText(elOverStage, "ostage", (S.stage + 1) + "단계");
     setText(elOverCombo, "ocombo", "x" + S.maxCombo);
     setText(elOverYoyos, "oyoyo", S.yoyos + "개");
     if (elOverNew) elOverNew.hidden = !newBest;
     setText(elOverTitle, "otitle", newBest ? "🎉 새 기록 달성!" : "🎄 선물 배달 완료!");
-    setText(elOverNote, "onote", S.stage >= 4 ? "불꽃 피날레까지! 메리 크리스마스!" : "메리 크리스마스! 친구들이 아주 좋아해요.");
+    setText(elOverNote, "onote", STAGES[S.stage].icon + " " + STAGES[S.stage].name + "까지! " + (S.stage >= 4 ? "불꽃 피날레 대성공, 메리 크리스마스!" : "메리 크리스마스! 친구들이 아주 좋아해요."));
     if (elOverScreen) elOverScreen.hidden = false;
     Sfx.over();
     updateHud();

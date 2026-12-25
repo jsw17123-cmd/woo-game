@@ -37,7 +37,7 @@ iframe{display:block;border:0;background:#fff}
     } catch (e) { window.__errors.push("attach failed " + e); }
   }
   attach();
-  f.src = "./christmas.html";
+  f.src = "./christmas.html?cb=" + Date.now();
   f.addEventListener("load", function(){
     attach();
     window.__ready = true;

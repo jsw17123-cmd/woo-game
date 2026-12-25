@@ -20,6 +20,7 @@
 | `jump-map.html` | ☁️ 몽글 구름 점프맵 (실제 게임) |
 | `board-break.html` | 🥋 몽글 송판 격파 (실제 게임) |
 | `chess.html` | ♟️ 몽글 체스 (실제 게임) |
+| `christmas.html` | 🎄 몽글 크리스마스 선물 대작전 (실제 게임) |
 | `assets/img/char-eunwoo.webp` | 은우 3등신 캐릭터 |
 | `assets/img/char-seongwoo.webp` | 성우 3등신 캐릭터 |
 | `assets/img/char-cat-mascot.webp` | 아리 (은빛 태비 마스코트) |
@@ -308,8 +309,40 @@
 - 🧒 성우 (`char_boy2.png`), 🧒 은우 (`char_jeju.png`), 🐱 아리 (`char_cat_new.png`)
 - 시작 화면이나 응원 친구 카드, 오른쪽 위 얼굴(↔)을 눌러 바꿀 수 있어요.
 
+## 🎄 몽글 크리스마스 선물 대작전
+
+눈 내리는 크리스마스 마을에서 성우·은우·아리 주인공이 산타 모자를 쓰고,
+썰매 바구니를 좌우로 움직여 하늘에서 떨어지는 선물을 받아 굴뚝 친구들에게 전해 주는 아케이드 놀이예요.
+반짝이는 보라색 요요를 잡으면 잭팟이 터져요!
+
+### 내려오는 것들
+- 🎁 **빨간 선물** 10점 · 🎁 **초록 선물** 15점 · 🎁 **금빛 선물** 30점
+- 🪀 **반짝 보라색 요요** — 100점 잭팟! 콤보도 두 칸 올라가고 반짝이가 터져요. 가끔 꼭 한 번씩 나타나요.
+- 🍭 **사탕 지팡이** — 피버 타임 5초! 그동안 점수 2배, 선물이 천천히 내려와요.
+- ❄️ **차가운 눈덩이** · 🧊 **뾰족 고드름** — 맞으면 하트 1개 감소, 잠깐 무적이 돼요. 하트 3개가 모두 없으면 끝나요.
+
+### 다섯 단계
+1. 🌨 **1단계 눈 내리는 마을** (0점~): 불 켜진 집과 굴뚝 연기
+2. 🎄 **2단계 반짝 트리 광장** (220점~): 불빛이 반짝이는 큰 트리
+3. 🦌 **3단계 루돌프 하늘길** (520점~): 빨간 코 루돌프와 썰매가 달을 지나요
+4. 🌌 **4단계 오로라 언덕** (920점~): 초록·보라 오로라가 흔들려요
+5. 🎆 **5단계 크리스마스 불꽃 피날레** (1450점~): 하늘에 불꽃이 계속 터져요
+
+### 놀이 방법
+- 화면을 **끌거나 마우스를 움직여** 썰매를 옮겨요. 휴대폰은 **◀ ▶** 버튼, 컴퓨터는 `← →` · `A D` 키도 돼요.
+- 선물을 연달아 받으면 콤보가 쌓이고, 콤보마다 보너스 점수(최대 +40)가 붙어요. 좋은 선물을 놓치면 콤보만 처음으로 돌아가요.
+- 하트는 3개. 눈덩이·고드름에 맞으면 하나 줄고 1.7초 동안 반짝이며 무적이 돼요.
+
+### 기록
+- 최고 점수, 만난 선물 도감(7칸), 마지막 주인공, 소리 설정은 브라우저(`localStorage` 키 `woo-christmas-v1`)에 저장돼요.
+- 상단 `📖` 로 선물 도감을 열 수 있어요. 도감을 여는 동안에는 놀이가 잠시 멈춰요.
+
+### 주인공
+- 🧒 성우 (`char_boy2.png`), 🧒 은우 (`char_jeju.png`), 🐱 아리 (`char_cat_new.png`)
+- 시작 화면이나 오른쪽 위 얼굴(↔)을 눌러 바꿀 수 있고, 나머지 두 친구는 화면 아래에서 말풍선으로 응원해요.
+
 ## 실행
 
 빌드 도구 없이 HTML·CSS·JS·이미지 파일만으로 동작해요. 외부 라이브러리·글꼴·CDN은 쓰지 않습니다.
-`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `mart.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` · `jump-map.html` · `board-break.html` · `chess.html` 을 열면 해당 게임이 바로 시작됩니다.
+`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `math-play.html` · `claw-machine.html` · `mart.html` · `feed-animals.html` · `school-life.html` · `cube-puzzle.html` · `racing.html` · `jump-map.html` · `board-break.html` · `chess.html` · `christmas.html` 을 열면 해당 게임이 바로 시작됩니다.
 GitHub Pages: <https://jsw17123-cmd.github.io/woo-game/>

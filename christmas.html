@@ -103,7 +103,7 @@ main{
 }
 .stage{
   position:relative; flex:0 0 auto;
-  width:min(100%, 500px, calc((100dvh - 190px) * 0.75));
+  width:min(100%, 560px, calc((100dvh - 190px) * 0.75));
   aspect-ratio:3/4;
   border-radius:22px; overflow:hidden; background:#12214a;
   box-shadow:0 24px 46px -28px rgba(20,25,70,.7), 0 0 0 3px #fff, 0 0 0 4px rgba(190,160,180,.25);
@@ -204,7 +204,7 @@ canvas#cv:active{cursor:grabbing}
 .dcard--snow .dcard__name,.dcard--ice .dcard__name{color:#3f6fa8}
 
 /* ── 조작 버튼 ── */
-.pad{display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:500px; flex:0 0 auto; user-select:none; -webkit-user-select:none}
+.pad{display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:560px; flex:0 0 auto; user-select:none; -webkit-user-select:none}
 .pbtn{
   width:84px; height:50px; border-radius:18px; border:2px solid #f3d6dc;
   background:linear-gradient(180deg,#ffffff,#fff0f3); font-size:20px; font-weight:900; color:#d8364f;
@@ -251,13 +251,19 @@ canvas#cv:active{cursor:grabbing}
   .hchip{font-size:10px; padding:3px 7px}
   .hchip b{font-size:10.5px}
 }
+@media (max-width:480px){
+  .bt h1 .t-long{display:none}
+}
 @media (max-width:400px){
-  .bt h1{font-size:11.5px}
+  .bt h1{font-size:12px}
   .tg{padding:5px 7px; font-size:10.5px}
   .pbtn{width:78px; height:46px}
   .sheet{padding:12px 11px 10px}
   .sheet__head h2{font-size:16.5px}
   .padhint{min-width:72px}
+  .hud{gap:4px; padding:4px 7px 5px}
+  .hchip{font-size:9.5px; padding:3px 6px; gap:2px}
+  .hchip b{font-size:10px}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -271,7 +277,7 @@ canvas#cv:active{cursor:grabbing}
     <div class="brand">
       <span class="bi" aria-hidden="true">🎄</span>
       <div class="bt">
-        <h1>몽글 크리스마스 선물 대작전</h1>
+        <h1><span class="t-long">몽글 </span>크리스마스 선물 대작전</h1>
         <p>떨어지는 선물을 받아 친구들에게 전해요!</p>
       </div>
     </div>
@@ -1427,6 +1433,46 @@ canvas#cv:active{cursor:grabbing}
     c.globalAlpha = 1;
   }
 
+  function drawSnowman(c, x, baseY, t) {
+    c.save();
+    c.translate(x, baseY + Math.sin(t * 2.2) * 0.6);
+    /* 그림자 */
+    c.fillStyle = "rgba(90,120,180,.25)";
+    c.beginPath(); c.ellipse(0, 1, 13, 3.4, 0, 0, Math.PI * 2); c.fill();
+    /* 몸통 두 덩이 */
+    c.fillStyle = "#ffffff";
+    circle(c, 0, -9, 9.5); c.fill();
+    c.fillStyle = "#e8f1fd";
+    circle(c, 2.5, -7, 5); c.fill();
+    c.fillStyle = "#ffffff";
+    circle(c, 0, -23, 7.2); c.fill();
+    c.fillStyle = "#e8f1fd";
+    circle(c, 2, -21.5, 3.6); c.fill();
+    /* 목도리 */
+    c.fillStyle = "#e8394f";
+    rr(c, -7.5, -17.5, 15, 4.2, 2.1); c.fill();
+    rr(c, 3.5, -15.5, 4, 8, 1.8); c.fill();
+    /* 눈사람 얼굴 */
+    c.fillStyle = "#3c3350";
+    circle(c, -2.6, -24.6, 1.1); c.fill();
+    circle(c, 2.4, -24.6, 1.1); c.fill();
+    c.fillStyle = "#ff9a3c";
+    c.beginPath(); c.moveTo(0, -22.6); c.lineTo(6.5, -21.4); c.lineTo(0, -20.6); c.closePath(); c.fill();
+    /* 단추 */
+    c.fillStyle = "#3c3350";
+    circle(c, 0, -9, 1.2); c.fill();
+    circle(c, 0, -4.2, 1.2); c.fill();
+    /* 모자 */
+    c.fillStyle = "#2b2a55";
+    rr(c, -8.5, -32.5, 17, 3, 1.5); c.fill();
+    rr(c, -5.5, -40.5, 11, 8.5, 2); c.fill();
+    /* 팔 */
+    c.strokeStyle = "#6b4a34"; c.lineWidth = 1.8; c.lineCap = "round";
+    c.beginPath(); c.moveTo(-8.5, -11); c.lineTo(-15.5, -17); c.moveTo(-12.5, -13.6); c.lineTo(-15, -10.6); c.stroke();
+    c.beginPath(); c.moveTo(8.5, -11); c.lineTo(15.5, -17); c.moveTo(12.5, -13.6); c.lineTo(15, -10.6); c.stroke();
+    c.restore();
+  }
+
   function bgVillage(c, t) {
     var g = c.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#1a2a5c");
@@ -1458,6 +1504,8 @@ canvas#cv:active{cursor:grabbing}
     c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
     for (var i = 0; i < HOUSES.length; i++) drawHouse(c, HOUSES[i].x, HOUSES[i].w, HOUSES[i].h, t, i);
     drawSnowGround(c, H - 40);
+    drawSnowman(c, 296, H - 40, t);
+    drawSnowman(c, 63, H - 44, t + 1.7);
   }
 
   /* ── 배경: 2단계 반짝 트리 광장 ── */

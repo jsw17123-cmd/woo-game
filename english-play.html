@@ -1599,7 +1599,7 @@ a{color:inherit}
     var cat = catById(s.cat) || CATS[0];
     var mode = modeById(s.mode) || MODES[0];
     setText("hudStage", cat.icon + " " + cat.name + " · " + mode.icon + " " + mode.name);
-    setText("hudProgress", "문제 " + Math.min(s.qi + 1, s.questions.length) + " / " + s.questions.length);
+    setText("hudProgress", stageCfg(s.stage).icon + " " + s.stage + "단계 · 문제 " + Math.min(s.qi + 1, s.questions.length) + " / " + s.questions.length);
     setText("hudScore", s.score);
     setText("hudComboVal", "×" + s.combo);
     var cw = $("hudComboWrap");
@@ -1819,7 +1819,7 @@ a{color:inherit}
     var next = $("nextBtn");
     if (next) {
       next.hidden = !res.nextOpen;
-      next.textContent = "➡️ " + (s.stage + 1) + "단계 " + stageCfg(s.stage + 1).name + " 도전!";
+      next.textContent = "➡️ " + (s.stage + 1) + "단계 " + stageCfg(s.stage + 1).name + "!";
     }
   }
 

@@ -374,6 +374,9 @@ a{color:inherit}
 @media (max-width:400px){
   .bt h1{font-size:12px}
   .tg{padding:5px 7px; font-size:10.5px}
+  .hud{gap:4px; padding:4px 7px 5px}
+  .hchip{font-size:9.5px; padding:3px 6px; gap:2px}
+  .hchip b{font-size:10px}
   .qPic{font-size:58px}
   .qCard--h3 .qPic{font-size:82px}
   .qWord{font-size:21px}
@@ -529,10 +532,10 @@ a{color:inherit}
   var ROUND_LEN = 10;
 
   var MODES = [
-    { id: "word", icon: "📖", name: "단어 퀴즈", tip: "뜻을 보고 영어 단어를 골라요" },
-    { id: "spell", icon: "✏️", name: "철자 만들기", tip: "글자를 눌러 단어를 완성해요" },
-    { id: "listen", icon: "👂", name: "듣기 퀴즈", tip: "듣고 알맞은 뜻을 골라요" },
-    { id: "sentence", icon: "💬", name: "문장 채우기", tip: "빈칸에 알맞은 말을 넣어요" }
+    { id: "word", icon: "📖", name: "단어 퀴즈", short: "단어", tip: "뜻 보고 단어 고르기" },
+    { id: "spell", icon: "✏️", name: "철자 만들기", short: "철자", tip: "글자 눌러 단어 완성" },
+    { id: "listen", icon: "👂", name: "듣기 퀴즈", short: "듣기", tip: "듣고 뜻 고르기" },
+    { id: "sentence", icon: "💬", name: "문장 채우기", short: "문장", tip: "빈칸에 말 넣기" }
   ];
 
   var STAGES = [
@@ -1587,7 +1590,7 @@ a{color:inherit}
 
     setText("starTotal", "⭐ 모은 별 " + totalStars() + " / " + MAX_STARS);
     setText("startBtn", "▶ " + cat.icon + " " + cat.name + " " + s.stage + "단계 시작!");
-    setText("hudStage", cat.icon + " " + cat.name + " · " + mode.icon + " " + mode.name);
+    setText("hudStage", cat.icon + " " + cat.name + " · " + mode.icon + " " + (mode.short || mode.name));
     setText("hudProgress", st.icon + " " + s.stage + "단계");
     setText("hudScore", totalStars() + " / " + MAX_STARS);
     setText("hudBest", "🏆 " + bestFor(s.cat, s.mode, s.stage));
@@ -1598,7 +1601,7 @@ a{color:inherit}
     var s = state;
     var cat = catById(s.cat) || CATS[0];
     var mode = modeById(s.mode) || MODES[0];
-    setText("hudStage", cat.icon + " " + cat.name + " · " + mode.icon + " " + mode.name);
+    setText("hudStage", cat.icon + " " + cat.name + " · " + mode.icon + " " + (mode.short || mode.name));
     setText("hudProgress", stageCfg(s.stage).icon + " " + s.stage + "단계 · 문제 " + Math.min(s.qi + 1, s.questions.length) + " / " + s.questions.length);
     setText("hudScore", s.score);
     setText("hudComboVal", "×" + s.combo);

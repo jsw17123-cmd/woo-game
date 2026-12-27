@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>몽글몽글 진화 놀이터</title>
-<meta name="description" content="같은 몽글끼리 만나면 한 단계씩 진화하는 말랑 과일 합치기 놀이. 꼬마 몽글이부터 전설의 황금 몽글까지 15단계 진화 도감.">
+<meta name="description" content="같은 몽글끼리 만나면 한 단계씩 진화하는 말랑 과일 합치기 놀이. 꼬마 몽글이부터 몽글몽글 우주왕까지 20단계 진화 도감.">
 <meta name="theme-color" content="#eaf6ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%90%A3%3C/text%3E%3C/svg%3E">
 <style>
@@ -313,9 +313,9 @@ main{
     <div class="overlay show" id="startOver">
       <div class="ocard">
         <div class="omini"><canvas id="startCv"></canvas></div>
-        <span class="badge">🌱 15단계 진화 도감</span>
+        <span class="badge">🌱 20단계 진화 도감</span>
         <h2>몽글몽글 진화 놀이터</h2>
-        <p>같은 몽글끼리 만나면 <b>한 단계씩 진화</b>해요.<br>가득 차기 전에 가장 큰 <b>전설의 황금 몽글</b>을 만들어 보세요!</p>
+        <p>같은 몽글끼리 만나면 <b>한 단계씩 진화</b>해요.<br>가득 차기 전에 가장 큰 <b>몽글몽글 우주왕</b>을 만들어 보세요!</p>
         <button class="btn primary big" id="startBtn">놀이 시작하기</button>
         <p class="tiny">화면을 눌러 떨어뜨려요 · 키보드 ← → 와 스페이스도 돼요</p>
       </div>
@@ -350,7 +350,7 @@ main{
   </section>
 
   <section class="dexbar" id="dexbar">
-    <div class="dexhead"><b>📖 진화 도감</b><span id="dexCount">0 / 15 발견</span></div>
+    <div class="dexhead"><b>📖 진화 도감</b><span id="dexCount">0 / 20 발견</span></div>
     <div class="dexgrid" id="dexgrid"></div>
   </section>
 </main>
@@ -359,7 +359,7 @@ main{
   <div class="sheet-bg" id="sheetBg"></div>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-label="진화 도감">
     <div class="sheet-head">
-      <h2>📖 진화 도감 <em id="dexCount2">0 / 15</em></h2>
+      <h2>📖 진화 도감 <em id="dexCount2">0 / 20</em></h2>
       <button class="xbtn" id="sheetClose" aria-label="닫기">✕</button>
     </div>
     <p class="sheet-sub">같은 친구를 만나면 다음 단계로 진화해요. 발견한 친구는 반짝반짝 빛나요.</p>
@@ -387,11 +387,16 @@ var CHARS = [
   {n:'별빛 왕관 공주', d:'별빛 왕관을 쓴 밤하늘 공주. 가만히 서 있어도 별가루가 반짝반짝 떨어져요.', c1:'#fffdfd', c2:'#dccdff', ln:'rgba(150,124,214,.82)', ck:'#ffb0cf'},
   {n:'오로라 유니콘', d:'오로라 갈기를 휘날리는 유니콘 몽글. 뿔끝에서 무지개 빛이 번져요.', c1:'#f6fffd', c2:'#a6efe2', ln:'rgba(92,196,180,.85)', ck:'#ffb4d6'},
   {n:'우주 고래', d:'별을 품은 우주 고래 몽글. 은하수를 유유히 헤엄치며 별을 뿜어요.', c1:'#eef4ff', c2:'#8299e8', ln:'rgba(74,96,180,.8)', ck:'#ffb0cf'},
-  {n:'전설의 황금 몽글', d:'무지개 왕관과 황금 날개를 지닌 전설의 몽글. 만나는 모두의 꿈을 이뤄 줘요.', c1:'#ffffff', c2:'#ffe6a0', ln:'rgba(224,174,54,.9)', ck:'#ffbeaa'}
+  {n:'전설의 황금 몽글', d:'무지개 왕관과 황금 날개를 지닌 전설의 몽글. 만나는 모두의 꿈을 이뤄 줘요.', c1:'#ffffff', c2:'#ffe6a0', ln:'rgba(224,174,54,.9)', ck:'#ffbeaa'},
+  {n:'별똥별 천사', d:'별똥별을 안고 날아오는 천사 몽글. 지나간 자리마다 별빛이 반짝여요.', c1:'#fbfdff', c2:'#cfe3ff', ln:'rgba(122,160,230,.85)', ck:'#ffc0d8'},
+  {n:'무지개 봉황', d:'무지개 깃털을 활짝 편 봉황 몽글. 날개를 펼치면 하늘에 무지개가 걸려요.', c1:'#fff8ef', c2:'#ffc08f', ln:'rgba(226,132,78,.85)', ck:'#ffb098'},
+  {n:'은하수 여왕', d:'은하수를 드레스로 입은 여왕 몽글. 손짓 한 번에 별이 피어나요.', c1:'#fdf5ff', c2:'#b9a4f2', ln:'rgba(122,98,214,.85)', ck:'#ffb2d2'},
+  {n:'황금빛 태양왕', d:'작은 태양을 이고 있는 태양의 왕 몽글. 세상을 환하게 비춰요.', c1:'#fffdf0', c2:'#ffca5e', ln:'rgba(214,150,32,.9)', ck:'#ffb292'},
+  {n:'몽글몽글 우주왕', d:'우주의 모든 별을 품은 몽글들의 우주왕. 별을 만지면 소원이 반짝 이루어져요.', c1:'#fbf7ff', c2:'#9a8cf0', ln:'rgba(104,80,206,.92)', ck:'#ffb6d0'}
 ];
 
-var SIZES  = [1, 1.095, 1.2, 1.31, 1.44, 1.58, 1.73, 1.9, 2.08, 2.28, 2.5, 2.74, 3.0, 3.28, 3.58];
-var SCORE_AT = [0, 3, 8, 20, 45, 90, 170, 300, 520, 900, 1500, 2400, 3800, 5800, 8600];
+var SIZES  = [1, 1.095, 1.2, 1.31, 1.44, 1.58, 1.73, 1.9, 2.08, 2.28, 2.5, 2.74, 3.0, 3.28, 3.58, 3.9, 4.24, 4.62, 5.02, 5.46];
+var SCORE_AT = [0, 3, 8, 20, 45, 90, 170, 300, 520, 900, 1500, 2400, 3800, 5800, 8600, 12900, 19000, 28000, 41000, 60000];
 var DROP_POOL = [0,0,0,0,0,1,1,1,2];
 var FIXED = 1/120;
 var LS_BEST = 'mongle_best_score', LS_UNLOCK = 'mongle_unlocked', LS_SOUND = 'mongle_sound', LS_HERO = 'mongle_hero';
@@ -426,7 +431,7 @@ var bgCv = null;
 /* ───────────────────────── 저장값 (변경될 때만 기록) ───────────────────────── */
 var savedBest = 0, savedUnlockJSON = '', savedSound = null, savedHero = null;
 
-/* 예전 저장값 정리: 10단계 시절 길이 10짜리 배열/불리언 배열/쉼표 문자열 모두 15단계 기준으로 안전하게 읽는다 */
+/* 예전 저장값 정리: 10·15단계 시절 저장값(배열/불리언 배열/쉼표 문자열)도 20단계 기준으로 안전하게 읽는다 */
 function normalizeUnlocked(raw){
   var out = {}, i, v, item, data = null;
   if (!raw) return out;
@@ -551,7 +556,7 @@ function tone(freq, dur, type, vol, delay, slideTo){
     o.start(t0); o.stop(t0 + dur + 0.03);
   }catch(e){}
 }
-var NOTE = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50, 1174.66, 1318.51, 1396.91, 1567.98, 1760.00, 1975.53, 2349.32];
+var NOTE = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50, 1174.66, 1318.51, 1396.91, 1567.98, 1760.00, 1975.53, 2349.32, 2637.02, 2793.83, 3135.96, 3520.00, 3951.07];
 function sDrop(){ tone(660, 0.07, 'triangle', 0.045, 0); }
 function sMerge(lv){
   var f = NOTE[clamp(lv, 0, NOTE.length-1)];
@@ -598,8 +603,8 @@ function face(g, r, lv, o){
   var mood = o.mood || 'normal';
   var blink = !!o.blink;
   var eyeX = r*0.335, eyeY = r*0.015;
-  var er = r * (lv===2 ? 0.072 : lv===4 ? 0.105 : lv===11 ? 0.088 : 0.095);
-  var ink = (lv===13) ? '#20264e' : '#4a3750';
+  var er = r * (lv===2 ? 0.072 : lv===4 ? 0.105 : lv===11 ? 0.088 : lv===19 ? 0.102 : 0.095);
+  var ink = (lv===13 || lv===17 || lv===19) ? '#20264e' : lv===18 ? '#4a3514' : '#4a3750';
 
   // 눈
   for (var s=-1; s<=1; s+=2){
@@ -626,8 +631,8 @@ function face(g, r, lv, o){
         starPath(g, x + rr*0.06, y + rr*0.2, rr*0.5, rr*0.18, 4, 0.2); g.fill();
       }
     }
-    // 속눈썹 (달빛 요정 · 오로라 유니콘)
-    if ((lv === 8 || lv === 12) && mood !== 'happy' && !blink){
+    // 속눈썹 (달빛 요정 · 오로라 유니콘 · 은하수 여왕)
+    if ((lv === 8 || lv === 12 || lv === 17) && mood !== 'happy' && !blink){
       g.strokeStyle = ink; g.lineWidth = Math.max(1, r*0.028); g.lineCap='round';
       for (var k=0;k<2;k++){
         var a = Math.PI*1.18 + k*0.22;
@@ -640,7 +645,7 @@ function face(g, r, lv, o){
   }
 
   // 볼
-  g.fillStyle = lv === 14 ? 'rgba(255,200,110,.5)' : lv === 13 ? 'rgba(176,184,255,.45)' : 'rgba(255,138,164,.42)';
+  g.fillStyle = lv === 14 ? 'rgba(255,200,110,.5)' : lv === 13 ? 'rgba(176,184,255,.45)' : lv === 15 ? 'rgba(255,196,214,.46)' : lv === 17 ? 'rgba(186,160,255,.46)' : lv === 18 ? 'rgba(255,178,88,.5)' : lv === 19 ? 'rgba(190,164,255,.5)' : 'rgba(255,138,164,.42)';
   ell(g, -r*0.58, r*0.27, r*0.155, r*0.10); g.fill();
   ell(g,  r*0.58, r*0.27, r*0.155, r*0.10); g.fill();
 
@@ -666,6 +671,12 @@ function face(g, r, lv, o){
     g.strokeStyle = '#a2687f'; g.lineWidth = Math.max(1.1, r*0.032);
     g.beginPath(); g.arc(-r*0.075, my - r*0.03, r*0.075, Math.PI*0.15, Math.PI*0.85); g.stroke();
     g.beginPath(); g.arc(r*0.075, my - r*0.03, r*0.075, Math.PI*0.15, Math.PI*0.85); g.stroke();
+  } else if (lv === 16){
+    // 봉황 부리
+    g.fillStyle = '#ffa94d';
+    g.beginPath(); g.moveTo(-r*0.12, my - r*0.03); g.lineTo(r*0.12, my - r*0.03); g.lineTo(0, my + r*0.13); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(214,120,40,.55)'; g.lineWidth = Math.max(1, r*0.022);
+    g.beginPath(); g.moveTo(0, my - r*0.02); g.lineTo(0, my + r*0.1); g.stroke();
   } else if (lv >= 13){
     // 활짝 웃는 입 + 혀
     g.fillStyle = '#e2728f';
@@ -834,6 +845,162 @@ function artBack(g, r, lv, t){
         g.quadraticCurveTo(w2*r*fw[0], r*fw[1], w2*r*(fw[0] + 0.03), r*(fw[1] - fw[3]*0.55));
         g.stroke();
       }
+    }
+  } else if (lv === 15){
+    // 하얀 천사 날개 (깃털 세 장씩)
+    for (var w15=-1; w15<=1; w15+=2){
+      var fw15 = [[1.0,-0.34,0.17,0.33,-0.5],[1.18,-0.02,0.18,0.36,-0.12],[1.04,0.34,0.16,0.3,0.36]];
+      for (var f15=0; f15<fw15.length; f15++){
+        var p15 = fw15[f15];
+        var wg15 = g.createLinearGradient(0, -r*0.7, 0, r*0.7);
+        wg15.addColorStop(0, 'rgba(255,255,255,.98)');
+        wg15.addColorStop(1, 'rgba(196,224,255,.95)');
+        g.fillStyle = wg15;
+        g.strokeStyle = 'rgba(132,168,232,.55)'; g.lineWidth = Math.max(1, r*0.022);
+        ell(g, w15*r*p15[0], r*p15[1], r*p15[2], r*p15[3], w15*p15[4]); g.fill(); g.stroke();
+      }
+    }
+    // 별똥별 꼬리
+    g.save();
+    g.translate(r*0.66, -r*0.96); g.rotate(-0.62);
+    var tg15 = g.createLinearGradient(0, 0, r*0.62, 0);
+    tg15.addColorStop(0, 'rgba(255,244,178,.95)'); tg15.addColorStop(1, 'rgba(255,244,178,0)');
+    g.fillStyle = tg15;
+    g.beginPath(); g.moveTo(0, -r*0.1); g.quadraticCurveTo(r*0.3, -r*0.03, r*0.62, 0); g.quadraticCurveTo(r*0.3, r*0.03, 0, r*0.1); g.closePath(); g.fill();
+    g.restore();
+    // 떠도는 별가루
+    for (var s15=0; s15<5; s15++){
+      var a15 = t*0.9 + s15*1.26;
+      g.fillStyle = s15%2 ? 'rgba(255,246,190,.95)' : 'rgba(214,234,255,.95)';
+      starPath(g, Math.cos(a15)*r*1.16, Math.sin(a15)*r*0.76 - r*0.3, r*0.062, r*0.024, 4, a15); g.fill();
+    }
+  } else if (lv === 16){
+    // 무지개 날개 (깃털 다섯 장씩)
+    var wing16 = ['#ff9bb0','#ffc36e','#ffe96a','#8ee6a8','#8fc6ff'];
+    for (var w16=-1; w16<=1; w16+=2){
+      for (var f16=0; f16<wing16.length; f16++){
+        var ang16 = w16*(0.22 + f16*0.18);
+        g.save();
+        g.translate(w16*r*0.56, -r*0.26);
+        g.rotate(ang16);
+        var g16 = g.createLinearGradient(0, 0, w16*r*0.96, 0);
+        g16.addColorStop(0, wing16[f16]); g16.addColorStop(1, '#ffffff');
+        g.fillStyle = g16; g.globalAlpha = 0.9;
+        g.strokeStyle = 'rgba(214,140,90,.32)'; g.lineWidth = Math.max(1, r*0.02);
+        ell(g, w16*r*0.48, 0, r*0.5, r*(0.145 - f16*0.013), 0); g.fill(); g.stroke();
+        g.restore();
+      }
+    }
+    g.globalAlpha = 1;
+    // 무지개 꽁지깃
+    var tail16 = ['#ff9bb0','#ffc36e','#8ee6a8','#8fc6ff'];
+    for (var q16=0; q16<tail16.length; q16++){
+      g.save();
+      g.translate(r*0.1, r*0.86);
+      g.rotate((q16 - 1.5)*0.24 + Math.sin(t*1.4 + q16)*0.04);
+      g.strokeStyle = tail16[q16]; g.lineWidth = Math.max(2, r*0.12); g.lineCap = 'round';
+      g.globalAlpha = 0.92;
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(0, r*0.32, 0, r*0.56); g.stroke();
+      g.restore();
+    }
+    g.globalAlpha = 1;
+  } else if (lv === 17){
+    // 은하수 망토
+    var cape17 = g.createLinearGradient(0, -r*0.2, 0, r*1.1);
+    cape17.addColorStop(0, 'rgba(190,164,255,.9)');
+    cape17.addColorStop(1, 'rgba(122,104,226,.82)');
+    g.fillStyle = cape17;
+    g.beginPath();
+    g.moveTo(-r*0.9, r*0.1);
+    g.quadraticCurveTo(-r*1.16, r*0.82, -r*0.6, r*1.04);
+    g.quadraticCurveTo(0, r*1.16, r*0.6, r*1.04);
+    g.quadraticCurveTo(r*1.16, r*0.82, r*0.9, r*0.1);
+    g.closePath(); g.fill();
+    // 망토 속 별들
+    var cst17 = [[-0.62,0.56],[-0.34,0.86],[0.04,0.92],[0.42,0.78],[0.68,0.5],[-0.52,0.82],[0.22,0.66]];
+    for (var cs17=0; cs17<cst17.length; cs17++){
+      g.fillStyle = 'rgba(255,248,200,.95)';
+      starPath(g, cst17[cs17][0]*r, cst17[cs17][1]*r, r*0.052, r*0.02, 4, cs17*0.4); g.fill();
+    }
+    // 궤도 고리
+    g.strokeStyle = 'rgba(224,208,255,.72)'; g.lineWidth = Math.max(1.6, r*0.045);
+    g.beginPath(); g.ellipse(0, -r*0.08, r*1.34, r*0.42, -0.32, 0, Math.PI*2); g.stroke();
+    g.strokeStyle = 'rgba(255,236,170,.66)'; g.lineWidth = Math.max(1.2, r*0.03);
+    g.beginPath(); g.ellipse(0, -r*0.1, r*1.22, r*0.35, 0.34, 0, Math.PI*2); g.stroke();
+    // 초승달
+    g.fillStyle = '#fff2bd';
+    g.beginPath(); g.arc(-r*0.96, -r*0.86, r*0.2, Math.PI*0.3, Math.PI*1.66); g.arc(-r*0.88, -r*0.86, r*0.16, Math.PI*1.4, Math.PI*0.45, true); g.closePath(); g.fill();
+  } else if (lv === 18){
+    // 태양 빛줄기
+    g.save();
+    g.translate(0, -r*0.05);
+    g.rotate(t*0.18);
+    var rays18 = 12;
+    for (var ry18=0; ry18<rays18; ry18++){
+      var a18 = ry18*Math.PI*2/rays18;
+      var long18 = ry18%2 ? 0.24 : 0.36;
+      g.fillStyle = ry18%2 ? 'rgba(255,222,126,.75)' : 'rgba(255,190,80,.68)';
+      g.beginPath();
+      g.moveTo(Math.cos(a18-0.15)*r*0.98, Math.sin(a18-0.15)*r*0.98);
+      g.lineTo(Math.cos(a18)*r*(1.18 + long18), Math.sin(a18)*r*(1.18 + long18));
+      g.lineTo(Math.cos(a18+0.15)*r*0.98, Math.sin(a18+0.15)*r*0.98);
+      g.closePath(); g.fill();
+    }
+    g.restore();
+    // 황금 불꽃 날개
+    for (var w18=-1; w18<=1; w18+=2){
+      var fg18 = g.createLinearGradient(0, -r*0.6, 0, r*0.7);
+      fg18.addColorStop(0, 'rgba(255,250,214,.95)'); fg18.addColorStop(1, 'rgba(255,176,74,.92)');
+      g.fillStyle = fg18;
+      g.beginPath();
+      g.moveTo(w18*r*0.72, -r*0.2);
+      g.quadraticCurveTo(w18*r*1.4, -r*0.5, w18*r*1.3, r*0.06);
+      g.quadraticCurveTo(w18*r*1.42, r*0.3, w18*r*1.14, r*0.52);
+      g.quadraticCurveTo(w18*r*1.16, r*0.2, w18*r*0.9, r*0.24);
+      g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(214,140,36,.5)'; g.lineWidth = Math.max(1, r*0.025); g.stroke();
+    }
+  } else if (lv === 19){
+    // 우주 광채
+    var aura19 = g.createRadialGradient(0, -r*0.1, r*0.2, 0, -r*0.1, r*1.5);
+    aura19.addColorStop(0, 'rgba(196,170,255,.42)');
+    aura19.addColorStop(0.6, 'rgba(136,120,255,.22)');
+    aura19.addColorStop(1, 'rgba(136,120,255,0)');
+    g.fillStyle = aura19;
+    circ(g, 0, -r*0.1, r*1.5); g.fill();
+    // 무지개 날개 (큰 깃털 네 장씩)
+    var wing19 = ['#ff9bb0','#ffd36e','#8ee6a8','#8fc6ff'];
+    for (var w19=-1; w19<=1; w19+=2){
+      for (var f19=0; f19<wing19.length; f19++){
+        g.save();
+        g.translate(w19*r*0.62, -r*0.16);
+        g.rotate(w19*(0.24 + f19*0.22));
+        var g19 = g.createLinearGradient(0, 0, w19*r*0.84, 0);
+        g19.addColorStop(0, wing19[f19]); g19.addColorStop(1, '#ffffff');
+        g.fillStyle = g19; g.globalAlpha = 0.92;
+        g.strokeStyle = 'rgba(170,130,220,.35)'; g.lineWidth = Math.max(1, r*0.022);
+        ell(g, w19*r*0.42, 0, r*0.46, r*(0.14 - f19*0.013), 0); g.fill(); g.stroke();
+        g.restore();
+      }
+    }
+    g.globalAlpha = 1;
+    // 고리 행성
+    g.save();
+    g.translate(-r*0.98, -r*1.0); g.rotate(-0.35);
+    g.fillStyle = '#ffcf7a'; circ(g, 0, 0, r*0.19); g.fill();
+    g.strokeStyle = 'rgba(255,238,170,.95)'; g.lineWidth = Math.max(1.6, r*0.05);
+    g.beginPath(); g.ellipse(0, 0, r*0.36, r*0.11, 0, 0, Math.PI*2); g.stroke();
+    g.restore();
+    // 궤도 고리
+    g.strokeStyle = 'rgba(232,220,255,.7)'; g.lineWidth = Math.max(1.5, r*0.038);
+    g.beginPath(); g.ellipse(0, -r*0.04, r*1.36, r*0.4, 0.38, 0, Math.PI*2); g.stroke();
+    g.strokeStyle = 'rgba(255,236,168,.6)'; g.lineWidth = Math.max(1.2, r*0.028);
+    g.beginPath(); g.ellipse(0, -r*0.04, r*1.24, r*0.33, -0.3, 0, Math.PI*2); g.stroke();
+    // 별가루
+    for (var s19=0; s19<7; s19++){
+      var a19 = t*0.7 + s19*0.897;
+      g.fillStyle = s19%2 ? 'rgba(255,246,190,.95)' : 'rgba(210,232,255,.95)';
+      starPath(g, Math.cos(a19)*r*1.18, Math.sin(a19)*r*0.8 - r*0.2, r*0.06, r*0.023, 4, a19); g.fill();
     }
   }
 }
@@ -1114,6 +1281,143 @@ function artFront(g, r, lv, t){
     g.fillStyle = 'rgba(255,255,255,.85)';
     starPath(g, r*0.66, -r*0.7, r*0.08, r*0.028, 4, 0.4); g.fill();
     starPath(g, -r*0.64, -r*0.64, r*0.06, r*0.022, 4, -0.3); g.fill();
+  } else if (lv === 15){
+    // 천사 고리
+    g.strokeStyle = 'rgba(255,224,130,.95)'; g.lineWidth = Math.max(2.2, r*0.075);
+    g.beginPath(); g.ellipse(0, -r*1.26, r*0.42, r*0.12, 0, 0, Math.PI*2); g.stroke();
+    g.strokeStyle = 'rgba(255,250,220,.95)'; g.lineWidth = Math.max(1, r*0.03);
+    g.beginPath(); g.ellipse(0, -r*1.26, r*0.42, r*0.12, 0, 0, Math.PI*2); g.stroke();
+    // 머리 위 별똥별
+    g.save();
+    g.translate(r*0.66, -r*0.96); g.rotate(0.5 + Math.sin(t*1.5)*0.08);
+    g.fillStyle = '#fff3b0'; g.strokeStyle = 'rgba(224,170,48,.8)'; g.lineWidth = Math.max(1, r*0.022);
+    starPath(g, 0, 0, r*0.15, r*0.06, 5, 0); g.fill(); g.stroke();
+    g.restore();
+    // 날개 깃 끝 반짝이
+    g.fillStyle = 'rgba(255,255,255,.9)';
+    starPath(g, -r*1.14, -r*0.56, r*0.07, r*0.026, 4, -0.3); g.fill();
+    starPath(g, r*1.14, -r*0.56, r*0.07, r*0.026, 4, 0.3); g.fill();
+    // 가슴의 작은 별
+    g.fillStyle = 'rgba(255,250,214,.95)';
+    starPath(g, 0, r*0.62, r*0.11, r*0.042, 4, 0.3); g.fill();
+  } else if (lv === 16){
+    // 무지개 볏
+    var crest16 = ['#ff9bb0','#ffc36e','#ffe96a','#8ee6a8','#8fc6ff'];
+    for (var c16=0; c16<crest16.length; c16++){
+      var cc16 = c16 - 2;
+      g.save();
+      g.translate(cc16*r*0.17, -r*0.94); g.rotate(cc16*0.3 + Math.sin(t*1.4 + c16)*0.05);
+      g.fillStyle = crest16[c16];
+      g.strokeStyle = 'rgba(214,140,90,.5)'; g.lineWidth = Math.max(1, r*0.02);
+      ell(g, 0, -r*0.26, r*0.115, r*0.3); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.55)';
+      ell(g, 0, -r*0.32, r*0.05, r*0.14); g.fill();
+      g.restore();
+    }
+    // 이마의 보석
+    g.fillStyle = '#ff8fb0'; circ(g, 0, -r*0.56, r*0.065); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = Math.max(0.8, r*0.016); g.stroke();
+  } else if (lv === 17){
+    // 별을 품은 여왕 왕관
+    g.fillStyle = '#e9dcff'; g.strokeStyle = 'rgba(120,92,206,.95)'; g.lineWidth = Math.max(1.1, r*0.032);
+    g.beginPath();
+    g.moveTo(-r*0.56, -r*0.86);
+    g.lineTo(-r*0.5, -r*1.14);
+    g.quadraticCurveTo(-r*0.34, -r*1.06, -r*0.24, -r*0.98);
+    g.lineTo(0, -r*1.36);
+    g.lineTo(r*0.24, -r*0.98);
+    g.quadraticCurveTo(r*0.34, -r*1.06, r*0.5, -r*1.14);
+    g.lineTo(r*0.56, -r*0.86);
+    g.quadraticCurveTo(0, -r*0.7, -r*0.56, -r*0.86);
+    g.closePath(); g.fill(); g.stroke();
+    // 왕관 금테
+    g.strokeStyle = 'rgba(255,220,138,.95)'; g.lineWidth = Math.max(1.2, r*0.034);
+    g.beginPath(); g.moveTo(-r*0.54, -r*0.84); g.quadraticCurveTo(0, -r*0.68, r*0.54, -r*0.84); g.stroke();
+    // 별 보석
+    g.fillStyle = '#fff6c2'; starPath(g, 0, -r*1.06, r*0.1, r*0.038, 4, t*0.5); g.fill();
+    g.fillStyle = '#ffc0e0'; circ(g, -r*0.32, -r*0.94, r*0.052); g.fill();
+    g.fillStyle = '#a9d8ff'; circ(g, r*0.32, -r*0.94, r*0.052); g.fill();
+    // 별똥별 지팡이
+    g.save(); g.translate(r*0.94, r*0.16); g.rotate(0.42 + Math.sin(t*1.5)*0.05);
+    g.strokeStyle = '#d9c2ff'; g.lineWidth = Math.max(1.4, r*0.045); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(0, r*0.5); g.lineTo(0, -r*0.34); g.stroke();
+    g.fillStyle = '#fff2b0';
+    starPath(g, 0, -r*0.5, r*0.17, r*0.065, 5, t*0.6); g.fill();
+    g.strokeStyle = 'rgba(160,120,220,.75)'; g.lineWidth = Math.max(0.9, r*0.02); g.stroke();
+    g.restore();
+    // 가슴의 은하 띠
+    g.strokeStyle = 'rgba(255,246,190,.85)'; g.lineWidth = Math.max(2, r*0.055);
+    g.beginPath(); g.moveTo(-r*0.44, r*0.52); g.quadraticCurveTo(0, r*0.7, r*0.44, r*0.52); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.92)';
+    starPath(g, -r*0.26, r*0.6, r*0.05, r*0.02, 4, 0.2); g.fill();
+    starPath(g, r*0.16, r*0.64, r*0.04, r*0.016, 4, -0.2); g.fill();
+  } else if (lv === 18){
+    // 태양 왕관
+    g.fillStyle = '#ffd24d'; g.strokeStyle = 'rgba(186,120,20,.9)'; g.lineWidth = Math.max(1.1, r*0.032);
+    g.beginPath();
+    g.moveTo(-r*0.58, -r*0.84);
+    g.lineTo(-r*0.52, -r*1.12);
+    g.lineTo(-r*0.26, -r*0.96);
+    g.lineTo(-r*0.14, -r*1.24);
+    g.lineTo(0, -r*1.06);
+    g.lineTo(r*0.14, -r*1.24);
+    g.lineTo(r*0.26, -r*0.96);
+    g.lineTo(r*0.52, -r*1.12);
+    g.lineTo(r*0.58, -r*0.84);
+    g.quadraticCurveTo(0, -r*0.68, -r*0.58, -r*0.84);
+    g.closePath(); g.fill(); g.stroke();
+    // 해님 보석
+    g.fillStyle = '#fff3a8'; circ(g, 0, -r*0.98, r*0.13); g.fill();
+    g.strokeStyle = 'rgba(214,140,36,.85)'; g.lineWidth = Math.max(1, r*0.024); g.stroke();
+    g.fillStyle = '#ff8a3c';
+    starPath(g, 0, -r*0.98, r*0.085, r*0.033, 4, t*0.5); g.fill();
+    // 가슴의 해
+    g.fillStyle = '#ffe07a';
+    starPath(g, 0, r*0.64, r*0.14, r*0.06, 8, 0); g.fill();
+    g.fillStyle = '#ffb43c'; circ(g, 0, r*0.64, r*0.06); g.fill();
+  } else if (lv === 19){
+    // 우주왕 왕관
+    g.fillStyle = '#ffdf7a'; g.strokeStyle = 'rgba(170,110,16,.95)'; g.lineWidth = Math.max(1.2, r*0.034);
+    g.beginPath();
+    g.moveTo(-r*0.6, -r*0.84);
+    g.lineTo(-r*0.54, -r*1.14);
+    g.lineTo(-r*0.28, -r*0.98);
+    g.lineTo(-r*0.16, -r*1.28);
+    g.lineTo(0, -r*1.08);
+    g.lineTo(r*0.16, -r*1.28);
+    g.lineTo(r*0.28, -r*0.98);
+    g.lineTo(r*0.54, -r*1.14);
+    g.lineTo(r*0.6, -r*0.84);
+    g.quadraticCurveTo(0, -r*0.68, -r*0.6, -r*0.84);
+    g.closePath(); g.fill(); g.stroke();
+    // 무지개 보석
+    var gems19 = [[-0.38,-0.92,'#ff8fb0'],[-0.16,-1.06,'#ffd94d'],[0.16,-1.06,'#8fc6ff'],[0.38,-0.92,'#8ee6a8']];
+    for (var gm19=0; gm19<gems19.length; gm19++){
+      g.fillStyle = gems19[gm19][2];
+      circ(g, gems19[gm19][0]*r, gems19[gm19][1]*r, r*0.05); g.fill();
+    }
+    // 왕관 위 별
+    g.fillStyle = '#fff6bc';
+    starPath(g, 0, -r*1.44, r*0.12, r*0.045, 5, t*0.5); g.fill();
+    g.strokeStyle = 'rgba(214,160,40,.8)'; g.lineWidth = Math.max(1, r*0.02); g.stroke();
+    // 양옆 작은 은하
+    for (var gl19=-1; gl19<=1; gl19+=2){
+      g.save(); g.translate(gl19*r*1.06, r*0.42); g.rotate(gl19*0.5 + t*0.5);
+      g.strokeStyle = 'rgba(255,240,180,.85)'; g.lineWidth = Math.max(1.4, r*0.04);
+      g.beginPath();
+      for (var a19b=0; a19b<Math.PI*3; a19b+=0.3){
+        var rr19 = r*0.03 + a19b*r*0.045;
+        var xx19 = Math.cos(a19b)*rr19, yy19 = Math.sin(a19b)*rr19*0.5;
+        if (a19b === 0) g.moveTo(xx19, yy19); else g.lineTo(xx19, yy19);
+      }
+      g.stroke();
+      g.restore();
+    }
+    // 가슴의 은하수 휘장
+    g.fillStyle = 'rgba(255,255,255,.92)';
+    starPath(g, 0, r*0.64, r*0.15, r*0.06, 4, t*0.4); g.fill();
+    g.strokeStyle = 'rgba(255,226,140,.9)'; g.lineWidth = Math.max(1.4, r*0.038);
+    g.beginPath(); g.ellipse(0, r*0.64, r*0.25, r*0.1, 0, 0, Math.PI*2); g.stroke();
   }
 }
 
@@ -1598,7 +1902,11 @@ function gameOver(){
   var t = $('overTitle'), m = $('overMsg');
   if (t) t.textContent = (G.score > G.bestAtStart && G.score > 0) ? '새 최고 기록이에요!' : '앗, 가득 찼어요!';
   var topLv = clamp(G.topLv, 0, CHARS.length - 1);
-  if (m) m.innerHTML = topLv >= 9 ? '몽글들이 놀이터를 꽉 채웠어요.<br>전설의 황금 몽글까지 만든 솜씨, 대단해요!' : '몽글들이 놀이터를 꽉 채웠어요.<br>한 번 더 도전해 볼까요?';
+  if (m) m.innerHTML = topLv >= CHARS.length - 1
+    ? '몽글들이 놀이터를 꽉 채웠어요.<br>몽글몽글 우주왕까지 만든 솜씨, 정말 대단해요!'
+    : topLv >= 14
+      ? '몽글들이 놀이터를 꽉 채웠어요.<br>전설의 황금 몽글까지 만든 솜씨, 대단해요!'
+      : '몽글들이 놀이터를 꽉 채웠어요.<br>한 번 더 도전해 볼까요?';
   var cv = $('overCv');
   if (cv) paintChar(cv, topLv >= 9 ? topLv : 4, 78);
   showOverlay('overOver');
@@ -1739,13 +2047,13 @@ function merge(a, b){
   var mult = Math.min(1 + (G.combo - 1) * 0.5, 5);
 
   if (lv >= CHARS.length){
-    // 전설의 황금 몽글 두 마리 = 전설 완성 보너스
+    // 20단계 몽글몽글 우주왕 두 마리 = 우주 완성 보너스
     var ptsTop = Math.round(5000 * mult);
     addScore(ptsTop);
     burst(x, y, 42, '#ffd75e', 2.2);
     burst(x, y, 18, '#ffb3d9', 1.7);
     addFloat(x, y, '+' + ptsTop, '#e08a12', 1.7);
-    addFloat(x, y - world.rBase*1.4, '전설의 몽글 왕국!', '#c86a00', 1.9);
+    addFloat(x, y - world.rBase*1.4, '우주의 몽글 왕국!', '#c86a00', 1.9);
     G.shake = 12;
     G.topLv = CHARS.length - 1;
     sKing();
@@ -1777,7 +2085,7 @@ function merge(a, b){
     // 마지막 단계 탄생 = 축하
     sKing();
     burst(x, y, 30, '#fff0b8', 2.0);
-    addFloat(x, y - nb.r*1.6, '전설의 황금 몽글 탄생!', '#c86a00', 2.1);
+    addFloat(x, y - nb.r*1.6, CHARS[lv].n + ' 탄생!', '#c86a00', 2.1);
     G.shake = Math.max(G.shake, 10);
   }
   catCheer();

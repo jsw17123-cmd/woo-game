@@ -315,7 +315,7 @@ main{
         <div class="omini"><canvas id="startCv"></canvas></div>
         <span class="badge">🌱 20단계 진화 도감</span>
         <h2>몽글몽글 진화 놀이터</h2>
-        <p>같은 몽글끼리 만나면 <b>한 단계씩 진화</b>해요.<br>가득 차기 전에 가장 큰 <b>몽글몽글 우주왕</b>을 만들어 보세요!</p>
+        <p>같은 몽글끼리 만나면 <b>한 단계씩 진화</b>해요.<br>가득 차기 전에 가장 큰 <b>몽글몽글 우주왕</b>에 도전!</p>
         <button class="btn primary big" id="startBtn">놀이 시작하기</button>
         <p class="tiny">화면을 눌러 떨어뜨려요 · 키보드 ← → 와 스페이스도 돼요</p>
       </div>
@@ -395,7 +395,7 @@ var CHARS = [
   {n:'몽글몽글 우주왕', d:'우주의 모든 별을 품은 몽글들의 우주왕. 별을 만지면 소원이 반짝 이루어져요.', c1:'#fbf7ff', c2:'#9a8cf0', ln:'rgba(104,80,206,.92)', ck:'#ffb6d0'}
 ];
 
-var SIZES  = [1, 1.095, 1.2, 1.31, 1.44, 1.58, 1.73, 1.9, 2.08, 2.28, 2.5, 2.74, 3.0, 3.28, 3.58, 3.9, 4.24, 4.62, 5.02, 5.46];
+var SIZES  = [1, 1.095, 1.2, 1.31, 1.44, 1.58, 1.73, 1.9, 2.08, 2.28, 2.5, 2.74, 3.0, 3.28, 3.58, 3.68, 3.8, 3.92, 4.04, 4.16];
 var SCORE_AT = [0, 3, 8, 20, 45, 90, 170, 300, 520, 900, 1500, 2400, 3800, 5800, 8600, 12900, 19000, 28000, 41000, 60000];
 var DROP_POOL = [0,0,0,0,0,1,1,1,2];
 var FIXED = 1/120;
@@ -884,10 +884,10 @@ function artBack(g, r, lv, t){
         g.translate(w16*r*0.56, -r*0.26);
         g.rotate(ang16);
         var g16 = g.createLinearGradient(0, 0, w16*r*0.96, 0);
-        g16.addColorStop(0, wing16[f16]); g16.addColorStop(1, '#ffffff');
-        g.fillStyle = g16; g.globalAlpha = 0.9;
-        g.strokeStyle = 'rgba(214,140,90,.32)'; g.lineWidth = Math.max(1, r*0.02);
-        ell(g, w16*r*0.48, 0, r*0.5, r*(0.145 - f16*0.013), 0); g.fill(); g.stroke();
+        g16.addColorStop(0, wing16[f16]); g16.addColorStop(0.62, wing16[f16]); g16.addColorStop(1, '#fff4e2');
+        g.fillStyle = g16; g.globalAlpha = 0.97;
+        g.strokeStyle = 'rgba(214,140,90,.5)'; g.lineWidth = Math.max(1, r*0.024);
+        ell(g, w16*r*0.48, 0, r*0.5, r*(0.155 - f16*0.013), 0); g.fill(); g.stroke();
         g.restore();
       }
     }
@@ -976,10 +976,10 @@ function artBack(g, r, lv, t){
         g.translate(w19*r*0.62, -r*0.16);
         g.rotate(w19*(0.24 + f19*0.22));
         var g19 = g.createLinearGradient(0, 0, w19*r*0.84, 0);
-        g19.addColorStop(0, wing19[f19]); g19.addColorStop(1, '#ffffff');
-        g.fillStyle = g19; g.globalAlpha = 0.92;
-        g.strokeStyle = 'rgba(170,130,220,.35)'; g.lineWidth = Math.max(1, r*0.022);
-        ell(g, w19*r*0.42, 0, r*0.46, r*(0.14 - f19*0.013), 0); g.fill(); g.stroke();
+        g19.addColorStop(0, wing19[f19]); g19.addColorStop(0.62, wing19[f19]); g19.addColorStop(1, '#f5edff');
+        g.fillStyle = g19; g.globalAlpha = 0.97;
+        g.strokeStyle = 'rgba(150,112,214,.5)'; g.lineWidth = Math.max(1, r*0.024);
+        ell(g, w19*r*0.42, 0, r*0.46, r*(0.15 - f19*0.013), 0); g.fill(); g.stroke();
         g.restore();
       }
     }

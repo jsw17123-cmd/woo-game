@@ -7,14 +7,10 @@
 
   var KEY = "woo_travel_passport";
 
+  /* 제주 표선 여행 기록의 도장만 남겨 둡니다. 새 여행 기록이 생기면 여기에 도장을 추가해요. */
   var STAMPS = [
-    { id: "crab", icon: "🦀", label: "꽃게 탐험", place: "제주 표선", url: "crab-game.html", how: "꽃게 5마리 잡기" },
-    { id: "sand", icon: "🏰", label: "모래성", place: "제주 표선", url: "sandcastle.html", how: "모래성 완성하기" },
-    { id: "muju", icon: "🌳", label: "대추 따기", place: "무주", url: "muju.html", how: "대추 5개 따기" },
-    { id: "chestnut", icon: "🌰", label: "가을 밤줍기", place: "용인", soon: true },
-    { id: "donkey", icon: "🫏", label: "당나귀 친구", place: "이천", soon: true },
-    { id: "bunny", icon: "🐇", label: "버니팜 먹이", place: "양평", soon: true },
-    { id: "busan", icon: "⚡", label: "부산 바다 모험", place: "부산", soon: true }
+    { id: "crab", icon: "🦀", label: "꽃게 탐험", place: "제주 표선", url: "#jeju" },
+    { id: "sand", icon: "🏰", label: "모래성", place: "제주 표선", url: "#jeju" }
   ];
 
   var ACTIVE = STAMPS.filter(function (s) {
@@ -70,6 +66,16 @@
     if (!target) return;
     var done = completedCount();
 
+    if (!STAMPS.length) {
+      target.innerHTML =
+        '<div class="passport-heading"><h2>📒 우리 가족 놀이 여권</h2><span>완료 ' + done + " / 0</span></div>" +
+        '<div class="passport-stamps passport-stamps--empty">' +
+        '<div class="passport-empty"><b aria-hidden="true">🛂</b><strong>아직 찍힌 도장이 없어요</strong><small>여행을 다녀오면 이곳에 도장이 하나씩 모여요.</small></div>' +
+        "</div>" +
+        '<p>아직 기록된 여행이 없어요. 다녀온 여행이 생기면 이 여권에 도장이 찍혀요.</p>';
+      return;
+    }
+
     var stampsHtml = STAMPS.map(function (s) {
       if (s.soon) {
         return (
@@ -82,9 +88,9 @@
       }
       var rec = data[s.id] || {};
       var cls = rec.completed ? "earned" : rec.played ? "visited" : "";
-      var small = rec.completed ? "⭐ 완료 도장" : rec.played ? "도전 기록 있음" : escapeHtml(s.place) + " · 놀러 가기 →";
+      var small = rec.completed ? "⭐ 완료 도장" : rec.played ? "도전 기록 있음" : escapeHtml(s.place) + " · 추억 보기 →";
       return (
-        '<a href="' + s.url + '" class="passport-stamp ' + cls + '" aria-label="' + escapeHtml(s.icon + " " + s.label + " " + (rec.completed ? "완료 도장" : "놀러 가기")) + '">' +
+        '<a href="' + s.url + '" class="passport-stamp ' + cls + '" aria-label="' + escapeHtml(s.icon + " " + s.label + " " + (rec.completed ? "완료 도장" : "추억 보기")) + '">' +
         "<b>" + s.icon + "</b>" +
         "<strong>" + escapeHtml(s.label) + "</strong>" +
         "<small>" + small + "</small>" +
@@ -94,14 +100,20 @@
 
     var howList = ACTIVE.map(function (s) {
       return s.how;
-    }).join(" · ");
+    })
+      .filter(Boolean)
+      .join(" · ");
 
-    var message =
-      done === ACTIVE.length
-        ? "🏆 모든 모험 완료! 성우·은우 탐험대 최고!"
-        : done > 0
-        ? "잘하고 있어요! " + howList + " 완료로 도장을 모아요."
-        : howList + " 완료로 도장을 모아요. 도장은 이 브라우저에 저장돼요.";
+    var message;
+    if (!ACTIVE.length) {
+      message = "아직 기록된 여행이 없어요. 여행을 다녀오면 도장이 하나씩 모여요.";
+    } else if (done === ACTIVE.length) {
+      message = "🏆 모든 모험 완료! 성우·은우 탐험대 최고!";
+    } else if (done > 0) {
+      message = "잘하고 있어요! " + (howList ? howList + " 완료로" : "여행을 다녀와") + " 도장을 모아요.";
+    } else {
+      message = (howList ? howList + " 완료로 도장을 모아요. " : "") + "도장은 이 브라우저에 저장돼요.";
+    }
 
     target.innerHTML =
       '<div class="passport-heading"><h2>📒 우리 가족 놀이 여권</h2><span>완료 ' + done + " / " + ACTIVE.length + "</span></div>" +

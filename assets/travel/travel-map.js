@@ -23,16 +23,8 @@
     bookPage: "#book"
   };
 
-  var STICKERS = [
-    ["brave", "💙", "용감한 도전자"],
-    ["crab", "🦀", "꽃게 5마리"],
-    ["gold", "🌟", "황금 발견"],
-    ["rainbow", "🌈", "무지개 꽃게"],
-    ["combo", "✨", "5연속 성공"],
-    ["bubble", "🫧", "비눗방울 친구"],
-    ["king", "👑", "꽃게 20마리"],
-    ["team", "🤝", "협동 성공"]
-  ];
+  /* 여행 미니게임이 추가되면 여기에 스티커를 채워요. */
+  var STICKERS = [];
   var KIDS = [
     { name: "성우", emoji: "🔵", img: "assets/img/char-seongwoo.webp" },
     { name: "은우", emoji: "🟠", img: "assets/img/char-eunwoo.webp" }
@@ -99,10 +91,13 @@
             "</div>"
           );
         }).join("");
+        var body = STICKERS.length
+          ? '<div class="sticker-grid">' + grid + "</div>"
+          : '<p class="empty-note">아직 모은 스티커가 없어요. 여행을 다녀오면 스티커가 하나씩 모여요.</p>';
         return (
           '<div class="book-kid"><h3><img src="' + kid.img + '" alt="" width="40" height="40" />' +
           kid.emoji + " " + kid.name + " · " + earned + " / " + STICKERS.length + "</h3>" +
-          '<div class="sticker-grid">' + grid + "</div></div>"
+          body + "</div>"
         );
       }).join("");
     }
@@ -111,7 +106,7 @@
     if (pass) {
       var tp = window.TravelPassport;
       var done = tp ? tp.completedCount() : 0;
-      var total = tp ? tp.active.length : 3;
+      var total = tp ? tp.active.length : 0;
       pass.innerHTML =
         "<span>📒 놀이 여권 도장 <b>" + done + " / " + total + "</b></span>" +
         '<a href="#map" id="bookToMap">여행 지도에서 여권 보기 →</a>';

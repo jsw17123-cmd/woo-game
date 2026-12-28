@@ -717,6 +717,11 @@ a:focus-visible {
   border: 1px solid #e7cc9f;
 }
 
+button.korea-list__go {
+  cursor: pointer;
+  font-family: inherit;
+}
+
 .korea-list__go--soon {
   color: #91775e;
   border-style: dashed;
@@ -1283,6 +1288,84 @@ button.chapter-card:hover {
   color: #a1501f;
   font-weight: 800;
   text-decoration: none;
+}
+
+/* ---------- 챕터 추억 카드 · 빈 상태 ---------- */
+.chapter-memories {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.memory-item {
+  display: block;
+  text-align: center;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fbe0b0;
+  color: #534121;
+  font-size: 15px;
+}
+
+.memory-item:nth-child(even) {
+  background: #e7c982;
+}
+
+.memory-item span {
+  margin-right: 6px;
+}
+
+.memory-item b {
+  font-weight: 800;
+}
+
+.memory-item small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.empty-note {
+  font-size: 12px;
+  color: #8a6a52;
+  margin: 4px 0 10px;
+  padding: 14px;
+  border: 1px dashed #d8bf96;
+  border-radius: 14px;
+  background: #fbf2e1;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.passport-stamps.passport-stamps--empty {
+  grid-template-columns: 1fr;
+}
+
+.passport-empty {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+  color: #755c44;
+  padding: 18px 10px;
+  background: #f2eadc;
+  border: 1px dashed #c1ab88;
+  border-radius: 15px;
+}
+
+.passport-empty b {
+  font-size: 28px;
+}
+
+.passport-empty strong {
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.passport-empty small {
+  font-size: 11px;
+  color: #8b7256;
 }
 
 /* ---------- 토스트 ---------- */

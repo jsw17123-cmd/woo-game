@@ -8,6 +8,10 @@
 | 경로 | 설명 |
 | --- | --- |
 | `index.html` | 놀이터 메인 페이지 (게임 고르기 · 캐릭터 소개 · 바로 플레이) |
+| `travel-map.html` | 🗺️ 성우·은우와 함께하는 세계여행 · 우리 가족의 여행 지도 (여행 지도 · 놀이 여권 · 스티커북) |
+| `crab-game.html` | 🦀 성우 은우의 꽃게 탐험 (제주 표선 · 여행 미니게임) |
+| `sandcastle.html` | 🏰 성우 은우의 포크레인 모래성 (제주 표선 · 여행 미니게임) |
+| `muju.html` | 🌳 성우 은우의 가을 대추 탐험대 (무주 · 여행 미니게임) |
 | `monggeul.html` | 🐣 몽글몽글 진화 놀이터 (실제 게임) |
 | `cat-care.html` | 🐱 아리 고양이 키우기 (실제 게임) |
 | `english-play.html` | 🔤 몽글 영어 놀이터 (실제 게임) |
@@ -25,6 +29,7 @@
 | `assets/img/playground-bg.webp` | 놀이터 배경 |
 | `char_jeju.png`, `char_boy2.png`, `char_cat.png` | 게임 안에서 쓰는 주인공·냥이 이미지 |
 | `char_cat_new.png` | 아리 주인공 이미지 (여러 게임에서 사용, 고양이 키우기는 단계별 SVG로 그림) |
+| `assets/travel/` | 여행 지도 전용 CSS·JS·지도 SVG (`world-map.svg`, `korea-map.svg`, `device-controls.*`, `travel-passport.js`, `travel-map.*`) |
 
 게임 화면 오른쪽 위 `← 메인` 을 누르면 놀이터 메인으로 돌아옵니다.
 
@@ -290,8 +295,33 @@
 - 🧒 성우 (`char_boy2.png`), 🧒 은우 (`char_jeju.png`), 🐱 아리 (`char_cat_new.png`)
 - 시작 화면이나 오른쪽 위 얼굴(↔)을 눌러 바꿀 수 있고, 나머지 두 친구는 화면 아래에서 말풍선으로 응원해요.
 
+## 🗺️ 성우·은우와 함께하는 세계여행 (우리 가족의 여행 지도)
+
+성우와 은우가 함께한 여행을 지도와 게임으로 다시 만나는 여행 놀이터예요.
+`index.html` 의 부스·게임 목록에서 `우리 가족 여행 지도` 를 누르면 열립니다.
+
+### 여행 지도 (`travel-map.html`)
+- 첫 화면(오프닝) → 세계 지도 → 여행 챕터 → 탐험 스티커북 순서로 이어져요.
+- 세계 지도(`assets/travel/world-map.svg`)와 대한민국 지도(`assets/travel/korea-map.svg`)에 여행지 핀이 있어요. 지도: Natural Earth / world-atlas.
+- 여행지: 제주 표선(꽃게 탐험 · 포크레인 모래성), 무주(가을 대추 탐험대)는 지금 놀 수 있고, 양평 · 용인 · 이천 · 부산은 "준비 중"으로 표시돼요.
+- 놀이 여권: 미니게임을 완료하면 도장이 찍혀요(꽃게 5마리 · 모래성 완성 · 대추 5개).
+- 보너스 아케이드: 기존 WOO GAME 게임 11종으로 바로 이동할 수 있어요.
+- 화면 맞추기: 버튼·조작 크기(80~130%), 게임판 높이(50~85%), 화면 배치(자동 · 집중 · 나란히), 전체화면 · 집중 화면을 설정할 수 있어요.
+
+### 여행 미니게임
+- 🦀 **꽃게 탐험** (`crab-game.html`): 제주 표선 바다에서 꽃게를 톡톡 눌러 잡아요. 대결 · 연습 · 협동 모드, 30/60/90초, 해파리 −1점, 황금 꽃게 3점, 무지개 꽃게 5점, 비눗방울은 꽃게를 느리게 해요.
+- 🏰 **포크레인 모래성** (`sandcastle.html`): 45초 동안 해변의 모래칸을 파서 모래 10바구니를 모아 모래성을 완성해요. 🐚 조개 +2 · ⭐ 별 +3 · 🥤 쓰레기 정리 ♻️ +1점.
+- 🌳 **가을 대추 탐험대** (`muju.html`): 30초 동안 나뭇가지의 대추를 톡톡 따요. 잘 익은 대추 +1 · 황금 대추 +3 · 초록 대추와 벌은 −1점, 연속으로 따면 보너스!
+- 각 게임 화면 위 `← 여행 지도` · `← 메인` 으로 돌아갈 수 있어요.
+
+### 저장 (`localStorage`)
+- `woo_travel_passport` — 놀이 여권 도장 기록
+- `woo_travel_stickers` — 탐험 스티커북
+- `woo_travel_crab_best`, `woo_travel_sand_best`, `woo_travel_muju_best` — 게임별 최고 기록
+- `woo_travel_display` — 화면 맞추기 설정
+
 ## 실행
 
 빌드 도구 없이 HTML·CSS·JS·이미지 파일만으로 동작해요. 외부 라이브러리·글꼴·CDN은 쓰지 않습니다.
-`index.html` 을 열면 놀이터 메인, `monggeul.html` · `cat-care.html` · `english-play.html` · `claw-machine.html` · `mart.html` · `school-life.html` · `racing.html` · `jump-map.html` · `board-break.html` · `chess.html` · `christmas.html` 을 열면 해당 게임이 바로 시작됩니다.
+`index.html` 을 열면 놀이터 메인, `travel-map.html` · `crab-game.html` · `sandcastle.html` · `muju.html` · `monggeul.html` · `cat-care.html` · `english-play.html` · `claw-machine.html` · `mart.html` · `school-life.html` · `racing.html` · `jump-map.html` · `board-break.html` · `chess.html` · `christmas.html` 을 열면 해당 게임이 바로 시작됩니다.
 GitHub Pages: <https://jsw17123-cmd.github.io/woo-game/>

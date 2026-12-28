@@ -1,0 +1,256 @@
+/* ==========================================================================
+   여행 지도 · 화면 맞추기 공통 스타일
+   --play-scale : 버튼·조작 크기 (80%~130%)
+   --board-vh   : 게임판 높이 (50%~85%)
+   --play-height: 게임판 실제 높이 (dvh)
+   body[data-play-layout] : auto | focus | wide
+   ========================================================================== */
+:root {
+  --play-scale: 1;
+  --board-vh: 68;
+  --play-height: 68dvh;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+/* 화면 맞추기 접이식 패널 */
+.device-settings {
+  margin: 12px 0 16px;
+  border-radius: 15px;
+  background: #edf6ef;
+  color: #305b5b;
+  border: 1px solid #9dc8b650;
+  font-size: 12px;
+}
+
+.device-settings summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.device-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.device-settings summary::before {
+  content: "▸";
+  font-size: 12px;
+  color: #4f7d72;
+  transition: transform 0.15s ease;
+}
+
+.device-settings[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.device-settings summary span {
+  font-weight: 400;
+  font-size: 10px;
+  margin-left: auto;
+}
+
+.device-options {
+  padding: 0 14px 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.device-options label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.device-options input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  accent-color: #2a9193;
+}
+
+.device-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+
+.device-buttons--wide {
+  grid-column: 1 / -1;
+}
+
+.device-buttons button,
+.device-options select {
+  font: inherit;
+  min-height: 44px;
+  border: 1px solid #96b8a9;
+  border-radius: 11px;
+  background: #fffdf5;
+  color: #305b5b;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.device-options select {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.device-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  line-height: 1.6;
+  font-size: 11px;
+  color: #668579;
+}
+
+/* 버튼·조작 크기 적용 */
+.primary {
+  font-size: calc(16px * var(--play-scale));
+  min-height: calc(52px * var(--play-scale));
+}
+
+.playerbar button {
+  min-height: calc(48px * var(--play-scale));
+  font-size: calc(14px * var(--play-scale));
+}
+
+.hud .pill {
+  font-size: calc(12px * var(--play-scale));
+  padding: 9px 10px;
+}
+
+.hud .pill b {
+  font-size: calc(19px * var(--play-scale));
+}
+
+.choices button,
+.flag-choices button {
+  font-size: calc(13px * var(--play-scale));
+  min-height: calc(44px * var(--play-scale));
+}
+
+.sand-plot {
+  font-size: calc(22px * var(--play-scale));
+}
+
+.fruit {
+  width: clamp(38px, calc(46px * var(--play-scale)), 62px);
+  height: clamp(38px, calc(46px * var(--play-scale)), 62px);
+}
+
+/* 화면 배치 : 게임판에 집중 */
+body[data-play-layout="focus"] .layout {
+  grid-template-columns: 1fr;
+}
+
+body[data-play-layout="focus"] .layout > .side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* 집중 화면 (헤더와 보조 패널을 줄여 게임판을 넓게) */
+body.screen-fit .memory,
+body.screen-fit .game-footer {
+  display: none;
+}
+
+body.screen-fit .app header h1 {
+  font-size: 23px;
+  margin: 6px 0;
+}
+
+body.screen-fit .world-top h1 {
+  font-size: 27px;
+  margin: 9px 0;
+}
+
+@media (min-width: 760px) {
+  body[data-play-layout="wide"] .layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+}
+
+@media (max-width: 759px) {
+  .layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .device-options {
+    grid-template-columns: 1fr;
+  }
+
+  .device-note {
+    grid-column: 1;
+  }
+
+  .device-settings summary span {
+    display: block;
+    margin-left: auto;
+  }
+
+  body[data-play-layout="focus"] .layout > .side {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .board {
+    height: calc(var(--board-vh) * 1dvh);
+    min-height: 270px;
+  }
+
+  .fullpage {
+    padding: 20px;
+  }
+
+  .app,
+  .wrap {
+    padding-top: 12px;
+  }
+
+  .world-top h1 {
+    font-size: 32px;
+  }
+
+  .world-kids {
+    height: 130px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .overlay {
+    padding: 14px;
+  }
+}
+
+@supports not (height: 1dvh) {
+  .board {
+    height: calc(var(--board-vh) * 1vh);
+  }
+}

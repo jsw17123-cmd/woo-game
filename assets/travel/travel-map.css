@@ -1,0 +1,1447 @@
+/* ==========================================================================
+   성우, 은우와 함께하는 세계여행 · 우리 가족의 여행 지도
+   (밝은 가을 테마 · 여행 지도 / 챕터 / 스티커북)
+   ========================================================================== */
+:root {
+  --ink: #4a2b18;
+  --ink-2: #6b4630;
+  --ink-soft: #86624a;
+  --accent: #ad4a20;
+  --accent-deep: #8f3a18;
+  --cream: #fffaf0;
+  --cream-2: #fff3df;
+  --line: #ecd6b3;
+  --teal: #0d6467;
+  --mint: #8dd6c7;
+  --gold: #f3b04d;
+  --orange: #fa9c50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: linear-gradient(160deg, #fff4dd 0%, #fbe4c0 48%, #f6d2a3 100%);
+  color: var(--ink);
+  font-family: "Noto Sans CJK KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #2a9193;
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.eyebrow {
+  color: #8b6a4f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+/* ---------- 랜딩 ---------- */
+.landing {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  animation: pageEnter 0.45s ease-out both;
+}
+
+.landing__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.hero-season {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #a0471f;
+  color: #fff3dd;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.landing h1 {
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 1.14;
+  letter-spacing: -2px;
+  margin: 14px 0 12px;
+  color: #4c2a16;
+  word-break: keep-all;
+}
+
+.landing h1 span {
+  color: #b04a20;
+}
+
+.landing__lead {
+  font-size: 16px;
+  color: #7b5a43;
+  line-height: 1.7;
+  margin: 0 0 6px;
+}
+
+.landing__invite {
+  font-size: 15px;
+  color: #8d6c53;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.hero-actions {
+  margin-top: 6px;
+}
+
+.hero-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(150deg, #a84a22, #8b3a18);
+  color: #fff6e8;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -12px rgba(120, 50, 10, 0.85);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.hero-go:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.hero-tags {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #8a6a52;
+}
+
+.hero-characters {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 430px;
+}
+
+.hero-sun {
+  position: absolute;
+  width: min(82%, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff5c9, #ffd88b 60%, #f8bf63 100%);
+  opacity: 0.9;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-char {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-char img {
+  height: clamp(240px, 34vw, 390px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(90, 50, 20, 0.25));
+  animation: characterEnter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-char--ari {
+  margin-left: -26px;
+}
+
+.hero-char--ari img {
+  height: clamp(110px, 15vw, 170px);
+  animation-delay: 0.3s;
+}
+
+.hero-badge {
+  margin-top: -8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 8px 14px -10px rgba(40, 20, 5, 0.7);
+}
+
+.hero-badge--seongwoo {
+  background: #2f7fb5;
+}
+
+.hero-badge--eunwoo {
+  background: #d0772f;
+}
+
+.hero-badge--ari {
+  background: #6f7a86;
+  font-size: 11px;
+  padding: 5px 10px;
+}
+
+@keyframes characterEnter {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 여행 지도 페이지 ---------- */
+.world-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  animation: pageEnter 0.4s ease-out both;
+}
+
+.world-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 1px solid #e0c8a4;
+  color: #7a5a41;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 16px -14px rgba(100, 60, 20, 0.7);
+}
+
+.world-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.world-top h1 {
+  font-size: clamp(29px, 5vw, 46px);
+  line-height: 1.2;
+  margin: 12px 0 8px;
+  letter-spacing: -1.6px;
+  color: #4c2a16;
+  word-break: keep-all;
+}
+
+.world-top h1 span {
+  color: #a8471f;
+}
+
+.world-top p {
+  color: #7b5a43;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+
+.world-kids {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.world-kids img {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(90, 50, 20, 0.22));
+}
+
+.world-kids img.kid-ari {
+  height: 84px;
+  margin-left: -16px;
+}
+
+.world-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #7a5a42;
+  margin: 4px 0 12px;
+  flex-wrap: wrap;
+}
+
+.world-status > span {
+  line-height: 1.7;
+}
+
+.book-button {
+  background: #fffaf0;
+  border: 1px solid #dec39b;
+  color: #6a4326;
+  padding: 11px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 8px 18px -14px rgba(100, 60, 20, 0.7);
+}
+
+.book-button:hover {
+  background: #fff2d6;
+}
+
+/* ---------- 세계 지도 ---------- */
+.map-shell {
+  border: 1px solid #e2c08f;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #d5edf0;
+  box-shadow: 0 18px 44px -24px rgba(90, 55, 25, 0.55);
+}
+
+.map-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a98a63 #d5edf0;
+}
+
+.map-inner {
+  position: relative;
+  width: 100%;
+  min-width: 760px;
+}
+
+.map-inner > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.map-lines line {
+  stroke: #9c7b55;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 6;
+  opacity: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+
+.korea-ring {
+  fill: none;
+  stroke: #c2602e;
+  stroke-width: 2;
+  opacity: 0.55;
+  animation: pulseRing 2.2s ease-in-out infinite;
+}
+
+.korea-dot {
+  fill: #c2602e;
+  stroke: #fff6e6;
+  stroke-width: 2;
+}
+
+.korea-label {
+  font-size: 12px;
+  font-weight: 800;
+  fill: #8f3a18;
+  font-family: inherit;
+}
+
+@keyframes pulseRing {
+  50% {
+    opacity: 0.15;
+    stroke-width: 4;
+  }
+}
+
+.map-pin {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 92px;
+  padding: 6px 9px;
+  border-radius: 15px;
+  background: #fff9ea;
+  border: 2px solid #e2a04e;
+  color: #5a3a28;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+  box-shadow: 0 6px 14px rgba(70, 60, 20, 0.2);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.map-pin:hover {
+  background: #fff2d4;
+  transform: translate(-50%, -52%);
+}
+
+.map-pin span {
+  font-size: 19px;
+  line-height: 1.05;
+}
+
+.map-pin b {
+  font-size: 11px;
+}
+
+.map-pin small {
+  font-size: 9px;
+  color: #8a6a52;
+  white-space: nowrap;
+}
+
+.map-pin strong {
+  font-size: 9px;
+  color: #3f6a4a;
+}
+
+.map-pin--jeju {
+  left: 85.1%;
+  top: 31.5%;
+  border-color: #e2703c;
+  background: #fff2e3;
+}
+
+.map-pin--muju {
+  left: 82%;
+  top: 10%;
+  border-color: #8b9d51;
+  background: #fff5dc;
+}
+
+.map-pin--icheon {
+  left: 58%;
+  top: 10%;
+  border-color: #b77a3b;
+  background: #fff7df;
+}
+
+.map-pin--yongin {
+  left: 60%;
+  top: 42%;
+  border-color: #a77542;
+  background: #fff4d9;
+  min-width: 120px;
+}
+
+.map-pin--bunny {
+  left: 74%;
+  top: 66%;
+  border-color: #759348;
+  background: #eef6d7;
+  color: #42552b;
+  min-width: 118px;
+}
+
+.map-pin--busan {
+  left: 94%;
+  top: 11%;
+  border-color: #5d8fb0;
+  background: #eaf4fb;
+  min-width: 72px;
+}
+
+.map-pin--soon {
+  border-style: dashed;
+}
+
+.map-pin--soon strong {
+  color: #a15a25;
+}
+
+.map-tip {
+  color: #806449;
+  font-size: 11px;
+  text-align: center;
+  padding: 8px 10px 0;
+  margin: 0;
+}
+
+.map-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 12px 16px;
+  background: #fdf6e8;
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: #fff3d2;
+  border: 1px solid #ecd4a6;
+  color: #704b28;
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  min-height: 42px;
+}
+
+.map-link:hover {
+  background: #ffe9c2;
+}
+
+.map-link--soon {
+  background: #f7efe0;
+  border-style: dashed;
+  color: #8d7459;
+}
+
+/* ---------- 대한민국 지도 ---------- */
+.korea-shell {
+  margin-top: 16px;
+  border: 1px solid #e2c08f;
+  border-radius: 25px;
+  background: #fffaf0;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  box-shadow: 0 16px 38px -26px rgba(90, 55, 25, 0.55);
+}
+
+.korea-map {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #d5edf0;
+  border: 1px solid #cfe2df;
+}
+
+.korea-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.korea-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fff9ea;
+  border: 1.5px solid #d79a4a;
+  color: #5a3a28;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(70, 60, 20, 0.2);
+}
+
+.korea-pin:hover {
+  background: #fff0cf;
+}
+
+.korea-pin--jeju {
+  left: 33%;
+  top: 93%;
+  border-color: #e2703c;
+  background: #fff0df;
+}
+
+.korea-pin--muju {
+  left: 45.5%;
+  top: 53%;
+  border-color: #8b9d51;
+  background: #fff5dc;
+}
+
+.korea-pin--yangpyeong {
+  left: 43%;
+  top: 20%;
+  border-color: #759348;
+  background: #eef6d7;
+}
+
+.korea-pin--yongin {
+  left: 30%;
+  top: 38%;
+  border-color: #a77542;
+  background: #fff4d9;
+}
+
+.korea-pin--icheon {
+  left: 54%;
+  top: 36%;
+  border-color: #b77a3b;
+  background: #fff7df;
+}
+
+.korea-pin--busan {
+  left: 65%;
+  top: 66%;
+  border-color: #5d8fb0;
+  background: #eaf4fb;
+}
+
+.korea-pin--soon {
+  border-style: dashed;
+}
+
+.korea-info h3 {
+  font-size: 19px;
+  margin: 6px 0 12px;
+  color: #4f3020;
+}
+
+.korea-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.korea-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #fbf2e1;
+  border: 1px solid #efdcc0;
+}
+
+.korea-list__icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.korea-list b {
+  display: block;
+  font-size: 13px;
+  color: #543624;
+}
+
+.korea-list small {
+  display: block;
+  font-size: 11px;
+  color: #8a6a52;
+}
+
+.korea-list__go {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  color: #a1501f;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff8ea;
+  border: 1px solid #e7cc9f;
+}
+
+.korea-list__go--soon {
+  color: #91775e;
+  border-style: dashed;
+  background: #f6eedf;
+}
+
+/* ---------- 놀이 여권 ---------- */
+#travelPassport {
+  background: #fff8e8;
+  border: 1px solid #d4b584;
+  border-radius: 22px;
+  padding: 20px;
+  margin: 20px 0;
+  color: #6b4c35;
+}
+
+.passport-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.passport-heading h2 {
+  font-size: 18px;
+  margin: 0;
+  color: #5a3a24;
+}
+
+.passport-heading > span {
+  font-size: 13px;
+  color: #8a642f;
+}
+
+.passport-stamps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.passport-stamp {
+  display: block;
+  text-align: center;
+  color: #755c44;
+  text-decoration: none;
+  padding: 14px 5px;
+  background: #f2eadc;
+  border: 1px dashed #c1ab88;
+  border-radius: 15px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+a.passport-stamp:hover {
+  transform: translateY(-2px);
+  background: #f8eed9;
+}
+
+.passport-stamp b {
+  display: block;
+  font-size: 28px;
+}
+
+.passport-stamp strong {
+  display: block;
+  font-size: 13px;
+  margin: 7px 0;
+}
+
+.passport-stamp small {
+  font-size: 10px;
+}
+
+.passport-stamp.earned {
+  border: 2px solid #79a18a;
+  background: #e2eedf;
+  color: #38634f;
+}
+
+.passport-stamp.visited {
+  border-color: #ca9a52;
+  background: #fff0d2;
+}
+
+.passport-stamp--soon {
+  opacity: 0.72;
+}
+
+#travelPassport > p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #8b7256;
+  margin: 12px 0 0;
+}
+
+/* ---------- 챕터 ---------- */
+.chapter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0 14px;
+}
+
+.chapter-heading h2 {
+  font-size: 19px;
+  margin: 0;
+  color: #5a3320;
+}
+
+.chapter-heading span {
+  font-size: 11px;
+  color: #8f6d4f;
+}
+
+.chapter-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: #fffaf0;
+  color: #5a3a26;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  overflow: hidden;
+  padding: 0;
+  text-decoration: none;
+  box-shadow: 0 14px 32px -24px rgba(90, 55, 25, 0.6);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+a.chapter-card:hover,
+button.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 36px -22px rgba(90, 55, 25, 0.65);
+}
+
+.chapter-card__art {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.chapter-card__art .art-big {
+  font-size: 62px;
+  line-height: 1;
+}
+
+.chapter-card__art .art-mid {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.chapter-card__art--jeju {
+  background: linear-gradient(150deg, #cfeef2, #ffe4bf 68%, #f7c98c);
+}
+
+.chapter-card__art--muju {
+  background: linear-gradient(120deg, #e4eac5, #f6dca2);
+}
+
+.chapter-card__art--soon {
+  background: linear-gradient(150deg, #efe7d6, #e7dac2);
+  opacity: 0.92;
+}
+
+.chapter-card__body {
+  padding: 18px;
+}
+
+.chapter-card small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #8a6a52;
+}
+
+.chapter-card h3 {
+  font-size: 22px;
+  margin: 8px 0;
+  color: #4f3020;
+}
+
+.chapter-card p {
+  font-size: 14px;
+  color: #7a5c47;
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.chapter-card strong {
+  font-size: 13px;
+  color: #a1501f;
+}
+
+.chapter-card--soon {
+  cursor: default;
+  border-style: dashed;
+  background: #fbf3e3;
+}
+
+.chapter-card--soon h3 {
+  color: #7b624f;
+}
+
+.chapter-card--soon p {
+  color: #8f7a66;
+}
+
+.chapter-card--soon strong {
+  color: #9c7a58;
+}
+
+.chapter-card--next {
+  padding: 26px;
+  border: 1px dashed #c9ae86;
+  border-radius: 23px;
+  background: rgba(255, 250, 240, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chapter-card--next > span {
+  font-size: 40px;
+}
+
+.chapter-card--next h3 {
+  font-size: 19px;
+  margin: 12px 0 8px;
+  color: #6b4a32;
+}
+
+.chapter-card--next p {
+  font-size: 14px;
+  color: #8a6a52;
+  line-height: 1.8;
+  margin: 0 0 6px;
+}
+
+.chapter-card--next small {
+  font-size: 11px;
+  color: #9c8268;
+  letter-spacing: 0;
+}
+
+/* ---------- 보너스 아케이드 ---------- */
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.arcade-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 20px;
+  background: #fffaf0;
+  border: 1px solid var(--line);
+  color: #573a28;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -22px rgba(90, 55, 25, 0.55);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.arcade-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -20px rgba(90, 55, 25, 0.6);
+}
+
+.arcade-card__icon {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: #f7e6c8;
+}
+
+.arcade-card__body {
+  min-width: 0;
+}
+
+.arcade-card__title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.arcade-card__desc {
+  display: block;
+  font-size: 11.5px;
+  color: #8a6a52;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.arcade-card__go {
+  font-size: 11px;
+  color: #a1501f;
+  font-weight: 800;
+  white-space: nowrap;
+  margin-left: auto;
+  padding-left: 4px;
+}
+
+.world-footer {
+  text-align: center;
+  color: #8a6a52;
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 28px;
+  padding-bottom: 16px;
+}
+
+.world-footer small {
+  font-size: 10px;
+  color: #9c8268;
+}
+
+.world-footer a {
+  color: #8f4a22;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- 챕터 상세 · 스티커북 ---------- */
+.fullpage {
+  min-height: 100svh;
+  background: linear-gradient(170deg, #fff6e4, #f8dfb8 60%, #f2cd9c);
+  padding: 28px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: pageEnter 0.35s ease-out both;
+}
+
+.setup-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 25px;
+  border-radius: 24px;
+  background: #fffaf0;
+  color: #4f3322;
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 54px -30px rgba(90, 55, 25, 0.7);
+}
+
+.setup-wrap--book {
+  max-width: 600px;
+}
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  background: transparent;
+  color: #87674f;
+  padding: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.setup-wrap h2 {
+  font-size: 28px;
+  margin: 10px 0;
+  color: #4c2a16;
+}
+
+.setup-wrap p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #7a5c47;
+}
+
+.chapter-sub {
+  margin-top: 0;
+}
+
+.chapter-hero {
+  width: 100%;
+  height: 180px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(44px, 12vw, 62px);
+  background: linear-gradient(150deg, #cfeef2, #ffe4bf 68%, #f7c98c);
+  border: 1px solid #ebd2a8;
+  margin: 10px 0 14px;
+}
+
+.chapter-hero span:nth-child(2) {
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+.chapter-hero span:nth-child(4) {
+  animation: bob 2.4s ease-in-out infinite 0.4s;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+
+.guide {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.guide span {
+  font-size: 11px;
+  background: #f3e7d2;
+  padding: 8px;
+  border-radius: 12px;
+  color: #7a5a42;
+}
+
+.chapter-pick {
+  font-size: 16px;
+  margin: 14px 0 10px;
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 16px;
+  padding: 16px 24px;
+  background: #fa9c50;
+  color: #3a2508;
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #dc7f39;
+  min-height: 52px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 #dc7f39;
+}
+
+.sand-link {
+  display: block;
+  margin-top: 14px;
+  padding: 17px;
+  border-radius: 16px;
+  background: #e7c982;
+  color: #534121;
+  text-decoration: none;
+  font-weight: 800;
+  text-align: center;
+  font-size: 15px;
+}
+
+.sand-link:hover {
+  background: #dfbd6c;
+}
+
+.sand-link small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.chapter-note {
+  font-size: 12px;
+  text-align: center;
+  color: #8a6a52;
+  margin-bottom: 0;
+}
+
+.book-kid {
+  margin-top: 16px;
+}
+
+.book-kid h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  margin: 0 0 4px;
+  color: #4f3322;
+}
+
+.book-kid h3 img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff3df;
+  padding: 2px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.sticker {
+  padding: 14px 5px;
+  text-align: center;
+  border-radius: 16px;
+  background: #e6f1e8;
+  color: #315d59;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.sticker span {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 7px;
+}
+
+.sticker.locked {
+  opacity: 0.45;
+  filter: grayscale(1);
+  background: #efe9dd;
+  color: #7f7768;
+}
+
+.book-passport {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fbf2e1;
+  border: 1px dashed #d8bf96;
+  font-size: 12px;
+  color: #6f5039;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.book-passport a {
+  color: #a1501f;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  background: #3f2a1c;
+  color: #fff3dd;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 900px) {
+  .arcade-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .korea-shell {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 850px) {
+  .landing__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-characters {
+    min-height: 320px;
+    order: 2;
+  }
+
+  .hero-char img {
+    height: clamp(200px, 42vw, 300px);
+  }
+
+  .hero-char--ari img {
+    height: clamp(90px, 18vw, 130px);
+  }
+}
+
+@media (max-width: 700px) {
+  .korea-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .korea-map {
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .world-page {
+    padding: 22px 14px;
+  }
+
+  .world-top .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .world-top h1 {
+    font-size: 28px;
+  }
+
+  .world-top h1 span {
+    white-space: nowrap;
+  }
+
+  .world-top p {
+    font-size: 12px;
+  }
+
+  .world-kids img {
+    height: 88px;
+  }
+
+  .world-kids img.kid-ari {
+    height: 52px;
+    margin-left: -10px;
+  }
+
+  .world-status {
+    font-size: 11px;
+  }
+
+  .map-pin {
+    padding: 5px 7px;
+    min-width: 84px;
+  }
+
+  .map-pin b {
+    font-size: 10.5px;
+  }
+
+  .map-pin--yongin,
+  .map-pin--bunny {
+    min-width: 108px;
+  }
+
+  .chapter-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-heading h2 {
+    font-size: 17px;
+  }
+
+  .passport-stamps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #travelPassport {
+    padding: 16px;
+  }
+
+  .passport-heading h2 {
+    font-size: 16px;
+  }
+
+  .arcade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-wrap {
+    padding: 20px;
+  }
+
+  .landing {
+    padding: 26px 16px 32px;
+  }
+
+  .landing h1 {
+    letter-spacing: -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

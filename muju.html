@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>성우 은우의 가을 대추 탐험대 · 무주 · 여행 지도</title>
+    <meta name="description" content="무주 가을 숲에서 성우와 은우가 잘 익은 대추를 따는 여행 미니게임. 빨간 대추와 황금 대추를 톡톡 눌러 따요." />
+    <meta name="theme-color" content="#073c43" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='46'%3E%F0%9F%8C%B3%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="assets/travel/game-shared.css" />
+    <link rel="stylesheet" href="assets/travel/device-controls.css" />
+    <script src="assets/travel/device-controls.js" defer></script>
+    <script src="assets/travel/travel-passport.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <nav class="game-nav" aria-label="돌아가기">
+        <a href="travel-map.html">← 여행 지도</a>
+        <a href="index.html">← 메인</a>
+        <a href="travel-map.html#map">🗺️ 여행 지도에서 무주 보기</a>
+      </nav>
+
+      <header>
+        <div>
+          <div class="eyebrow">MUJU · AUTUMN JUJUBE · 2026년 가을</div>
+          <h1>성우 은우의 <span>가을 대추 탐험대</span></h1>
+        </div>
+        <button class="sound" id="sound" type="button" aria-label="소리 끄기">🔊</button>
+      </header>
+
+      <div data-device-controls></div>
+
+      <div class="feedback-slot" aria-live="polite"><div class="toast hidden" id="toast"></div></div>
+
+      <div class="layout">
+        <section class="board jujube-board" id="treeBoard">
+          <svg class="tree-svg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+            <!-- 가을 언덕 -->
+            <path d="M0 520 Q 170 478 340 512 T 800 502 L800 600 L0 600 Z" fill="#c8924e" opacity=".5" />
+            <path d="M0 552 Q 210 520 430 550 T 800 540 L800 600 L0 600 Z" fill="#98a350" opacity=".75" />
+            <!-- 나무 기둥과 가지 -->
+            <path d="M372 560 C 380 470 376 430 386 356 L 414 356 C 424 430 420 470 428 560 Z" fill="#7a4a26" />
+            <path d="M392 404 C 350 366 318 336 262 302" stroke="#7a4a26" stroke-width="17" fill="none" stroke-linecap="round" />
+            <path d="M408 396 C 452 356 502 332 546 300" stroke="#7a4a26" stroke-width="17" fill="none" stroke-linecap="round" />
+            <path d="M400 364 C 394 318 402 286 394 240" stroke="#7a4a26" stroke-width="14" fill="none" stroke-linecap="round" />
+            <path d="M394 330 C 350 300 330 270 306 236" stroke="#7a4a26" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M408 326 C 452 296 476 266 502 232" stroke="#7a4a26" stroke-width="10" fill="none" stroke-linecap="round" />
+            <!-- 가을 잎 뭉치 -->
+            <ellipse cx="400" cy="188" rx="255" ry="150" fill="#e9a23d" />
+            <ellipse cx="242" cy="232" rx="132" ry="104" fill="#d9822b" />
+            <ellipse cx="558" cy="234" rx="132" ry="104" fill="#d9822b" />
+            <ellipse cx="398" cy="116" rx="160" ry="92" fill="#f0bb55" />
+            <ellipse cx="296" cy="150" rx="108" ry="80" fill="#e8a23c" />
+            <ellipse cx="506" cy="152" rx="108" ry="80" fill="#c96a24" opacity=".9" />
+            <ellipse cx="420" cy="258" rx="172" ry="82" fill="#f2c262" opacity=".85" />
+            <ellipse cx="198" cy="182" rx="72" ry="56" fill="#f0bb55" opacity=".8" />
+            <ellipse cx="614" cy="196" rx="72" ry="56" fill="#f0bb55" opacity=".8" />
+            <!-- 바닥 장식 -->
+            <text x="128" y="560" font-size="46">🧺</text>
+            <text x="640" y="556" font-size="34">🍂</text>
+            <text x="300" y="574" font-size="28">🍁</text>
+          </svg>
+
+          <div class="fruit-layer" id="fruitLayer"></div>
+
+          <div class="hud">
+            <div class="pill">🌰 <b id="score">0</b></div>
+            <div class="pill">⏳ <b id="time">30</b></div>
+            <div class="pill">✨ <b id="combo">0</b> 연속</div>
+            <button class="pill pause" id="pause" type="button" aria-label="일시 정지">Ⅱ</button>
+          </div>
+          <div class="mission-strip hidden" id="mission">🎯 잘 익은 대추 5개 따기 · 0/5</div>
+
+          <div class="overlay" id="overlay">
+            <div class="card" id="card"></div>
+          </div>
+
+          <div class="playerbar">
+            <button class="selected" data-player="0" type="button">🔵 성우가 따기</button>
+            <button data-player="1" type="button">🟠 은우가 따기</button>
+          </div>
+        </section>
+
+        <aside class="side">
+          <div class="panel">
+            <h3>오늘의 탐험대</h3>
+            <div class="kids">
+              <button class="kid selected" data-player="0" type="button">
+                <span class="face"><img src="assets/img/char-seongwoo.webp" alt="성우" /></span>
+                <b>성우</b>
+                <small id="s1">0점</small>
+              </button>
+              <button class="kid" data-player="1" type="button">
+                <span class="face"><img src="assets/img/char-eunwoo.webp" alt="은우" /></span>
+                <b>은우</b>
+                <small id="s2">0점</small>
+              </button>
+            </div>
+            <p class="hint" style="margin-bottom: 0">
+              🔴 잘 익은 대추 +1점<br />
+              🌟 황금 대추 +3점<br />
+              🟢 초록 대추 · 🐝 벌은 −1점!
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>🧺 우리의 대추 바구니</h3>
+            <div class="bucket" id="bucket">아직 비어 있어요 🍃</div>
+            <div class="harvest-meter" id="harvestMeter">잘 익은 대추 <b>0</b> / 5개</div>
+            <div class="hint">최고 기록 <b id="record">0</b>점<br />연속으로 따면 보너스 점수가 붙어요.</div>
+          </div>
+
+          <div class="panel memory">
+            <h3>무주에서의 추억</h3>
+            <div class="memory-art memory-art--forest" aria-hidden="true"><span>🍂</span><span>🌳</span><span>🌰</span></div>
+            <p class="caption">가을 햇살 아래, 잘 익은 대추를 톡톡</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="game-footer">
+        가을 대추 탐험대 · 성우 &amp; 은우의 무주 나들이 🌳<br />
+        <a href="travel-map.html">← 여행 지도</a> · <a href="index.html">← WOO GAME 메인</a>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var layer = $("fruitLayer");
+        var GAME_TIME = 30,
+          TARGET = 5;
+        var BEST_KEY = "woo_travel_muju_best";
+        var MIN_CLOSE = 0.45;
+
+        var state = "setup"; // setup | countdown | playing | paused | ended
+        var selected = 0;
+        var score = 0,
+          goodPicks = 0,
+          combo = 0,
+          lastPick = -100;
+        var elapsed = 0,
+          remaining = GAME_TIME,
+          countdownLeft = 3;
+        var fruits = [];
+        var spawnClock = 0,
+          goldStage = 0;
+        var last = 0;
+        var sound = true,
+          audio;
+        var best = 0;
+        try {
+          best = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
+        } catch (e) {}
+        $("record").textContent = best;
+
+        var PLAYER_NAME = ["성우", "은우"];
+        var PLAYER_ICON = ["🔵", "🟠"];
+        var PLAYER_IMG = ["assets/img/char-seongwoo.webp", "assets/img/char-eunwoo.webp"];
+
+        /* ---------- 소리 ---------- */
+        function ensureAudio() {
+          try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            audio.resume().catch(function () {});
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        function tone(freq, dur, vol) {
+          if (!sound || !ensureAudio()) return;
+          try {
+            var o = audio.createOscillator(),
+              g = audio.createGain();
+            o.type = "sine";
+            o.frequency.value = freq;
+            var at = audio.currentTime;
+            g.gain.setValueAtTime(0, at);
+            g.gain.linearRampToValueAtTime(vol || 0.1, at + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, at + (dur || 0.16));
+            o.connect(g);
+            g.connect(audio.destination);
+            o.start(at);
+            o.stop(at + (dur || 0.16) + 0.03);
+          } catch (e) {}
+        }
+        function victorySound() {
+          [523, 659, 784, 1047].forEach(function (f, i) {
+            setTimeout(function () {
+              tone(f, 0.3, 0.09);
+            }, i * 130);
+          });
+        }
+        $("sound").onclick = function () {
+          sound = !sound;
+          ensureAudio();
+          $("sound").textContent = sound ? "🔊" : "🔇";
+          $("sound").setAttribute("aria-label", sound ? "소리 끄기" : "소리 켜기");
+          if (sound) tone(660);
+        };
+
+        /* ---------- HUD ---------- */
+        function update() {
+          $("score").textContent = score;
+          $("time").textContent = Math.ceil(remaining);
+          $("combo").textContent = combo;
+          $("s1").textContent = (selected === 0 ? score : 0) + "점";
+          $("s2").textContent = (selected === 1 ? score : 0) + "점";
+          $("bucket").textContent = goodPicks ? "🌰".repeat(Math.min(goodPicks, 12)) + (goodPicks > 12 ? " +" + (goodPicks - 12) : "") : "아직 비어 있어요 🍃";
+          $("harvestMeter").innerHTML = "잘 익은 대추 <b>" + Math.min(goodPicks, TARGET) + "</b> / " + TARGET + "개";
+          $("mission").textContent =
+            goodPicks >= TARGET
+              ? "🌟 미션 성공! 대추 " + goodPicks + "개를 땄어요! 더 따 보세요"
+              : "🎯 잘 익은 대추 " + TARGET + "개 따기 · " + goodPicks + "/" + TARGET;
+        }
+
+        function setPlayer(n) {
+          selected = n;
+          document.querySelectorAll("[data-player],[data-pick]").forEach(function (el) {
+            var v = Number(el.dataset.player !== undefined ? el.dataset.player : el.dataset.pick);
+            el.classList.toggle("selected", v === n);
+            if (el.closest(".playerbar")) {
+              el.textContent = (v === n ? "▶ " : "") + PLAYER_ICON[v] + " " + PLAYER_NAME[v] + (v === n ? "의 차례" : "");
+            }
+          });
+          update();
+        }
+
+        function toast(t) {
+          var el = $("toast");
+          el.textContent = t;
+          el.classList.remove("hidden");
+          clearTimeout(window.toastTimer);
+          window.toastTimer = setTimeout(function () {
+            el.classList.add("hidden");
+          }, 1700);
+        }
+
+        function pop(x, y, text, bad) {
+          var el = document.createElement("div");
+          el.className = "fruit-pop" + (bad ? " fruit-pop--bad" : "");
+          el.style.left = x + "%";
+          el.style.top = y + "%";
+          el.textContent = text;
+          layer.appendChild(el);
+          setTimeout(function () {
+            el.remove();
+          }, 850);
+        }
+
+        /* ---------- 대추 ---------- */
+        function clearFruits() {
+          fruits.forEach(function (f) {
+            f.el.remove();
+          });
+          fruits = [];
+          layer.querySelectorAll(".fruit-pop").forEach(function (n) {
+            n.remove();
+          });
+        }
+
+        function spawnFruit(forceType) {
+          if (fruits.length >= 7 && !forceType) return;
+          var r = Math.random();
+          var type = forceType || (r < 0.64 ? "ripe" : r < 0.82 ? "green" : r < 0.92 ? "bee" : "gold");
+          if (type === "gold" && fruits.some(function (f) { return f.type === "gold"; })) type = "ripe";
+          var a = Math.random() * Math.PI * 2;
+          var rad = Math.sqrt(Math.random()) * 0.92;
+          var x = 50 + Math.cos(a) * rad * 35;
+          var y = 36 + Math.sin(a) * rad * 21;
+
+          var el = document.createElement("button");
+          el.type = "button";
+          el.className = "fruit fruit--" + type;
+          el.style.left = x.toFixed(1) + "%";
+          el.style.top = y.toFixed(1) + "%";
+          el.style.animationDuration = (2 + Math.random() * 1.4).toFixed(2) + "s";
+          var labels = {
+            ripe: "잘 익은 대추 따기",
+            gold: "황금 대추 따기",
+            green: "초록 대추 (누르지 마세요)",
+            bee: "벌 (누르지 마세요)"
+          };
+          el.setAttribute("aria-label", labels[type]);
+          if (type === "bee") el.innerHTML = '<span aria-hidden="true">🐝</span>';
+          else el.innerHTML = '<span class="jujube" aria-hidden="true"></span>';
+
+          var fruit = {
+            el: el,
+            x: x,
+            y: y,
+            type: type,
+            t: 0,
+            ttl: type === "gold" ? 4 : type === "bee" ? 4 : 5.5,
+            value: type === "gold" ? 3 : 1,
+            bad: type === "green" || type === "bee",
+            done: false
+          };
+          el.addEventListener("click", function () {
+            pick(fruit);
+          });
+          layer.appendChild(el);
+          fruits.push(fruit);
+        }
+
+        function removeFruit(f) {
+          if (f.el && f.el.parentNode) f.el.remove();
+          fruits = fruits.filter(function (x) {
+            return x !== f;
+          });
+        }
+
+        function pick(f) {
+          if (state !== "playing" || f.done) return;
+          f.done = true;
+          if (f.bad) {
+            score = Math.max(0, score - 1);
+            combo = 0;
+            pop(f.x, f.y, f.type === "bee" ? "🐝 −1" : "🟢 −1", true);
+            toast(f.type === "bee" ? "🐝 벌을 건드렸어요! −1점" : "🟢 아직 덜 익은 대추예요! −1점");
+            tone(180);
+          } else {
+            goodPicks++;
+            combo = elapsed - lastPick < 2.5 ? combo + 1 : 1;
+            lastPick = elapsed;
+            var gain = f.value + (combo >= 3 ? 1 : 0);
+            score += gain;
+            pop(f.x, f.y, (f.type === "gold" ? "🌟 +" + gain : "🌰 +" + gain), false);
+            tone(f.type === "gold" ? 880 : 520 + Math.min(combo, 8) * 30);
+            if (f.type === "gold") toast("🌟 황금 대추를 땄어요! +3점");
+            else if (combo >= 3) toast("✨ " + combo + "연속! 대추 탐험대 최고!");
+            if (goodPicks === TARGET) toast("🎯 미션 성공! 잘 익은 대추 " + TARGET + "개를 땄어요!");
+          }
+          removeFruit(f);
+          update();
+        }
+
+        /* ---------- 화면 ---------- */
+        function renderSetupCard() {
+          state = "setup";
+          clearFruits();
+          score = 0;
+          goodPicks = 0;
+          combo = 0;
+          lastPick = -100;
+          elapsed = 0;
+          remaining = GAME_TIME;
+          countdownLeft = 3;
+          spawnClock = 0;
+          goldStage = 0;
+          $("mission").classList.add("hidden");
+          $("time").classList.remove("urgent");
+          update();
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">🌳</div>' +
+            '<div class="eyebrow" style="color: #8a6a3d">성우 &amp; 은우의 무주 가을 숲</div>' +
+            "<h2>가을 대추를 따 볼까요?</h2>" +
+            "<p>나뭇가지에 달린 대추를 톡톡 눌러 따요.<br>빨간 <b>잘 익은 대추 +1</b>, 반짝이는 <b>황금 대추 +3</b>!<br>초록 대추와 벌을 누르면 <b>−1점</b>이에요.</p>" +
+            '<div class="guide"><span>🔴 잘 익은 대추 +1</span><span>🌟 황금 대추 +3</span><span>🟢 초록 대추 −1</span><span>🐝 벌 −1</span></div>' +
+            '<div class="setup-label">누가 딸까요?</div>' +
+            '<div class="choices"><button type="button" data-pick="0" class="' + (selected === 0 ? "selected" : "") + '">🔵 성우</button><button type="button" data-pick="1" class="' + (selected === 1 ? "selected" : "") + '">🟠 은우</button></div>' +
+            '<button class="primary" id="startMuju" type="button">대추 따러 가기! →</button>' +
+            '<p style="margin-bottom: 0; font-size: 12px">30초 · 잘 익은 대추 5개를 따면 도장! · 연속으로 따면 보너스 점수</p>';
+          $("card").querySelectorAll("[data-pick]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              setPlayer(Number(btn.dataset.pick));
+              renderSetupCard();
+            });
+          });
+          $("startMuju").onclick = startGame;
+          setPlayer(selected);
+        }
+
+        function startGame() {
+          clearFruits();
+          score = 0;
+          goodPicks = 0;
+          combo = 0;
+          lastPick = -100;
+          elapsed = 0;
+          remaining = GAME_TIME;
+          countdownLeft = 3;
+          spawnClock = 0;
+          goldStage = 0;
+          update();
+          state = "countdown";
+          $("mission").classList.remove("hidden");
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">' + PLAYER_ICON[selected] + "</div><h2>" + PLAYER_NAME[selected] + ' 준비!</h2><div class="count-number" id="countNumber">3</div><p>빨간 대추를 톡톡!<br>초록 대추와 벌은 피해요.</p>';
+          tone(440);
+        }
+
+        function beginPlay() {
+          state = "playing";
+          $("overlay").classList.add("hidden");
+          remaining = GAME_TIME;
+          elapsed = 0;
+          spawnFruit("ripe");
+          spawnFruit("ripe");
+          spawnFruit("ripe");
+          tone(520);
+        }
+
+        $("pause").onclick = function () {
+          if (state !== "playing") return;
+          state = "paused";
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">🍂</div><h2>잠깐 쉬어 가요</h2><p>대추도 잠시 나뭇가지에서 쉬고 있어요.</p><button class="primary" id="resume" type="button">다시 대추 따기</button>';
+          $("resume").onclick = function () {
+            state = "playing";
+            $("overlay").classList.add("hidden");
+          };
+        };
+
+        function finish() {
+          if (state === "ended") return;
+          state = "ended";
+          clearFruits();
+          $("mission").classList.add("hidden");
+          var success = goodPicks >= TARGET;
+          if (score > best) best = score;
+          try {
+            localStorage.setItem(BEST_KEY, best);
+          } catch (e) {}
+          $("record").textContent = best;
+          if (window.TravelPassport) {
+            window.TravelPassport.record("muju", {
+              completed: success,
+              score: score,
+              detail: "대추 " + goodPicks + "개"
+            });
+          }
+          victorySound();
+          var title = success ? PLAYER_NAME[selected] + " 대추 " + goodPicks + "개 완성! 🌳" : "아쉬워요! 대추 " + goodPicks + "개";
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">' + (success ? "🌳" : "🧺") + "</div><h2>" + title + "</h2>" +
+            '<div class="celebration"><div class="celebration-photos"><figure><span class="victory-char"><img src="' +
+            PLAYER_IMG[selected] +
+            '" alt="' + PLAYER_NAME[selected] + ' 캐릭터"></span><figcaption>' + PLAYER_ICON[selected] + " " + PLAYER_NAME[selected] + "의 가을 바구니!</figcaption></figure></div>" +
+            '<div class="sparkles">🍂 ✨ 🌰 ✨ 🍂</div><p class="cheer">' +
+            (success ? "잘 익은 대추 " + goodPicks + "개를 땄어요! 가을 대추 탐험대 최고! 🌳" : "조금만 더! 잘 익은 대추 " + TARGET + "개를 따면 도장을 받아요 💙") +
+            "</p></div>" +
+            '<div class="results"><div>🌰 대추<strong>' + goodPicks + "</strong>개</div><div>⭐ 점수<strong>" + score + "</strong>점</div></div>" +
+            "<p>" + PLAYER_NAME[selected] + "가 30초 동안 대추 " + goodPicks + "개를 땄어요.<br>" +
+            (success ? "놀이 여권에 무주 도장이 쾅 찍혔어요!" : "다음에는 황금 대추도 노려 봐요!") + "</p>" +
+            '<button class="primary" id="again" type="button">한 번 더 따기 →</button>' +
+            '<div style="margin-top: 10px"><a class="tiny" href="travel-map.html#map" style="display: inline-block; text-decoration: none">📒 놀이 여권 도장 보기</a></div>';
+          $("again").onclick = function () {
+            renderSetupCard();
+          };
+        }
+
+        /* ---------- 반복 ---------- */
+        function tick(t) {
+          requestAnimationFrame(tick);
+          var dt = Math.min((t - last) / 1000 || 0, 0.1);
+          last = t;
+
+          if (state === "countdown") {
+            var prev = Math.ceil(countdownLeft);
+            countdownLeft -= dt;
+            if (countdownLeft <= 0) beginPlay();
+            else if (Math.ceil(countdownLeft) !== prev) {
+              var cn = $("countNumber");
+              if (cn) cn.textContent = Math.ceil(countdownLeft);
+              tone(440);
+            }
+            return;
+          }
+
+          if (state !== "playing") return;
+
+          elapsed += dt;
+          remaining = Math.max(0, remaining - dt);
+          $("time").textContent = Math.ceil(remaining);
+          $("time").classList.toggle("urgent", remaining <= 10);
+
+          spawnClock += dt;
+          if (spawnClock > MIN_CLOSE && fruits.length < 6) {
+            spawnClock = 0;
+            spawnFruit();
+          }
+          if (goldStage === 0 && elapsed >= 8) {
+            goldStage = 1;
+            spawnFruit("gold");
+            toast("🌟 황금 대추가 나타났어요! +3점");
+          } else if (goldStage === 1 && elapsed >= 18) {
+            goldStage = 2;
+            spawnFruit("gold");
+            toast("🌟 황금 대추가 또 나타났어요! +3점");
+          }
+
+          for (var i = fruits.length - 1; i >= 0; i--) {
+            var f = fruits[i];
+            f.t += dt;
+            if (f.t >= f.ttl) removeFruit(f);
+          }
+
+          if (remaining <= 0) finish();
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && state === "playing") $("pause").click();
+        });
+
+        requestAnimationFrame(tick);
+        renderSetupCard();
+      })();
+    </script>
+  </body>
+</html>

@@ -15,6 +15,7 @@
   var BREAK_URL = "./board-break.html";
   var CHESS_URL = "./chess.html";
   var CHRISTMAS_URL = "./christmas.html";
+  var TRAVEL_URL = "./travel-map.html";
 
   var PEOPLE = {
     eunwoo: {
@@ -77,6 +78,32 @@
   };
 
   var GAMES = [
+    {
+      id: "travel",
+      kind: "game",
+      title: "성우·은우와 함께하는 세계여행",
+      emoji: ["🗺️", "🦀", "🌳"],
+      badge: "NEW",
+      desc: "세계 지도와 대한민국 지도에서 제주 표선 꽃게 탐험, 포크레인 모래성, 무주 대추 탐험대를 즐겨요. 놀이 여권 도장과 탐험 스티커북도 모아 보세요.",
+      chips: ["여행지 6곳", "미니게임 3종", "놀이 여권"],
+      href: TRAVEL_URL,
+      status: "지금 바로 플레이",
+      role: "지금 놀 수 있는 게임",
+      panelTag:
+        "성우와 은우가 함께하는 우리 가족의 여행 지도예요. 세계 지도와 대한민국 지도에서 여행지를 눌러 제주 표선의 꽃게 탐험·포크레인 모래성, 무주의 가을 대추 탐험대로 떠나요. 게임을 완료하면 놀이 여권에 도장이 찍히고, 꽃게 탐험 스티커는 탐험 스티커북에 모여요.",
+      stats: [
+        ["여행 챕터", "6곳"],
+        ["여행 미니게임", "3종"],
+        ["놀이 여권", "도장 7개"],
+        ["이용료", "무료"]
+      ],
+      items: [
+        ["1", "세계 지도와 대한민국 지도에서 여행지를 눌러요."],
+        ["2", "제주 표선(꽃게 탐험 · 모래성)과 무주(대추 탐험대)를 바로 즐겨요."],
+        ["3", "도장과 스티커를 모아 우리 가족의 여행 기록을 남겨요."]
+      ],
+      cta: "▶ 바로 플레이"
+    },
     {
       id: "monggeul",
       kind: "game",
@@ -366,6 +393,13 @@
   ];
 
   var BOOTHS = [
+    {
+      id: "travel",
+      icon: "🗺️",
+      label: "우리 가족 여행 지도",
+      status: "지금 바로 입장",
+      link: TRAVEL_URL
+    },
     {
       id: "monggeul",
       icon: "🐣",

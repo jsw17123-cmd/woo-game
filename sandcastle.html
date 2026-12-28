@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>성우 은우의 포크레인 모래성 · 제주 표선 · 여행 지도</title>
+    <meta name="description" content="제주 표선 해수욕장에서 포크레인으로 모래를 파서 모래성을 쌓는 여행 미니게임. 모래 10바구니를 모아 멋진 모래성을 완성해요." />
+    <meta name="theme-color" content="#073c43" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8F%B0%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="assets/travel/game-shared.css" />
+    <link rel="stylesheet" href="assets/travel/device-controls.css" />
+    <script src="assets/travel/device-controls.js" defer></script>
+    <script src="assets/travel/travel-passport.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <nav class="game-nav" aria-label="돌아가기">
+        <a href="travel-map.html">← 여행 지도</a>
+        <a href="index.html">← 메인</a>
+        <a href="travel-map.html#jeju">🗺️ 제주 표선 챕터</a>
+      </nav>
+
+      <header>
+        <div>
+          <div class="eyebrow">JEJU · PYOSEON · SAND CASTLE</div>
+          <h1>성우 은우의 <span>포크레인 모래성</span></h1>
+        </div>
+        <button class="sound" id="sound" type="button" aria-label="소리 끄기">🔊</button>
+      </header>
+
+      <div data-device-controls></div>
+
+      <div class="feedback-slot" aria-live="polite"><div class="toast hidden" id="toast"></div></div>
+
+      <div class="layout">
+        <section class="board sand-board" id="sandBoard">
+          <canvas id="beach" aria-label="해수욕장 모래밭과 쌓아 가는 모래성"></canvas>
+          <div class="hud">
+            <div class="pill">🪣 <b id="buckets">0</b>/10</div>
+            <div class="pill">⏳ <b id="time">45</b></div>
+            <div class="pill">✨ <b id="bonus">0</b></div>
+            <button class="pill pause" id="pause" type="button" aria-label="일시 정지">Ⅱ</button>
+          </div>
+          <div class="mission-strip hidden" id="mission">🎯 모래 10바구니를 모아 모래성을 완성해요!</div>
+          <div class="dig-grid" id="digGrid" aria-label="모래 파기 칸"></div>
+          <div class="overlay" id="overlay">
+            <div class="card" id="card"></div>
+          </div>
+          <div class="playerbar">
+            <button class="selected" data-player="0" type="button">🔵 성우가 하기</button>
+            <button data-player="1" type="button">🟠 은우가 하기</button>
+          </div>
+        </section>
+
+        <aside class="side">
+          <div class="panel">
+            <h3>오늘의 모래성 탐험대</h3>
+            <div class="kids">
+              <button class="kid selected" data-player="0" type="button">
+                <span class="face"><img src="assets/img/char-seongwoo.webp" alt="성우" /></span>
+                <b>성우</b>
+                <small id="s1">0점</small>
+              </button>
+              <button class="kid" data-player="1" type="button">
+                <span class="face"><img src="assets/img/char-eunwoo.webp" alt="은우" /></span>
+                <b>은우</b>
+                <small id="s2">0점</small>
+              </button>
+            </div>
+            <p class="hint" style="margin-bottom: 0">
+              ⛰️ 모래 더미 +1바구니<br />
+              🐚 조개 +2 · ⭐ 별 +3바구니<br />
+              🥤 쓰레기를 치우면 ♻️ 보너스 +1점
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>🏰 모래성 쌓기</h3>
+            <div class="castle-track" id="castleTrack" aria-hidden="true"></div>
+            <div class="hint">최고 기록 <b id="record">0</b>점<br />판 모래칸은 잠시 뒤 다시 채워져요.</div>
+          </div>
+
+          <div class="panel memory">
+            <h3>표선 해수욕장</h3>
+            <div class="memory-art memory-art--sea" aria-hidden="true"><span>🏖️</span><span>🚜</span><span>🏰</span></div>
+            <p class="caption">파도 소리와 함께 모래성을 쌓아요</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="game-footer">
+        가을 in 표선 · 성우 &amp; 은우의 모래성 대작전 🏰<br />
+        <a href="travel-map.html">← 여행 지도</a> · <a href="index.html">← WOO GAME 메인</a>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var canvas = $("beach");
+        var ctx = canvas.getContext("2d");
+        var W = 0,
+          H = 0,
+          dpr = 1;
+        var COLS = 5,
+          ROWS = 3,
+          TOTAL = COLS * ROWS;
+        var GAME_TIME = 45,
+          TARGET_BUCKETS = 10;
+        var BEST_KEY = "woo_travel_sand_best";
+
+        var state = "setup"; // setup | countdown | playing | paused | ended
+        var selected = 0;
+        var buckets = 0,
+          bonus = 0,
+          remaining = GAME_TIME,
+          countdownLeft = 3;
+        var plots = [];
+        var pops = [];
+        var cooldown = 0;
+        var last = 0;
+        var sound = true,
+          audio;
+        var excavator = { x: 0, target: 0 };
+        var arm = null;
+        var best = 0;
+        try {
+          best = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
+        } catch (e) {}
+        $("record").textContent = best;
+
+        var PLAYER_NAME = ["성우", "은우"];
+        var PLAYER_ICON = ["🔵", "🟠"];
+        var PLAYER_IMG = ["assets/img/char-seongwoo.webp", "assets/img/char-eunwoo.webp"];
+
+        /* ---------- 소리 ---------- */
+        function ensureAudio() {
+          try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            audio.resume().catch(function () {});
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        function tone(freq, dur, vol) {
+          if (!sound || !ensureAudio()) return;
+          try {
+            var o = audio.createOscillator(),
+              g = audio.createGain();
+            o.type = "sine";
+            o.frequency.value = freq;
+            var at = audio.currentTime;
+            g.gain.setValueAtTime(0, at);
+            g.gain.linearRampToValueAtTime(vol || 0.1, at + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, at + (dur || 0.16));
+            o.connect(g);
+            g.connect(audio.destination);
+            o.start(at);
+            o.stop(at + (dur || 0.16) + 0.03);
+          } catch (e) {}
+        }
+        function victorySound() {
+          [523, 659, 784, 1047].forEach(function (f, i) {
+            setTimeout(function () {
+              tone(f, 0.3, 0.09);
+            }, i * 130);
+          });
+        }
+        $("sound").onclick = function () {
+          sound = !sound;
+          ensureAudio();
+          $("sound").textContent = sound ? "🔊" : "🔇";
+          $("sound").setAttribute("aria-label", sound ? "소리 끄기" : "소리 켜기");
+          if (sound) tone(660);
+        };
+
+        /* ---------- 크기 ---------- */
+        function resize() {
+          var r = canvas.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          if (W && H) {
+            excavator.x = (excavator.x * r.width) / W;
+            excavator.target = (excavator.target * r.width) / W;
+          }
+          W = r.width;
+          H = r.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (!excavator.x) {
+            excavator.x = W / 2;
+            excavator.target = W / 2;
+          }
+        }
+        window.addEventListener("resize", resize);
+        window.addEventListener("displaychange", resize);
+        if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
+
+        function gridGeom() {
+          var padX = 14,
+            padTop = H * 0.48,
+            padBottom = 66;
+          return {
+            padX: padX,
+            padTop: padTop,
+            cw: (W - padX * 2) / COLS,
+            ch: Math.max(10, (H - padTop - padBottom) / ROWS)
+          };
+        }
+        function plotCenter(i) {
+          var g = gridGeom();
+          var c = i % COLS,
+            r = Math.floor(i / COLS);
+          return { x: g.padX + (c + 0.5) * g.cw, y: g.padTop + (r + 0.5) * g.ch, cw: g.cw, ch: g.ch };
+        }
+
+        /* ---------- 모래칸 버튼 ---------- */
+        var gridButtons = [];
+        for (var i = 0; i < TOTAL; i++) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sand-plot";
+          b.dataset.plot = String(i);
+          b.disabled = true;
+          b.setAttribute("aria-label", "모래칸 " + (i + 1) + "번 파기");
+          b.addEventListener("click", function () {
+            dig(Number(this.dataset.plot));
+          });
+          $("digGrid").appendChild(b);
+          gridButtons.push(b);
+        }
+
+        /* ---------- 모래성 칸 ---------- */
+        function renderCastleTrack() {
+          var host = $("castleTrack");
+          if (!host) return;
+          var html = "";
+          for (var i = 0; i < TARGET_BUCKETS; i++) {
+            html += '<span class="' + (i < buckets ? "on" : "") + '">' + (i < buckets ? "🧱" : "▫️") + "</span>";
+          }
+          host.innerHTML = html;
+        }
+
+        function updateHUD() {
+          $("buckets").textContent = buckets;
+          $("time").textContent = Math.ceil(remaining);
+          $("bonus").textContent = bonus;
+          $("s1").textContent = (selected === 0 ? buckets + bonus : 0) + "점";
+          $("s2").textContent = (selected === 1 ? buckets + bonus : 0) + "점";
+          renderCastleTrack();
+        }
+
+        function setPlayer(n) {
+          selected = n;
+          document.querySelectorAll("[data-player],[data-pick]").forEach(function (el) {
+            var v = Number(el.dataset.player !== undefined ? el.dataset.player : el.dataset.pick);
+            el.classList.toggle("selected", v === n);
+            if (el.classList.contains("playerbar") === false && el.tagName === "BUTTON" && el.closest(".playerbar")) {
+              el.textContent = (v === n ? "▶ " : "") + PLAYER_ICON[v] + " " + PLAYER_NAME[v] + (v === n ? "의 차례" : "");
+            }
+          });
+          updateHUD();
+        }
+
+        /* ---------- 토스트 · 팝 ---------- */
+        function toast(t) {
+          var el = $("toast");
+          el.textContent = t;
+          el.classList.remove("hidden");
+          clearTimeout(window.toastTimer);
+          window.toastTimer = setTimeout(function () {
+            el.classList.add("hidden");
+          }, 1700);
+        }
+        function pop(x, y, text, good) {
+          pops.push({ x: x, y: y, text: text, t: 0, good: !!good });
+        }
+
+        /* ---------- 판 만들기 ---------- */
+        function rollItem() {
+          var r = Math.random();
+          if (r < 0.74) return { item: "sand", emoji: "" };
+          if (r < 0.87) return Math.random() < 0.5 ? { item: "treasure", emoji: "🐚", value: 2 } : { item: "treasure", emoji: "⭐", value: 3 };
+          return Math.random() < 0.5 ? { item: "trash", emoji: "🥤" } : { item: "trash", emoji: "🥫" };
+        }
+
+        function initPlots() {
+          plots = [];
+          for (var j = 0; j < TOTAL; j++) plots.push({ item: "sand", emoji: "", value: 0, refill: 0 });
+          var treasureSpots = [2, 12];
+          plots[treasureSpots[0]] = { item: "treasure", emoji: "🐚", value: 2, refill: 0 };
+          plots[treasureSpots[1]] = { item: "treasure", emoji: "⭐", value: 3, refill: 0 };
+          plots[7] = { item: "trash", emoji: "🥤", value: 0, refill: 0 };
+        }
+
+        /* ---------- 설정 카드 ---------- */
+        function renderSetupCard() {
+          state = "setup";
+          buckets = 0;
+          bonus = 0;
+          remaining = GAME_TIME;
+          countdownLeft = 3;
+          pops = [];
+          arm = null;
+          initPlots();
+          gridButtons.forEach(function (b) {
+            b.disabled = true;
+          });
+          $("mission").classList.add("hidden");
+          $("time").classList.remove("urgent");
+          updateHUD();
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">🚜</div>' +
+            '<div class="eyebrow" style="color: #59837a">성우 &amp; 은우의 표선 바다 놀이</div>' +
+            "<h2>모래성을 쌓아 볼까요?</h2>" +
+            "<p>해변의 모래칸을 톡톡 눌러 파요.<br>모래 <b>10바구니</b>를 모으면 멋진 모래성이 완성돼요!<br>🐚 조개·⭐ 별을 찾으면 보너스, 🥤 쓰레기를 치우면 ♻️ 보너스!</p>" +
+            '<div class="guide"><span>⛰️ 모래 +1</span><span>🐚 조개 +2</span><span>⭐ 별 +3</span><span>♻️ 정리 +1</span></div>' +
+            '<div class="setup-label">누가 할까요?</div>' +
+            '<div class="choices"><button type="button" data-pick="0" class="' + (selected === 0 ? "selected" : "") + '">🔵 성우</button><button type="button" data-pick="1" class="' + (selected === 1 ? "selected" : "") + '">🟠 은우</button></div>' +
+            '<button class="primary" id="startSand" type="button">모래성 쌓기 시작! →</button>' +
+            '<p style="margin-bottom: 0; font-size: 12px">45초 · 모래성 10바퀴 완성하면 도장! · 완성하면 남은 시간 보너스도 받아요</p>';
+          $("card").querySelectorAll("[data-pick]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              setPlayer(Number(btn.dataset.pick));
+              renderSetupCard();
+            });
+          });
+          $("startSand").onclick = startGame;
+          setPlayer(selected);
+        }
+
+        function startGame() {
+          buckets = 0;
+          bonus = 0;
+          remaining = GAME_TIME;
+          countdownLeft = 3;
+          pops = [];
+          arm = null;
+          initPlots();
+          updateHUD();
+          state = "countdown";
+          resize();
+          $("mission").classList.remove("hidden");
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">' + PLAYER_ICON[selected] + "</div><h2>" + PLAYER_NAME[selected] + ' 준비!</h2><div class="count-number" id="countNumber">3</div><p>모래칸을 톡톡 눌러 모래를 모아요!<br>🐚⭐ 보물은 두 배로 신나요.</p>';
+          tone(440);
+        }
+
+        function beginPlay() {
+          state = "playing";
+          gridButtons.forEach(function (b) {
+            b.disabled = false;
+          });
+          $("overlay").classList.add("hidden");
+          remaining = GAME_TIME;
+          $("mission").textContent = "🎯 모래 10바구니를 모아 모래성을 완성해요!";
+          tone(520);
+        }
+
+        /* ---------- 모래 파기 ---------- */
+        function dig(i) {
+          if (state !== "playing" || cooldown > 0) return;
+          var p = plots[i];
+          if (!p || p.item === "empty") return;
+          var c = plotCenter(i);
+          cooldown = 0.12;
+          excavator.target = Math.max(48, Math.min(W - 48, c.x));
+          arm = { x: c.x, y: c.y, t: 0 };
+
+          if (p.item === "sand") {
+            buckets = Math.min(TARGET_BUCKETS, buckets + 1);
+            pop(c.x, c.y - c.ch * 0.15, "+1 🪣", false);
+            tone(500 + buckets * 18);
+          } else if (p.item === "treasure") {
+            buckets = Math.min(TARGET_BUCKETS, buckets + p.value);
+            pop(c.x, c.y - c.ch * 0.15, (p.emoji || "🐚") + " +" + p.value + " 🪣", true);
+            toast(p.emoji === "⭐" ? "⭐ 반짝 별 보물! 모래 +3바구니" : "🐚 조개 보물! 모래 +2바구니");
+            tone(880);
+          } else if (p.item === "trash") {
+            bonus += 1;
+            pop(c.x, c.y - c.ch * 0.15, "♻️ +1점", true);
+            toast("♻️ 해변을 깨끗하게! 보너스 +1점");
+            tone(420);
+          }
+
+          p.item = "empty";
+          p.emoji = "";
+          p.value = 0;
+          p.refill = 2.2 + Math.random() * 2.2;
+          updateHUD();
+
+          if (buckets >= TARGET_BUCKETS) {
+            buckets = TARGET_BUCKETS;
+            updateHUD();
+            finish(true);
+          }
+        }
+
+        $("pause").onclick = function () {
+          if (state !== "playing") return;
+          state = "paused";
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">🌤️</div><h2>잠깐 쉬어 가요</h2><p>모래성도 잠시 쉬고 있어요.</p><button class="primary" id="resume" type="button">다시 모래성 쌓기</button>';
+          $("resume").onclick = function () {
+            state = "playing";
+            $("overlay").classList.add("hidden");
+          };
+        };
+
+        function finish(success) {
+          if (state === "ended") return;
+          state = "ended";
+          gridButtons.forEach(function (b) {
+            b.disabled = true;
+          });
+          $("mission").classList.add("hidden");
+          var timeBonus = success ? Math.ceil(remaining) : 0;
+          var score = buckets + bonus + timeBonus;
+          if (success) bonus += timeBonus;
+          updateHUD();
+
+          if (score > best) best = score;
+          try {
+            localStorage.setItem(BEST_KEY, best);
+          } catch (e) {}
+          $("record").textContent = best;
+          if (window.TravelPassport) {
+            window.TravelPassport.record("sand", {
+              completed: success,
+              score: score,
+              detail: "모래성 " + buckets + "/" + TARGET_BUCKETS
+            });
+          }
+
+          victorySound();
+          var title = success ? PLAYER_NAME[selected] + " 모래성 완성! 🏰" : "아쉬워요! 모래성 " + buckets + "/" + TARGET_BUCKETS;
+          $("overlay").classList.remove("hidden");
+          $("card").innerHTML =
+            '<div class="bigcrab">' + (success ? "🏰" : "🏖️") + "</div><h2>" + title + "</h2>" +
+            '<div class="celebration"><div class="celebration-photos"><figure><span class="victory-char"><img src="' +
+            PLAYER_IMG[selected] +
+            '" alt="' + PLAYER_NAME[selected] + ' 캐릭터"></span><figcaption>' + PLAYER_ICON[selected] + " " + PLAYER_NAME[selected] + "의 모래성!</figcaption></figure></div>" +
+            '<div class="sparkles">🎉 ✨ 🏖️ ✨ 🎉</div><p class="cheer">' +
+            (success ? "모래 10바구니를 모아 멋진 모래성을 완성했어요! 🏰" : "거의 다 됐어요! 모래를 조금만 더 모아요 💙") +
+            "</p></div>" +
+            '<div class="results"><div>🪣 모래<strong>' + buckets + "</strong>바구니</div><div>⭐ 점수<strong>" + score + "</strong>점</div></div>" +
+            "<p>모래 " + buckets + "바구니 · 보너스 " + (bonus - timeBonus) + "점" + (success ? " · 남은 시간 보너스 +" + timeBonus + "점" : "") + "<br>" +
+            (success ? "신나게 놀았으니 모래성을 사진으로 남겨요 📸" : "다음에는 모래성을 완성할 수 있어요!") + "</p>" +
+            '<button class="primary" id="again" type="button">한 번 더 쌓기 →</button>' +
+            '<div style="margin-top: 10px"><a class="tiny" href="travel-map.html#map" style="display: inline-block; text-decoration: none">📒 놀이 여권 도장 보기</a></div>';
+          $("again").onclick = function () {
+            renderSetupCard();
+          };
+        }
+
+        /* ---------- 그리기 ---------- */
+        function cloud(x, y, s) {
+          ctx.fillStyle = "#ffffffcc";
+          ctx.beginPath();
+          ctx.arc(x, y, 16 * s, 0, 7);
+          ctx.arc(x + 18 * s, y - 8 * s, 20 * s, 0, 7);
+          ctx.arc(x + 40 * s, y, 16 * s, 0, 7);
+          ctx.fill();
+        }
+
+        function drawCastle(level, t) {
+          var cx = W / 2,
+            baseY = H * 0.31,
+            s = Math.max(0.75, Math.min(1.0, W / 800));
+          var w = 150 * s;
+          ctx.save();
+          ctx.translate(cx, baseY);
+          ctx.lineJoin = "round";
+          ctx.lineWidth = 2;
+          var fill = "#f0d391",
+            stroke = "#bb8c4b";
+
+          if (level <= 0) {
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = "#bb8c4baa";
+            ctx.strokeRect(-w * 0.32, -22 * s, w * 0.64, 22 * s);
+            ctx.setLineDash([]);
+            ctx.restore();
+            return;
+          }
+
+          ctx.fillStyle = "#2c6f7866";
+          ctx.beginPath();
+          ctx.ellipse(0, 2, w * 0.55, 7 * s, 0, 0, 7);
+          ctx.fill();
+
+          function block(x, y, ww, hh) {
+            ctx.fillStyle = fill;
+            ctx.fillRect(x, y - hh, ww, hh);
+            ctx.strokeStyle = stroke;
+            ctx.strokeRect(x, y - hh, ww, hh);
+            ctx.fillStyle = "#d8b273";
+            ctx.fillRect(x, y - hh * 0.26, ww, hh * 0.26);
+          }
+          function crenels(x, y, ww, count) {
+            var part = ww / count;
+            for (var k = 0; k < count; k += 2) {
+              ctx.fillStyle = fill;
+              ctx.fillRect(x + k * part, y - 6 * s, part, 6 * s);
+              ctx.strokeStyle = stroke;
+              ctx.strokeRect(x + k * part, y - 6 * s, part, 6 * s);
+            }
+          }
+
+          var baseW = w * (0.5 + 0.08 * Math.min(level, 5));
+          var baseH = (14 + 3 * Math.min(level, 5)) * s;
+          block(-baseW / 2, 0, baseW, baseH);
+          crenels(-baseW / 2, -baseH, baseW, Math.max(6, Math.round(baseW / (16 * s))));
+
+          if (level >= 4) {
+            var tw = (22 + 2 * Math.min(level - 4, 3)) * s;
+            var th = (26 + 7 * Math.min(level - 4, 3)) * s;
+            [-1, 1].forEach(function (side) {
+              var x = side * (baseW / 2 - tw / 2) - tw / 2;
+              block(x, -baseH, tw, th);
+              crenels(x, -baseH - th, tw, 3);
+            });
+          }
+
+          if (level >= 7) {
+            var chh = (30 + 9 * Math.min(level - 7, 3)) * s;
+            var cw2 = (30 + 2 * (level - 7)) * s;
+            block(-cw2 / 2, -baseH, cw2, chh);
+            crenels(-cw2 / 2, -baseH - chh, cw2, 3);
+            ctx.fillStyle = "#8d6232";
+            ctx.beginPath();
+            ctx.arc(0, -baseH - chh * 0.5, 4.5 * s, Math.PI, 0);
+            ctx.fill();
+            ctx.fillRect(-4.5 * s, -baseH - chh * 0.5, 9 * s, 8 * s);
+
+            if (level >= 10) {
+              var top = -baseH - chh - 6 * s;
+              ctx.strokeStyle = "#7a5a2c";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.moveTo(0, top);
+              ctx.lineTo(0, top - 26 * s);
+              ctx.stroke();
+              ctx.fillStyle = "#e2533a";
+              var fw = 22 * s,
+                wave = Math.sin(t / 220) * 3;
+              ctx.beginPath();
+              ctx.moveTo(0, top - 26 * s);
+              ctx.quadraticCurveTo(fw * 0.6, top - 26 * s + wave, fw, top - 22 * s);
+              ctx.quadraticCurveTo(fw * 0.6, top - 16 * s + wave, 0, top - 12 * s);
+              ctx.closePath();
+              ctx.fill();
+              ctx.fillStyle = "#fff3b0";
+              ctx.font = Math.round(16 * s) + "px serif";
+              ctx.fillText("✦", -baseW * 0.62, top - 26 * s);
+              ctx.fillText("✦", baseW * 0.62, top - 6 * s);
+            }
+          }
+          ctx.restore();
+        }
+
+        function drawPlot(i) {
+          var p = plots[i];
+          if (!p) return;
+          var c = plotCenter(i);
+          var cx = c.x,
+            cy = c.y,
+            cw = c.cw,
+            ch = c.ch;
+          if (p.item === "empty") {
+            ctx.fillStyle = "#c79f61";
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + ch * 0.08, cw * 0.24, ch * 0.18, 0, 0, 7);
+            ctx.fill();
+            ctx.fillStyle = "#a9814a";
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + ch * 0.1, cw * 0.17, ch * 0.12, 0, 0, 7);
+            ctx.fill();
+            return;
+          }
+          ctx.fillStyle = "#dcb26c";
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + ch * 0.1, cw * 0.27, ch * 0.2, 0, 0, 7);
+          ctx.fill();
+          ctx.fillStyle = "#f0d190";
+          ctx.beginPath();
+          ctx.ellipse(cx - cw * 0.04, cy + ch * 0.04, cw * 0.19, ch * 0.14, 0, 0, 7);
+          ctx.fill();
+          if (p.item !== "sand" && p.emoji) {
+            ctx.font = "30px 'Noto Color Emoji', serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(p.emoji, cx, cy - ch * 0.04);
+          } else {
+            ctx.fillStyle = "#b98b45aa";
+            ctx.beginPath();
+            ctx.arc(cx + cw * 0.1, cy + ch * 0.02, 2.5, 0, 7);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(cx - cw * 0.08, cy + ch * 0.12, 2, 0, 7);
+            ctx.fill();
+          }
+        }
+
+        function drawExcavator(dt, t) {
+          if (!W) return;
+          excavator.x += (excavator.target - excavator.x) * Math.min(1, dt * 9);
+          var ex = excavator.x,
+            ey = H * 0.47 - 2;
+          if (arm && arm.t < 0.32) {
+            ctx.save();
+            ctx.strokeStyle = "#7a5326cc";
+            ctx.lineWidth = 5;
+            ctx.lineCap = "round";
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.moveTo(ex, ey - 6);
+            ctx.lineTo(arm.x, arm.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#ffe08a";
+            ctx.beginPath();
+            ctx.arc(arm.x, arm.y, 9 + Math.sin(arm.t * 30) * 2, 0, 7);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.save();
+          ctx.font = "40px 'Noto Color Emoji', serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("🚜", ex, ey);
+          ctx.restore();
+        }
+
+        function draw(t) {
+          requestAnimationFrame(draw);
+          var dt = Math.min((t - last) / 1000 || 0, 0.1);
+          last = t;
+          if (!W || !H) return;
+
+          /* 하늘 */
+          var sky = ctx.createLinearGradient(0, 0, 0, H * 0.34);
+          sky.addColorStop(0, "#bdeaf2");
+          sky.addColorStop(1, "#eefaf5");
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, W, H * 0.34);
+
+          ctx.fillStyle = "#ffe9a0";
+          ctx.beginPath();
+          ctx.arc(W * 0.86, H * 0.1, 24, 0, 7);
+          ctx.fill();
+          cloud(W * 0.12, H * 0.1, 0.9);
+          cloud(W * 0.36, H * 0.06, 0.65);
+
+          /* 바다 */
+          var sea = ctx.createLinearGradient(0, H * 0.3, 0, H * 0.48);
+          sea.addColorStop(0, "#4fb3c4");
+          sea.addColorStop(1, "#2a8ea3");
+          ctx.fillStyle = sea;
+          ctx.fillRect(0, H * 0.3, W, H * 0.18);
+          for (var j = 0; j < 3; j++) {
+            ctx.strokeStyle = "#d8f6ff66";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (var x = 0; x <= W; x += 10) {
+              var y = H * 0.335 + j * H * 0.04 + Math.sin(x / 40 + t / 700 + j) * 3;
+              if (x) ctx.lineTo(x, y);
+              else ctx.moveTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          /* 모래사장 */
+          var sand = ctx.createLinearGradient(0, H * 0.47, 0, H);
+          sand.addColorStop(0, "#f8e5b4");
+          sand.addColorStop(1, "#e6c079");
+          ctx.fillStyle = sand;
+          ctx.fillRect(0, H * 0.47, W, H * 0.53);
+          ctx.strokeStyle = "#ffffffcc";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          for (var sx = 0; sx <= W; sx += 12) {
+            var fy = H * 0.47 + Math.sin(sx / 60 + t / 800) * 4;
+            if (sx) ctx.lineTo(sx, fy);
+            else ctx.moveTo(sx, fy);
+          }
+          ctx.stroke();
+          ctx.fillStyle = "#c9a25a55";
+          for (var k = 0; k < 70; k++) {
+            var px = (k * 137.5) % W;
+            var py = H * 0.5 + ((k * 89.3) % (H * 0.5));
+            ctx.fillRect(px, py, 2, 2);
+          }
+
+          drawCastle(buckets, t);
+          if (state !== "setup" || true) {
+            for (var p = 0; p < TOTAL; p++) drawPlot(p);
+          }
+          drawExcavator(dt, t);
+
+          /* 점수 팝 */
+          pops.forEach(function (pp) {
+            pp.t += dt;
+          });
+          pops = pops.filter(function (pp) {
+            return pp.t < 0.9;
+          });
+          pops.forEach(function (pp) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - pp.t / 0.9);
+            ctx.font = "800 17px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#fff8e9";
+            ctx.strokeText(pp.text, pp.x, pp.y - pp.t * 44);
+            ctx.fillStyle = pp.good ? "#2f7a3a" : "#6b4115";
+            ctx.fillText(pp.text, pp.x, pp.y - pp.t * 44);
+            ctx.restore();
+          });
+
+          if (state === "paused" || state === "ended" || state === "setup") return;
+
+          if (state === "countdown") {
+            var prev = Math.ceil(countdownLeft);
+            countdownLeft -= dt;
+            if (countdownLeft <= 0) beginPlay();
+            else if (Math.ceil(countdownLeft) !== prev) {
+              var cn = $("countNumber");
+              if (cn) cn.textContent = Math.ceil(countdownLeft);
+              tone(440);
+            }
+            return;
+          }
+
+          if (state === "playing") {
+            cooldown = Math.max(0, cooldown - dt);
+            remaining = Math.max(0, remaining - dt);
+            $("time").textContent = Math.ceil(remaining);
+            $("time").classList.toggle("urgent", remaining <= 10);
+            for (var q = 0; q < TOTAL; q++) {
+              var pl = plots[q];
+              if (pl.item === "empty" && pl.refill > 0) {
+                pl.refill -= dt;
+                if (pl.refill <= 0) {
+                  var it = rollItem();
+                  pl.item = it.item;
+                  pl.emoji = it.emoji;
+                  pl.value = it.value || 0;
+                  pl.refill = 0;
+                }
+              }
+            }
+            if (arm) {
+              arm.t += dt;
+              if (arm.t > 0.5) arm = null;
+            }
+            if (remaining <= 0) finish(false);
+          }
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && state === "playing") $("pause").click();
+        });
+
+        requestAnimationFrame(draw);
+        resize();
+        renderSetupCard();
+      })();
+    </script>
+  </body>
+</html>

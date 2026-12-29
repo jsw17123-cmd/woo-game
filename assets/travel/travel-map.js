@@ -1,6 +1,6 @@
 /* ==========================================================================
    성우, 은우와 함께하는 세계여행 · 여행 지도 화면 전환
-   (첫 화면 → 여행 지도 → 여행 챕터 → 탐험 스티커북)
+   (첫 화면 → 여행 지도 → 탐험 스티커북)
    ========================================================================== */
 (function () {
   "use strict";
@@ -9,17 +9,15 @@
     return document.getElementById(id);
   };
 
-  var VIEWS = ["landingPage", "welcomePage", "chapterPage", "bookPage"];
+  var VIEWS = ["landingPage", "welcomePage", "bookPage"];
   var HASH_TO_VIEW = {
     "#home": "landingPage",
     "#map": "welcomePage",
-    "#jeju": "chapterPage",
     "#book": "bookPage"
   };
   var VIEW_TO_HASH = {
     landingPage: "#home",
     welcomePage: "#map",
-    chapterPage: "#jeju",
     bookPage: "#book"
   };
 
@@ -167,12 +165,6 @@
     var home = $("mapHome");
     if (home) home.addEventListener("click", function () { showView("landingPage"); });
 
-    var jeju = $("mapJeju");
-    if (jeju) jeju.addEventListener("click", function () { showView("chapterPage"); });
-
-    var chapterBack = $("chapterBack");
-    if (chapterBack) chapterBack.addEventListener("click", function () { showView("welcomePage"); });
-
     var bookOpen = $("bookOpen");
     if (bookOpen) bookOpen.addEventListener("click", function () { showView("bookPage"); });
 
@@ -180,13 +172,9 @@
     if (bookBack) bookBack.addEventListener("click", function () { showView("welcomePage"); });
 
     document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("[data-open],[data-soon]") : null;
+      var t = e.target && e.target.closest ? e.target.closest("[data-soon]") : null;
       if (!t) return;
-      if (t.dataset.soon) {
-        toast(t.dataset.soon + " 챕터는 준비 중이에요. 조금만 기다려 주세요!");
-        return;
-      }
-      if (t.dataset.open === "jeju") showView("chapterPage");
+      toast(t.dataset.soon + " 챕터는 준비 중이에요. 조금만 기다려 주세요!");
     });
 
     window.addEventListener("hashchange", applyLocationHash);

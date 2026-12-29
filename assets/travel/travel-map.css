@@ -470,52 +470,6 @@ a:focus-visible {
   color: #3f6a4a;
 }
 
-.map-pin--jeju {
-  left: 85.1%;
-  top: 31.5%;
-  border-color: #e2703c;
-  background: #fff2e3;
-}
-
-.map-pin--muju {
-  left: 82%;
-  top: 10%;
-  border-color: #8b9d51;
-  background: #fff5dc;
-}
-
-.map-pin--icheon {
-  left: 58%;
-  top: 10%;
-  border-color: #b77a3b;
-  background: #fff7df;
-}
-
-.map-pin--yongin {
-  left: 60%;
-  top: 42%;
-  border-color: #a77542;
-  background: #fff4d9;
-  min-width: 120px;
-}
-
-.map-pin--bunny {
-  left: 74%;
-  top: 66%;
-  border-color: #759348;
-  background: #eef6d7;
-  color: #42552b;
-  min-width: 118px;
-}
-
-.map-pin--busan {
-  left: 94%;
-  top: 11%;
-  border-color: #5d8fb0;
-  background: #eaf4fb;
-  min-width: 72px;
-}
-
 .map-pin--soon {
   border-style: dashed;
 }
@@ -566,6 +520,18 @@ a:focus-visible {
   color: #8d7459;
 }
 
+.map-empty {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 13px;
+  border: 1px dashed #d8bf96;
+  background: #fbf2e1;
+  color: #8d7459;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* ---------- 대한민국 지도 ---------- */
 .korea-shell {
   margin-top: 16px;
@@ -614,48 +580,6 @@ a:focus-visible {
 
 .korea-pin:hover {
   background: #fff0cf;
-}
-
-.korea-pin--jeju {
-  left: 33%;
-  top: 93%;
-  border-color: #e2703c;
-  background: #fff0df;
-}
-
-.korea-pin--muju {
-  left: 45.5%;
-  top: 53%;
-  border-color: #8b9d51;
-  background: #fff5dc;
-}
-
-.korea-pin--yangpyeong {
-  left: 43%;
-  top: 20%;
-  border-color: #759348;
-  background: #eef6d7;
-}
-
-.korea-pin--yongin {
-  left: 30%;
-  top: 38%;
-  border-color: #a77542;
-  background: #fff4d9;
-}
-
-.korea-pin--icheon {
-  left: 54%;
-  top: 36%;
-  border-color: #b77a3b;
-  background: #fff7df;
-}
-
-.korea-pin--busan {
-  left: 65%;
-  top: 66%;
-  border-color: #5d8fb0;
-  background: #eaf4fb;
 }
 
 .korea-pin--soon {
@@ -843,6 +767,10 @@ a.passport-stamp:hover {
   gap: 16px;
 }
 
+.chapter-cards--empty {
+  grid-template-columns: 1fr;
+}
+
 .chapter-card {
   display: flex;
   flex-direction: column;
@@ -881,14 +809,6 @@ button.chapter-card:hover {
 .chapter-card__art .art-mid {
   font-size: 44px;
   line-height: 1;
-}
-
-.chapter-card__art--jeju {
-  background: linear-gradient(150deg, #cfeef2, #ffe4bf 68%, #f7c98c);
-}
-
-.chapter-card__art--muju {
-  background: linear-gradient(120deg, #e4eac5, #f6dca2);
 }
 
 .chapter-card__art--soon {
@@ -1186,30 +1106,6 @@ button.chapter-card:hover {
   box-shadow: 0 3px 0 #dc7f39;
 }
 
-.sand-link {
-  display: block;
-  margin-top: 14px;
-  padding: 17px;
-  border-radius: 16px;
-  background: #e7c982;
-  color: #534121;
-  text-decoration: none;
-  font-weight: 800;
-  text-align: center;
-  font-size: 15px;
-}
-
-.sand-link:hover {
-  background: #dfbd6c;
-}
-
-.sand-link small {
-  display: block;
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 400;
-}
-
 .chapter-note {
   font-size: 12px;
   text-align: center;
@@ -1476,11 +1372,6 @@ button.chapter-card:hover {
 
   .map-pin b {
     font-size: 10.5px;
-  }
-
-  .map-pin--yongin,
-  .map-pin--bunny {
-    min-width: 108px;
   }
 
   .chapter-cards {

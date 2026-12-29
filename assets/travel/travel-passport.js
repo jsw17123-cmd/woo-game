@@ -7,11 +7,8 @@
 
   var KEY = "woo_travel_passport";
 
-  /* 제주 표선 여행 기록의 도장만 남겨 둡니다. 새 여행 기록이 생기면 여기에 도장을 추가해요. */
-  var STAMPS = [
-    { id: "crab", icon: "🦀", label: "꽃게 탐험", place: "제주 표선", url: "#jeju" },
-    { id: "sand", icon: "🏰", label: "모래성", place: "제주 표선", url: "#jeju" }
-  ];
+  /* 아직 기록된 여행이 없어요. 새 여행 기록이 생기면 여기에 도장을 추가해요. */
+  var STAMPS = [];
 
   var ACTIVE = STAMPS.filter(function (s) {
     return !s.soon;
@@ -70,9 +67,9 @@
       target.innerHTML =
         '<div class="passport-heading"><h2>📒 우리 가족 놀이 여권</h2><span>완료 ' + done + " / 0</span></div>" +
         '<div class="passport-stamps passport-stamps--empty">' +
-        '<div class="passport-empty"><b aria-hidden="true">🛂</b><strong>아직 찍힌 도장이 없어요</strong><small>여행을 다녀오면 이곳에 도장이 하나씩 모여요.</small></div>' +
+        '<div class="passport-empty"><b aria-hidden="true">🛂</b><strong>아직 찍힌 도장이 없어요</strong><small>첫 여행 기록을 추가하면 이곳에 도장이 하나씩 모여요.</small></div>' +
         "</div>" +
-        '<p>아직 기록된 여행이 없어요. 다녀온 여행이 생기면 이 여권에 도장이 찍혀요.</p>';
+        '<p>아직 기록된 여행이 없어요. 첫 여행 기록을 추가해 보세요.</p>';
       return;
     }
 

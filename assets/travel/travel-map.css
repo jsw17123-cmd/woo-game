@@ -875,7 +875,7 @@ button.chapter-card:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 50%;
   transition: transform 0.3s ease;
 }
 
@@ -1709,11 +1709,11 @@ body.lightbox-open {
 }
 
 .lightbox__nav--prev {
-  left: max(10px, calc(50% - 470px));
+  left: max(10px, env(safe-area-inset-left));
 }
 
 .lightbox__nav--next {
-  right: max(10px, calc(50% - 470px));
+  right: max(10px, env(safe-area-inset-right));
 }
 
 /* ---------- 토스트 ---------- */

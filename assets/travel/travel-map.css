@@ -478,6 +478,14 @@ a:focus-visible {
   color: #a15a25;
 }
 
+.map-pin--trip {
+  left: 85.1%;
+  top: 31.5%;
+  border-color: #e2703c;
+  background: #fff2e3;
+  min-width: 128px;
+}
+
 .map-tip {
   color: #806449;
   font-size: 11px;
@@ -584,6 +592,44 @@ a:focus-visible {
 
 .korea-pin--soon {
   border-style: dashed;
+}
+
+.korea-spot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c2602e;
+  border: 2px solid #fff6e6;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(194, 96, 46, 0.2);
+  pointer-events: none;
+}
+
+.korea-spot--gangneung {
+  left: 61.8%;
+  top: 24.4%;
+}
+
+.korea-spot--donghae {
+  left: 65.1%;
+  top: 27.6%;
+}
+
+.korea-pin--gangneung {
+  left: 61.8%;
+  top: 24.4%;
+  transform: translate(-100%, -140%);
+  border-color: #e2703c;
+  background: #fff0df;
+}
+
+.korea-pin--donghae {
+  left: 65.1%;
+  top: 27.6%;
+  transform: translate(10%, 18%);
+  border-color: #3f8fa8;
+  background: #eaf6fb;
 }
 
 .korea-info h3 {
@@ -814,6 +860,61 @@ button.chapter-card:hover {
 .chapter-card__art--soon {
   background: linear-gradient(150deg, #efe7d6, #e7dac2);
   opacity: 0.92;
+}
+
+.chapter-card__cover {
+  position: relative;
+  display: block;
+  height: 190px;
+  overflow: hidden;
+  background: #f1e2c8;
+}
+
+.chapter-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.3s ease;
+}
+
+.chapter-card:hover .chapter-card__cover img {
+  transform: scale(1.04);
+}
+
+.chapter-card__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(40, 22, 8, 0.18) 0%, rgba(40, 22, 8, 0) 38%, rgba(40, 22, 8, 0.42) 100%);
+  pointer-events: none;
+}
+
+.chapter-card__chip,
+.chapter-card__count {
+  position: absolute;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.chapter-card__chip {
+  top: 12px;
+  left: 12px;
+  background: #fff7e6;
+  color: #8f3a18;
+  border: 1px solid #e2a04e;
+}
+
+.chapter-card__count {
+  bottom: 12px;
+  right: 12px;
+  background: rgba(40, 24, 10, 0.62);
+  color: #fff6e6;
 }
 
 .chapter-card__body {
@@ -1264,6 +1365,357 @@ button.chapter-card:hover {
   color: #8b7256;
 }
 
+/* ---------- 여행 챕터 · 동해·강릉 새해맞이 ---------- */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.setup-wrap--chapter {
+  max-width: 780px;
+  padding: 26px;
+}
+
+.trip-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.trip-stats > span {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  text-align: center;
+  padding: 11px 8px;
+  border-radius: 15px;
+  background: #fbf2e1;
+  border: 1px solid #efdcc0;
+}
+
+.trip-stats b {
+  font-size: 14px;
+  color: #8f3a18;
+}
+
+.trip-stats small {
+  font-size: 10.5px;
+  color: #8a6a52;
+}
+
+.trip-day {
+  margin-top: 22px;
+  scroll-margin-top: 14px;
+}
+
+.trip-day__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.trip-day__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #0d6467;
+  color: #f4fffc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.trip-day--day2 .trip-day__badge {
+  background: #ad4a20;
+}
+
+.trip-day__head h3 {
+  font-size: 17px;
+  margin: 2px 0 3px;
+  color: #4f3020;
+}
+
+.trip-day__head p {
+  font-size: 12px;
+  margin: 0;
+  color: #8a6a52;
+  line-height: 1.5;
+}
+
+.photo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.photo-grid--day1 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photo-grid--day2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.photo-item--tall {
+  grid-column: 1;
+  grid-row: span 2;
+}
+
+.photo-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #f1e2c8;
+  box-shadow: 0 10px 22px -16px rgba(80, 45, 15, 0.65);
+  cursor: zoom-in;
+}
+
+.photo-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.photo-btn:hover img {
+  transform: scale(1.035);
+}
+
+.photo-item--tall .photo-btn {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.photo-item--tall .photo-btn img {
+  object-position: center 70%;
+}
+
+.photo-grid--day2 .photo-btn {
+  aspect-ratio: 3 / 4;
+}
+
+.photo-grid--day2 .photo-btn img {
+  object-position: center 35%;
+}
+
+.photo-num {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 249, 234, 0.94);
+  border: 1px solid #e2a04e;
+  color: #8f3a18;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 3px 8px rgba(60, 35, 10, 0.2);
+}
+
+.photo-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(40, 24, 10, 0.55);
+  color: #fff6e6;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.photo-btn:hover .photo-zoom,
+.photo-btn:focus-visible .photo-zoom {
+  opacity: 1;
+}
+
+.photo-caption {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #6e5039;
+  min-height: 2.9em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.photo-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 14px;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #d9eff2, #ffe9c8 70%, #f9d39b);
+  border: 1px dashed #dcbd8f;
+  color: #6b4630;
+  min-width: 0;
+}
+
+.photo-note__emoji {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.photo-note b {
+  font-size: 13.5px;
+}
+
+.photo-note small {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #7d5f48;
+}
+
+/* ---------- 사진 크게 보기 (라이트박스) ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(36, 22, 10, 0.88);
+  backdrop-filter: blur(3px);
+  animation: pageEnter 0.2s ease-out both;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox__figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 140px);
+  border-radius: 16px;
+  background: #2b1a0e;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+.lightbox__figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 620px;
+  text-align: center;
+  color: #ffefd8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.lightbox__count {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 246, 230, 0.16);
+  border: 1px solid rgba(255, 246, 230, 0.3);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 246, 230, 0.16);
+  border: 1px solid rgba(255, 246, 230, 0.34);
+  color: #fff4e0;
+  transition: background 0.15s ease;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: rgba(255, 246, 230, 0.32);
+}
+
+.lightbox__close {
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  line-height: 1;
+  padding-bottom: 4px;
+}
+
+.lightbox__nav--prev {
+  left: max(10px, calc(50% - 470px));
+}
+
+.lightbox__nav--next {
+  right: max(10px, calc(50% - 470px));
+}
+
 /* ---------- 토스트 ---------- */
 .toast {
   position: fixed;
@@ -1408,6 +1860,55 @@ button.chapter-card:hover {
 
   .landing h1 {
     letter-spacing: -1px;
+  }
+}
+
+@media (max-width: 620px) {
+  .setup-wrap--chapter {
+    padding: 18px;
+  }
+
+  .photo-grid--day1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-item--tall {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .photo-item--tall .photo-btn {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-note {
+    display: none;
+  }
+
+  .photo-caption {
+    font-size: 11.5px;
+  }
+
+  .trip-day__head h3 {
+    font-size: 15px;
+  }
+
+  .trip-stats small {
+    font-size: 10px;
+  }
+
+  .lightbox {
+    padding: 12px;
+  }
+
+  .lightbox__figure img {
+    max-height: calc(100svh - 170px);
+  }
+
+  .lightbox__nav {
+    width: 40px;
+    height: 40px;
   }
 }
 

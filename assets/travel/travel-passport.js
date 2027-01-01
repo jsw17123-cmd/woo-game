@@ -7,8 +7,17 @@
 
   var KEY = "woo_travel_passport";
 
-  /* 아직 기록된 여행이 없어요. 새 여행 기록이 생기면 여기에 도장을 추가해요. */
-  var STAMPS = [];
+  /* 동해·강릉 새해맞이 여행 기록 도장. 새 여행 기록이 생기면 여기에 도장을 추가해요. */
+  var STAMPS = [
+    {
+      id: "donghae-gangneung",
+      icon: "🌊",
+      label: "동해·강릉 새해맞이",
+      place: "2026.12.31 ~ 2027.01.01",
+      url: "#chapter1",
+      travel: true
+    }
+  ];
 
   var ACTIVE = STAMPS.filter(function (s) {
     return !s.soon;
@@ -54,7 +63,7 @@
 
   function completedCount() {
     return ACTIVE.filter(function (s) {
-      return data[s.id] && data[s.id].completed;
+      return s.travel === true || (data[s.id] && data[s.id].completed);
     }).length;
   }
 
@@ -83,6 +92,15 @@
           "</div>"
         );
       }
+      if (s.travel) {
+        return (
+          '<a href="' + s.url + '" class="passport-stamp earned" aria-label="' + escapeHtml(s.icon + " " + s.label + " 여행 기록 도장, 추억 보기") + '">' +
+          "<b>" + s.icon + "</b>" +
+          "<strong>" + escapeHtml(s.label) + "</strong>" +
+          "<small>여행 기록 도장 · 추억 보기 →</small>" +
+          "</a>"
+        );
+      }
       var rec = data[s.id] || {};
       var cls = rec.completed ? "earned" : rec.played ? "visited" : "";
       var small = rec.completed ? "⭐ 완료 도장" : rec.played ? "도전 기록 있음" : escapeHtml(s.place) + " · 추억 보기 →";
@@ -105,7 +123,12 @@
     if (!ACTIVE.length) {
       message = "아직 기록된 여행이 없어요. 여행을 다녀오면 도장이 하나씩 모여요.";
     } else if (done === ACTIVE.length) {
-      message = "🏆 모든 모험 완료! 성우·은우 탐험대 최고!";
+      var onlyTravel = ACTIVE.every(function (s) {
+        return s.travel === true;
+      });
+      message = onlyTravel
+        ? "🎉 첫 여행 기록 도장이 찍혔어요! 도장을 누르면 동해·강릉의 추억 사진을 다시 볼 수 있어요."
+        : "🏆 모든 모험 완료! 성우·은우 탐험대 최고!";
     } else if (done > 0) {
       message = "잘하고 있어요! " + (howList ? howList + " 완료로" : "여행을 다녀와") + " 도장을 모아요.";
     } else {

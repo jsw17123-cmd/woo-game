@@ -6,7 +6,7 @@
     <title>성우, 은우와 함께하는 세계여행 · 우리 가족의 여행 지도</title>
     <meta
       name="description"
-      content="성우와 은우가 함께하는 우리 가족의 여행 지도. 세계 지도와 대한민국 지도에 다녀온 여행을 하나씩 기록해요."
+      content="성우와 은우가 함께한 첫 가족 여행, 동해·강릉 1박 2일(2026.12.31~2027.01.01)의 추억을 세계 지도와 대한민국 지도, 여행 챕터 사진 11장으로 만나요."
     />
     <meta name="theme-color" content="#fbe4c0" />
     <meta property="og:type" content="website" />
@@ -33,8 +33,8 @@
           <h1>성우, 은우와 함께하는<br /><span>세계여행</span></h1>
           <p class="landing__lead">우리가 함께한 여행이, 하나하나 추억이 되는 세상.</p>
           <p class="landing__invite">
-            아직 기록하지 못한 첫 여행.<br />
-            이 지도에 하나씩 추억을 담아 볼까요?
+            첫 번째 가족 여행, 동해·강릉 1박 2일.<br />
+            2026년의 마지막 날부터 2027년 새해 첫날까지, 그 추억을 지도에 담았어요.
           </p>
           <div class="hero-actions">
             <button id="worldEnter" class="hero-go" type="button">🌏 세계지도로 이동하기 <span aria-hidden="true">→</span></button>
@@ -71,7 +71,7 @@
         <div>
           <div class="eyebrow">OUR FAMILY TRAVEL MAP</div>
           <h1>우리 가족의 <span>여행 지도</span></h1>
-          <p>아직 기록된 여행이 없어요. 다녀온 여행이 생기면 이 지도에 하나씩 기록해요.</p>
+          <p>2026년의 마지막 날부터 2027년 새해 첫날까지, 동해 묵호와 강릉으로 떠난 우리 가족의 첫 여행을 기록했어요.</p>
         </div>
         <div class="world-kids" aria-hidden="true">
           <img src="assets/img/char-seongwoo.webp" alt="" width="645" height="1420" />
@@ -83,7 +83,7 @@
       <div data-device-controls></div>
 
       <div class="world-status">
-        <span>🌏 우리 가족의 여행</span>
+        <span>🌏 우리 가족의 여행 · 동해 · 강릉</span>
         <button class="book-button" id="bookOpen" type="button">📒 탐험 스티커북</button>
       </div>
 
@@ -102,11 +102,26 @@
               <circle class="korea-dot" cx="854" cy="148" r="5" />
               <text class="korea-label" x="866" y="140">대한민국</text>
             </svg>
+
+            <button
+              class="map-pin map-pin--trip"
+              id="mapTrip"
+              type="button"
+              data-open="trip"
+              aria-label="대한민국 동해·강릉 새해맞이 여행 챕터 열기"
+            >
+              <span aria-hidden="true">🌊</span>
+              <b>동해 · 강릉</b>
+              <small>2026.12.31 ~ 2027.01.01</small>
+              <strong>추억 보기 →</strong>
+            </button>
           </div>
         </div>
-        <p class="map-tip">↔ 지도를 옆으로 밀어 세계를 둘러보세요 · 다녀온 여행지가 생기면 이곳에 핀이 하나씩 열려요</p>
-        <div class="map-links" aria-label="여행지 안내">
-          <p class="map-empty">🧳 아직 기록된 여행이 없어요 · 첫 여행 기록을 추가해 보세요</p>
+        <p class="map-tip">↔ 지도를 옆으로 밀어 세계를 둘러보세요 · 여행지 핀이나 아래 챕터를 눌러 추억을 만나요</p>
+        <div class="map-links" aria-label="여행지 바로가기">
+          <button class="map-link" type="button" data-open="trip" data-day="day1">🌊 동해 · 묵호 (Day 1) →</button>
+          <button class="map-link" type="button" data-open="trip" data-day="day2">☕ 강릉 · 리틀다이너 (Day 2) →</button>
+          <button class="map-link" type="button" data-open="trip">📷 사진 11장 한 번에 보기 →</button>
         </div>
       </div>
 
@@ -115,15 +130,52 @@
         <div class="korea-map">
           <img
             src="assets/travel/korea-map.svg"
-            alt="대한민국 지도: 우리 가족의 여행 지도"
+            alt="대한민국 지도: 동해 묵호와 강릉 여행지"
             width="600"
             height="643"
           />
+          <span class="korea-spot korea-spot--gangneung" aria-hidden="true"></span>
+          <button
+            class="korea-pin korea-pin--gangneung"
+            type="button"
+            data-open="trip"
+            data-day="day2"
+            aria-label="강릉 여행 챕터 열기"
+          >
+            ☕ 강릉
+          </button>
+          <span class="korea-spot korea-spot--donghae" aria-hidden="true"></span>
+          <button
+            class="korea-pin korea-pin--donghae"
+            type="button"
+            data-open="trip"
+            data-day="day1"
+            aria-label="동해 묵호 여행 챕터 열기"
+          >
+            🌊 동해 묵호
+          </button>
         </div>
         <div class="korea-info">
           <div class="eyebrow">KOREA · 자세히 보기</div>
           <h3>대한민국 여행지</h3>
-          <p class="empty-note">아직 대한민국에서 기록한 여행이 없어요.<br />첫 여행 기록을 추가해 보세요.</p>
+          <ul class="korea-list">
+            <li>
+              <span class="korea-list__icon" aria-hidden="true">🌊</span>
+              <div>
+                <b>동해 · 묵호</b>
+                <small>2026.12.31 · 도째비골 스카이밸리 &amp; 묵호등대 (사진 7장)</small>
+              </div>
+              <button class="korea-list__go" type="button" data-open="trip" data-day="day1">챕터 보기 →</button>
+            </li>
+            <li>
+              <span class="korea-list__icon" aria-hidden="true">☕</span>
+              <div>
+                <b>강릉 · 리틀다이너</b>
+                <small>2027.01.01 · 새해 첫 브런치 (사진 4장)</small>
+              </div>
+              <button class="korea-list__go" type="button" data-open="trip" data-day="day2">챕터 보기 →</button>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -135,12 +187,37 @@
         <h2>우리 가족의 여행 챕터</h2>
         <span id="travelStamp">첫 모험을 기다리는 중</span>
       </div>
-      <div class="chapter-cards chapter-cards--empty">
+      <div class="chapter-cards">
+        <button
+          class="chapter-card chapter-card--trip"
+          type="button"
+          data-open="trip"
+          aria-label="동해·강릉 새해맞이 여행 챕터 열기"
+        >
+          <div class="chapter-card__cover">
+            <img
+              src="assets/trips/2026-12-31-donghae-gangneung/06_img7196_skyvalley_family.jpg"
+              alt="동해 도째비골 스카이밸리에서 함께 찍은 네 가족 셀카"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="chapter-card__chip">CHAPTER 01</span>
+            <span class="chapter-card__count">📷 사진 11장</span>
+          </div>
+          <div class="chapter-card__body">
+            <small>2026.12.31 ~ 2027.01.01 · 1박 2일 · 대한민국 동해 · 강릉</small>
+            <h3>동해·강릉 새해맞이 여행 🌊</h3>
+            <p>묵호 도째비골 스카이밸리에서 새해를 맞이하고,<br />강릉 리틀다이너에서 새해 첫 브런치!</p>
+            <strong>추억 사진 11장 보기 →</strong>
+          </div>
+        </button>
         <div class="chapter-card--next">
           <span aria-hidden="true">🧳</span>
-          <h3>첫 여행 기록을 추가해 보세요</h3>
-          <p>아직 기록된 여행이 없어요. 새 여행을 다녀오면 이 자리에 첫 챕터가 열려요.</p>
-          <small>성우·은우의 첫 모험도 기대해 주세요!</small>
+          <h3>다음 여행지가 기다리고 있어요</h3>
+          <p>새 여행을 다녀오면 이 자리에 새 챕터가 열려요.</p>
+          <small>성우·은우의 다음 모험도 기대해 주세요!</small>
         </div>
       </div>
 
@@ -246,6 +323,237 @@
         <a href="index.html">← WOO GAME 메인으로</a>
       </p>
     </section>
+
+    <!-- ============ Chapter 1 · 동해·강릉 새해맞이 여행 ============ -->
+    <section id="chapterPage" class="fullpage hidden" aria-label="동해 강릉 새해맞이 여행 챕터">
+      <div class="setup-wrap setup-wrap--chapter">
+        <button class="back-home" id="chapterBack" type="button">← 여행 지도로</button>
+        <div class="eyebrow">CHAPTER 01 · DONGHAE &amp; GANGNEUNG · 2026.12.31 ~ 2027.01.01</div>
+        <h2>동해·강릉 새해맞이 여행 🌊</h2>
+        <p class="chapter-sub">
+          2026년의 마지막 날, 동해 묵호 바다에서 한 해를 보내고<br />
+          2027년 첫날, 강릉에서 새해 첫 브런치를 함께한 1박 2일.
+        </p>
+
+        <div class="trip-stats" aria-label="여행 요약">
+          <span><b>1박 2일</b><small>2026.12.31 ~ 2027.01.01</small></span>
+          <span><b>사진 11장</b><small>시간순 1 → 11</small></span>
+          <span><b>2곳</b><small>동해 묵호 · 강릉</small></span>
+        </div>
+
+        <!-- Day 1 · 동해 묵호 -->
+        <section class="trip-day trip-day--day1" id="day1" aria-labelledby="day1Title">
+          <div class="trip-day__head">
+            <span class="trip-day__badge">DAY 1</span>
+            <div>
+              <h3 id="day1Title">2026년 12월 31일 · 동해 묵호</h3>
+              <p>묵꼬양 포토존 → 도째비골 스카이밸리 → 묵호등대</p>
+            </div>
+          </div>
+          <ol class="photo-grid photo-grid--day1">
+            <li class="photo-item photo-item--tall">
+              <button class="photo-btn" type="button" aria-label="1번 사진 크게 보기: 동해 묵호 바다 앞 '묵꼬양' 포토존에서 여행 시작!">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/01_img7179_mukkkoyang.jpg"
+                  alt="동해 묵호 바다 앞 묵꼬양 포토존 조형물"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">1</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">동해 묵호 바다 앞 '묵꼬양' 포토존에서 여행 시작!</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="2번 사진 크게 보기: 도째비골 스카이밸리 대형 도깨비 손 위에서 찰칵">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/02_img7181_dozzaebigol_goblin.jpg"
+                  alt="도째비골 스카이밸리 대형 도깨비 손 조형물 위에 앉아 있는 아이"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">2</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">도째비골 스카이밸리 대형 도깨비 손 위에서 찰칵</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="3번 사진 크게 보기: 동해 바다와 스카이워크가 한눈에 펼쳐진 전망대">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/03_img7188_skyvalley_mom.jpg"
+                  alt="동해 바다가 내려다보이는 스카이밸리 전망대에 선 엄마"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">3</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">동해 바다와 스카이워크가 한눈에 펼쳐진 전망대</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="4번 사진 크게 보기: 겨울 바다 바람 맞으며 엄마랑 두 아들이 꼭 붙어서">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/04_img7189_skyvalley_trio.jpg"
+                  alt="겨울 바다를 배경으로 엄마와 두 아들이 나란히 선 모습"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">4</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">겨울 바다 바람 맞으며 엄마랑 두 아들이 꼭 붙어서</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="5번 사진 크게 보기: 아찔한 투명 유리 전망대 위 형제 투샷">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/05_img7194_skyvalley_glass.jpg"
+                  alt="투명 유리 전망대 위에 나란히 선 형제 투샷"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">5</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">아찔한 투명 유리 전망대 위 형제 투샷</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="6번 사진 크게 보기: 2026년의 마지막 날, 우리 네 가족 완전체 셀카">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/06_img7196_skyvalley_family.jpg"
+                  alt="스카이밸리에서 네 가족이 함께 찍은 셀카"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">6</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">2026년의 마지막 날, 우리 네 가족 완전체 셀카</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="7번 사진 크게 보기: I ♥ MUKHO · 묵호등대 광장에서 남긴 벽화 인증샷">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/07_img7198_mukho_lighthouse.jpg"
+                  alt="I ♥ MUKHO 벽화가 있는 묵호등대 광장"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">7</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">I ♥ MUKHO · 묵호등대 광장에서 남긴 벽화 인증샷</p>
+            </li>
+            <li class="photo-note">
+              <span class="photo-note__emoji" aria-hidden="true">🌊</span>
+              <b>Day 1 · 동해 묵호</b>
+              <small>2026년의 마지막 날,<br />겨울 바다 바람을 맞으며 보낸 하루</small>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Day 2 · 강릉 -->
+        <section class="trip-day trip-day--day2" id="day2" aria-labelledby="day2Title">
+          <div class="trip-day__head">
+            <span class="trip-day__badge">DAY 2</span>
+            <div>
+              <h3 id="day2Title">2027년 1월 1일 · 강릉</h3>
+              <p>리틀다이너에서 새해 첫 브런치</p>
+            </div>
+          </div>
+          <ol class="photo-grid photo-grid--day2">
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="8번 사진 크게 보기: 새해 첫 브런치, 리틀다이너 풀드포크 몬테크리스토">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/08_img7226_montecristo.jpg"
+                  alt="리틀다이너 풀드포크 몬테크리스토와 감자튀김"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">8</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">새해 첫 브런치, 리틀다이너 풀드포크 몬테크리스토</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="9번 사진 크게 보기: 진하고 고소한 리틀다이너 라구크림파스타">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/09_img7227_ragu_pasta.jpg"
+                  alt="리틀다이너 라구크림파스타"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">9</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">진하고 고소한 리틀다이너 라구크림파스타</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="10번 사진 크게 보기: 폭신한 팬케이크 번이 매력적인 오리지날 팬케이크버거">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/10_img7228_pancake_burger.jpg"
+                  alt="팬케이크 번을 쓴 오리지날 팬케이크버거와 감자튀김"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">10</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">폭신한 팬케이크 번이 매력적인 오리지날 팬케이크버거</p>
+            </li>
+            <li class="photo-item">
+              <button class="photo-btn" type="button" aria-label="11번 사진 크게 보기: 포크와 나이프로 야무지게 팬케이크버거 냠냠">
+                <img
+                  src="assets/trips/2026-12-31-donghae-gangneung/11_img7229_eating_burger.jpg"
+                  alt="포크와 나이프로 팬케이크버거를 먹고 있는 아이"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-num" aria-hidden="true">11</span>
+                <span class="photo-zoom" aria-hidden="true">🔍</span>
+              </button>
+              <p class="photo-caption">포크와 나이프로 야무지게 팬케이크버거 냠냠</p>
+            </li>
+          </ol>
+        </section>
+
+        <p class="chapter-note">사진을 누르면 크게 볼 수 있어요 · ← → 키로도 넘겨 볼 수 있어요</p>
+      </div>
+    </section>
+
+    <!-- ============ 사진 크게 보기 (라이트박스) ============ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="크게 보기 닫기">✕</button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="이전 사진">‹</button>
+      <figure class="lightbox__figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption>
+          <span class="lightbox__count" id="lightboxCount"></span>
+          <span id="lightboxCaption"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="다음 사진">›</button>
+    </div>
 
     <!-- ============ 탐험 스티커북 ============ -->
     <section id="bookPage" class="fullpage hidden" aria-label="탐험 스티커북">
